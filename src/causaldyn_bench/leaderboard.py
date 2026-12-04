@@ -1,6 +1,6 @@
 """Run all tracks and render a per-track leaderboard (each track sorted on its own axis), each
 track headed by the pre-registration its numbers were read under, or by the statement that there
-was none."""
+was none, and by the label of the oracle it is scored against (:mod:`causaldyn_bench.oracles`)."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from causaldyn_bench.interference import track_interference
 from causaldyn_bench.marketplace import TRACK as MARKETPLACE_TRACK
 from causaldyn_bench.marketplace import leaderboard_note as marketplace_note
 from causaldyn_bench.marketplace import track_marketplace
+from causaldyn_bench.oracles import check_regret, oracle_line, oracle_of
 from causaldyn_bench.scorecard.preregistration import Stamp, digest
 from causaldyn_bench.sensitivity import track_sensitivity
 from causaldyn_bench.shooting import track_planner
@@ -123,9 +124,18 @@ def _rows(results: list[TrackResult]) -> list[dict[str, Any]]:
 
 
 def _snapshot(results: list[TrackResult]) -> list[dict[str, Any]]:
-    """The JSON snapshot's records: :func:`_rows`, each with its track's :func:`preregistration`."""
+    """The JSON snapshot's records: :func:`_rows`, each with its track's :func:`preregistration`
+    and the class of the oracle its row is scored against
+    (:func:`~causaldyn_bench.oracles.oracle_of`)."""
     fields = {track: preregistration(track) for track in dict.fromkeys(r.track for r in results)}
-    return [{**row, "preregistration": fields[row["track"]]} for row in _rows(results)]
+    return [
+        {
+            **row,
+            "preregistration": fields[row["track"]],
+            "oracle": oracle_of(row["track"], row["method"]),
+        }
+        for row in _rows(results)
+    ]
 
 
 def _by_track(results: list[TrackResult]) -> list[tuple[str, list[TrackResult]]]:
@@ -176,14 +186,23 @@ def format_leaderboard(results: list[TrackResult]) -> str:
 
 def to_markdown(results: list[TrackResult], notes: dict[str, str] | None = None) -> str:
     """Render the leaderboard as grouped markdown tables (a committable results snapshot), each
-    headed by its track's :func:`preregistration_line` and followed by its track's paragraph in
-    ``notes``, if it has one."""
+    headed by its track's :func:`preregistration_line` and its
+    :func:`~causaldyn_bench.oracles.oracle_line`, and followed by its track's paragraph in
+    ``notes``, if it has one.
+
+    Raises:
+        ValueError: a track has no oracle label, or a regret is negative against an oracle that is
+            not a reference (:func:`~causaldyn_bench.oracles.check_regret`).
+    """
     notes = notes or {}
+    for r in results:
+        check_regret(r.track, r.method, r.metric, r.value)
     lines = ["# causaldyn-bench leaderboard", ""]
     for track, rows in _by_track(results):
         direction = "lower" if rows[0].lower_is_better else "higher"
         lines += [f"## {track}  (metric: {rows[0].metric}, {direction} is better)", ""]
         lines += [preregistration_line(track), ""]
+        lines += [oracle_line(track), ""]
         lines += ["| rank | method | value |", "|---|---|---|"]
         for i, r in enumerate(rows):
             best = " **(best)**" if i == 0 else ""

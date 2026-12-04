@@ -725,6 +725,13 @@ stood when the page was written, the commit that froze it and its signed tag, wh
 row's `preregistration`. No track on it was pre-registered, so each reads
 `not pre-registered (exploratory)` and holds `null`.
 
+Below that line each track states the class of the oracle it is scored against, who wrote its data
+generator and how many seeds its number averages (`causaldyn_bench.oracles.ORACLES`), and each row
+of `leaderboard.json` holds its oracle's class in `oracle`. A `self` oracle is the scored solver
+run longer, so a win against it holds by construction; a `reference` is a stated rule, not an
+optimum, and an arm can land below it. The classes, and the code line behind every track's label,
+are in [`docs/oracle-standard.md`](docs/oracle-standard.md).
+
 For the visual version — leaderboard bar charts + the "prediction ≠ decision" figure — see the executed
 notebook [`notebooks/leaderboard.ipynb`](notebooks/leaderboard.ipynb) (renders on GitHub), or run it:
 

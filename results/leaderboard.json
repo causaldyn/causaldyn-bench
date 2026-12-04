@@ -5,7 +5,8 @@
     "metric": "rmse",
     "value": 0.07009708998465476,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "A-onestep",
@@ -13,7 +14,8 @@
     "metric": "rmse",
     "value": 0.0020643207465793007,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "A-onestep",
@@ -21,7 +23,8 @@
     "metric": "rmse",
     "value": 0.04468201731066905,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "A-onestep",
@@ -29,7 +32,8 @@
     "metric": "rmse",
     "value": 0.03345178297288591,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "B-rollout",
@@ -37,7 +41,8 @@
     "metric": "rmse",
     "value": 0.46759846806526184,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "B-rollout",
@@ -45,7 +50,8 @@
     "metric": "rmse",
     "value": 0.031684134155511856,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "B-rollout",
@@ -53,7 +59,8 @@
     "metric": "rmse",
     "value": 0.35630271784023776,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "B-rollout",
@@ -61,7 +68,8 @@
     "metric": "rmse",
     "value": 0.4652357847136507,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "C-effect",
@@ -69,7 +77,8 @@
     "metric": "ate_error",
     "value": 1.1998464465141296,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "C-effect",
@@ -77,7 +86,8 @@
     "metric": "ate_error",
     "value": 0.0014652013778686523,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "C-effect",
@@ -85,7 +95,8 @@
     "metric": "ate_error",
     "value": 0.0014836788177490234,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "D-control",
@@ -93,7 +104,8 @@
     "metric": "regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "reference"
   },
   {
     "track": "D-control",
@@ -101,7 +113,8 @@
     "metric": "regret",
     "value": -0.002532958984375,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "reference"
   },
   {
     "track": "D-control",
@@ -109,7 +122,8 @@
     "metric": "regret",
     "value": 13735.492685317993,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "reference"
   },
   {
     "track": "D-control",
@@ -117,7 +131,8 @@
     "metric": "regret",
     "value": -0.002536773681640625,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "reference"
   },
   {
     "track": "D-control",
@@ -125,7 +140,8 @@
     "metric": "regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "monte-carlo"
   },
   {
     "track": "D-control",
@@ -133,7 +149,8 @@
     "metric": "regret",
     "value": 5.4836273193359375e-06,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "monte-carlo"
   },
   {
     "track": "D-control",
@@ -141,7 +158,8 @@
     "metric": "regret",
     "value": 1.0976861715316772,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "monte-carlo"
   },
   {
     "track": "D-control",
@@ -149,7 +167,8 @@
     "metric": "regret",
     "value": 5.4836273193359375e-06,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "monte-carlo"
   },
   {
     "track": "D-control",
@@ -157,7 +176,8 @@
     "metric": "regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "D-control",
@@ -165,7 +185,8 @@
     "metric": "regret",
     "value": 2.4284229278564453,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "D-control",
@@ -173,7 +194,8 @@
     "metric": "regret",
     "value": 7.420591354370117,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "D-planner",
@@ -181,7 +203,8 @@
     "metric": "regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "best-of-arms"
   },
   {
     "track": "D-planner",
@@ -189,7 +212,8 @@
     "metric": "regret",
     "value": 0.0020837783813476562,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "best-of-arms"
   },
   {
     "track": "D-planner",
@@ -197,7 +221,8 @@
     "metric": "regret",
     "value": 0.0028638839721679688,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "best-of-arms"
   },
   {
     "track": "D-planner",
@@ -205,7 +230,8 @@
     "metric": "regret",
     "value": 0.0038394927978515625,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "best-of-arms"
   },
   {
     "track": "D-planner",
@@ -213,7 +239,8 @@
     "metric": "regret",
     "value": 1.7167577743530273,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "best-of-arms"
   },
   {
     "track": "D-planner",
@@ -221,7 +248,8 @@
     "metric": "regret",
     "value": 1.7178869247436523,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "best-of-arms"
   },
   {
     "track": "D-adaptive-cv",
@@ -229,7 +257,8 @@
     "metric": "regret",
     "value": 330.39239501953125,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "self"
   },
   {
     "track": "D-adaptive-cv",
@@ -237,7 +266,8 @@
     "metric": "regret",
     "value": 166.01763916015625,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "self"
   },
   {
     "track": "D-adaptive-cv",
@@ -245,7 +275,8 @@
     "metric": "regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "self"
   },
   {
     "track": "D-interference",
@@ -253,7 +284,8 @@
     "metric": "regret",
     "value": 1.1451396942138672,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "self"
   },
   {
     "track": "D-interference",
@@ -261,7 +293,8 @@
     "metric": "regret",
     "value": 1.9274210929870605,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "self"
   },
   {
     "track": "D-interference",
@@ -269,7 +302,8 @@
     "metric": "regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "self"
   },
   {
     "track": "H-marketplace",
@@ -277,7 +311,8 @@
     "metric": "regret",
     "value": 3.2436256408691406,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "H-marketplace",
@@ -285,7 +320,8 @@
     "metric": "regret",
     "value": 3.4957046508789062,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "H-marketplace",
@@ -293,7 +329,8 @@
     "metric": "regret",
     "value": 0.10204410552978516,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "H-marketplace",
@@ -301,7 +338,8 @@
     "metric": "regret",
     "value": 0.10291290283203125,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "I-sensitivity",
@@ -309,7 +347,8 @@
     "metric": "worst-case closed-loop cost",
     "value": 18.839863546489514,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "I-sensitivity",
@@ -317,7 +356,8 @@
     "metric": "worst-case closed-loop cost",
     "value": 14.642766381774623,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "I-sensitivity",
@@ -325,7 +365,8 @@
     "metric": "worst-case closed-loop cost",
     "value": 4.840087086905397,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "I-sensitivity",
@@ -333,7 +374,8 @@
     "metric": "worst-case closed-loop cost",
     "value": 6.6907122679454,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "F-structure",
@@ -341,7 +383,8 @@
     "metric": "edge_f1",
     "value": 0.2745098039215686,
     "lower_is_better": false,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "F-structure",
@@ -349,7 +392,8 @@
     "metric": "edge_f1",
     "value": 0.9333333333333333,
     "lower_is_better": false,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "F-payoff",
@@ -357,7 +401,8 @@
     "metric": "ate_error",
     "value": 1.2276463508605957,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "F-payoff",
@@ -365,7 +410,8 @@
     "metric": "ate_error",
     "value": 0.00102996826171875,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "G-effect",
@@ -373,7 +419,8 @@
     "metric": "irf_error",
     "value": 0.6,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "G-effect",
@@ -381,7 +428,8 @@
     "metric": "irf_error",
     "value": 0.031474177012443524,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "G-effect",
@@ -389,7 +437,8 @@
     "metric": "irf_error",
     "value": 0.014468854224400543,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "G-payoff",
@@ -397,7 +446,8 @@
     "metric": "track_error",
     "value": 1.0048710437706818,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "G-payoff",
@@ -405,7 +455,8 @@
     "metric": "track_error",
     "value": 0.03257076643008183,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-delay",
@@ -413,7 +464,8 @@
     "metric": "|tau_hat - tau|",
     "value": 0.4,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-delay",
@@ -421,7 +473,8 @@
     "metric": "|tau_hat - tau|",
     "value": 0.4,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-delay",
@@ -429,7 +482,8 @@
     "metric": "|tau_hat - tau|",
     "value": 0.10000000000000009,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-delay",
@@ -437,7 +491,8 @@
     "metric": "|tau_hat - tau|",
     "value": 0.0671695362058945,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-payoff",
@@ -445,7 +500,8 @@
     "metric": "closed-loop regret",
     "value": 0.6768387795036467,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-payoff",
@@ -453,7 +509,8 @@
     "metric": "closed-loop regret",
     "value": 0.6768387795036467,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-payoff",
@@ -461,7 +518,8 @@
     "metric": "closed-loop regret",
     "value": 0.01620990351881113,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-payoff",
@@ -469,7 +527,8 @@
     "metric": "closed-loop regret",
     "value": 0.0066907339976924884,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-payoff",
@@ -477,7 +536,8 @@
     "metric": "closed-loop regret",
     "value": 18953.50456987513,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "K-payoff",
@@ -485,7 +545,8 @@
     "metric": "closed-loop regret",
     "value": 0.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-direct",
@@ -493,7 +554,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 0.8395504626206656,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-spillover",
@@ -501,7 +563,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 0.9232244368832719,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-direct",
@@ -509,7 +572,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-spillover",
@@ -517,7 +581,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.0,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-direct",
@@ -525,7 +590,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.2837408756886246,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-spillover",
@@ -533,7 +599,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.33043506789514,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-direct",
@@ -541,7 +608,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.607712905471338,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-spillover",
@@ -549,7 +617,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.6310376831931717,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-direct",
@@ -557,7 +626,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 0.8832254529979099,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "N-fold-spillover",
@@ -565,7 +635,8 @@
     "metric": "MSE / random unit folds (2 clusters)",
     "value": 1.0034100518120257,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "exact"
   },
   {
     "track": "M-allocation",
@@ -573,7 +644,8 @@
     "metric": "lift",
     "value": 48.4307861328125,
     "lower_is_better": false,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "M-allocation",
@@ -581,7 +653,8 @@
     "metric": "lift",
     "value": 47.726715087890625,
     "lower_is_better": false,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "M-allocation",
@@ -589,7 +662,8 @@
     "metric": "lift",
     "value": 45.37312316894531,
     "lower_is_better": false,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "M-allocation",
@@ -597,7 +671,8 @@
     "metric": "lift",
     "value": 37.14183044433594,
     "lower_is_better": false,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "L-dcbo-stat",
@@ -605,7 +680,8 @@
     "metric": "regret",
     "value": 0.49745875290832,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-stat",
@@ -613,7 +689,8 @@
     "metric": "regret",
     "value": 0.3945886850530757,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-stat",
@@ -621,7 +698,8 @@
     "metric": "regret",
     "value": 0.06350647269637251,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-stat",
@@ -629,7 +707,8 @@
     "metric": "regret",
     "value": 0.26783434665367717,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-stat",
@@ -637,7 +716,8 @@
     "metric": "regret",
     "value": 0.542027279345806,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-ind",
@@ -645,7 +725,8 @@
     "metric": "regret",
     "value": 2.5448140958950294,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-ind",
@@ -653,7 +734,8 @@
     "metric": "regret",
     "value": 2.402552033093607,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-ind",
@@ -661,7 +743,8 @@
     "metric": "regret",
     "value": 1.173762555310463,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-ind",
@@ -669,7 +752,8 @@
     "metric": "regret",
     "value": 1.9342671679813357,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-ind",
@@ -677,7 +761,8 @@
     "metric": "regret",
     "value": 5.965612050749709,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-nonstat",
@@ -685,7 +770,8 @@
     "metric": "regret",
     "value": 1.3944847336942303,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-nonstat",
@@ -693,7 +779,8 @@
     "metric": "regret",
     "value": 1.5362886788962127,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-nonstat",
@@ -701,7 +788,8 @@
     "metric": "regret",
     "value": 4.110017231892476,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-nonstat",
@@ -709,7 +797,8 @@
     "metric": "regret",
     "value": 4.159872504815572,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "L-dcbo-nonstat",
@@ -717,7 +806,8 @@
     "metric": "regret",
     "value": 8.714987320184134,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "independent"
   },
   {
     "track": "E-systems",
@@ -725,7 +815,8 @@
     "metric": "solve_ms",
     "value": 0.6366369998431765,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   },
   {
     "track": "E-systems",
@@ -733,6 +824,7 @@
     "metric": "solve_ms",
     "value": 5.937824000284309,
     "lower_is_better": true,
-    "preregistration": null
+    "preregistration": null,
+    "oracle": "none"
   }
 ]
