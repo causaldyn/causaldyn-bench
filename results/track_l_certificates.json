@@ -1,0 +1,2755 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "x64": true,
+ "tube_span": 1.0,
+ "draws": 4000,
+ "exploration_sets": [
+  [
+   "X"
+  ],
+  [
+   "Z"
+  ],
+  [
+   "X",
+   "Z"
+  ]
+ ],
+ "facade_plans": {
+  "stat": {
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     -3.0
+    ]
+   ],
+   "regret": 0.0,
+   "restriction": 0.0
+  },
+  "ind": {
+   "levels": [
+    [
+     0.9930479797979799,
+     0.9965239999999999
+    ],
+    [
+     0.9930479797979799,
+     0.9965239999999999
+    ],
+    [
+     0.9930479797979799,
+     0.9965239999999999
+    ]
+   ],
+   "regret": 0.0,
+   "restriction": 0.0
+  },
+  "nonstat": {
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     0.0
+    ]
+   ],
+   "regret": 2.15551116464418,
+   "restriction": 2.15551116464418
+  }
+ },
+ "logs": [
+  {
+   "scm": "stat",
+   "seed": 0,
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.6022525326064514,
+   "committed_regret": 0.6022525326064514,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.918834989774407,
+   "loss": -0.31658245716795563,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.976, 2.234], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-1.798, 15.91], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +2.199\n  Z                    +0.008607",
+   "tolerance": 5.2421045555872485,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.976, 2.234], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-1.798, 15.91], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    20.622539213749896,
+    72.08291241281715,
+    162.3823718664591
+   ],
+   "predicted": [
+    -2.5188159658134652,
+    -3.565790637673312,
+    -4.91843034122639
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.002527212354232,
+    -5.853227685379735
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.6022525326064514,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 1,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.9033787989096764,
+   "committed_regret": 0.9033787989096764,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.015045725256100706,
+   "loss": 0.8883330736535757,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.303, 2.518], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -1.595\n  X                    +0.01855",
+   "tolerance": 7.410031415194519,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.303, 2.518], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    15.985296415612915,
+    47.365315332935474,
+    94.99085370714464
+   ],
+   "predicted": [
+    -1.3397333229557498,
+    -2.4768405854971816,
+    -3.4577131805605985
+   ],
+   "true": [
+    -1.8507004730255032,
+    -3.7014009460510064,
+    -5.55210141907651
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.9033787989096764,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 2,
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.6022525326064514,
+   "committed_regret": 0.6022525326064514,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.44152097288127745,
+   "loss": 0.16073155972517394,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.441, 2.66], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.1459, 21.87], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +2.079\n  Z                    +0.00766",
+   "tolerance": 5.979275382832256,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.441, 2.66], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.1459, 21.87], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    7.583997484893622,
+    29.36937782721911,
+    67.55161588948391
+   ],
+   "predicted": [
+    -2.281314978340036,
+    -3.357003302260321,
+    -4.848104526866922
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.002527212354232,
+    -5.853227685379735
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.6022525326064514,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 3,
+   "levels": [
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 0.0,
+   "committed_regret": 0.0,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.6369896530781993,
+   "loss": -0.6369896530781993,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.2645, 201], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -0.267\n  Z                    +0.0144",
+   "tolerance": 9.09432608690279,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.2645, 201], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    5.357895121059706,
+    11.766360699916351,
+    19.95122624871885
+   ],
+   "predicted": [
+    -0.3874426092802176,
+    -0.8497262077262904,
+    -1.4013075781627233
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.303653478657457,
+    -6.455480217986186
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.0,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 4,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 0.9033787989096764,
+   "committed_regret": 0.9033787989096764,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.9117077840980807,
+   "loss": -0.008328985188404303,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 1,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.181, 1.818], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -0.4586\n  Z                    -0.2276",
+   "tolerance": 5.161836226019476,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 1,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.181, 1.818], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    8.431494836676427,
+    29.021925735120046,
+    93.18520484967475
+   ],
+   "predicted": [
+    -0.9995857347375107,
+    -2.9948824206761664,
+    -7.893220245930073
+   ],
+   "true": [
+    -1.8507004730255032,
+    -3.7014009460510064,
+    -5.55210141907651
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    8.431494836676427,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.9033787989096764,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 5,
+   "levels": [
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.6022525326064514,
+   "committed_regret": 0.6022525326064514,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.6038694979164818,
+   "loss": -0.001616965310030416,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.161, 1.635], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.836, 15.09], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -1.303\n  X                    +0.2382",
+   "tolerance": 9.277013853647096,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.161, 1.635], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.836, 15.09], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    7.3222397235493455,
+    19.374969576953806,
+    38.13465086000435
+   ],
+   "predicted": [
+    0.606315660781755,
+    -1.7435433781709562,
+    -2.6282760439299078
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.002527212354232,
+    -5.853227685379735
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.6022525326064514,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 6,
+   "levels": [
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     -3.0
+    ]
+   ],
+   "regret": 0.0,
+   "committed_regret": 0.0,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.3036022884936971,
+   "loss": -0.3036022884936971,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.553, 2.328], first at step 2 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-1.058, 19.43], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -1.648\n  Z                    +0.05285",
+   "tolerance": 7.561640091586854,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.553, 2.328], first at step 2 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-1.058, 19.43], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    11.651907332850126,
+    26.380714468515453,
+    82.47992316713771
+   ],
+   "predicted": [
+    -1.1184576853252035,
+    -2.7369398401993488,
+    -5.8856694917708925
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.303653478657457,
+    -6.455480217986186
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.0,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 7,
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.6022525326064514,
+   "committed_regret": 0.6022525326064514,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.3187176454818399,
+   "loss": 0.2835348871246115,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.887, 3.37], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.4026, 24.89], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    +0.5832\n  X                    +0.2746",
+   "tolerance": 6.973494284334806,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.887, 3.37], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.4026, 24.89], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    7.264308186577119,
+    18.38669078598825,
+    35.41161992352702
+   ],
+   "predicted": [
+    -1.674881249080078,
+    -2.5160558100639467,
+    -3.3693577292382297
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.002527212354232,
+    -5.853227685379735
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.6022525326064514,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 8,
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.6022525326064514,
+   "committed_regret": 0.6022525326064514,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.17890730193895976,
+   "loss": 0.42334523066749163,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.7086, 113.6], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +2.321\n  Z                    +0.3749",
+   "tolerance": 7.145994186031304,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.7086, 113.6], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    5.671910354200663,
+    20.140190423473474,
+    44.94879557886089
+   ],
+   "predicted": [
+    -2.9827381749013218,
+    -4.157341688047199,
+    -5.681591516324357
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.002527212354232,
+    -5.853227685379735
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.6022525326064514,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "stat",
+   "seed": 9,
+   "levels": [
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 0.3011262663032257,
+   "committed_regret": 0.3011262663032257,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.6453916701641567,
+   "loss": -0.34426540386093096,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.1207, 178.7], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +2.422\n  Z                    +0.08759",
+   "tolerance": 8.071229025406751,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-0.1207, 178.7], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    10.006281512558335,
+    27.048031852031873,
+    59.82071172008203
+   ],
+   "predicted": [
+    -2.9992471480498715,
+    -4.407474399960706,
+    -6.221661707145236
+   ],
+   "true": [
+    -2.1518267393287287,
+    -4.303653478657457,
+    -6.15435395168296
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 0.3011262663032257,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 0,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 5.947298006497709,
+   "committed_regret": 5.947298006497709,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.8624677019467226,
+   "loss": 3.0848303045509864,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -0.4925\n  X                    +0.2511",
+   "tolerance": 5.632195645298701,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    9.417137349442184,
+    32.38764652165575,
+    118.57467724723159
+   ],
+   "predicted": [
+    -0.8568597999830663,
+    -3.089795243740202,
+    -9.56308807034895
+   ],
+   "true": [
+    -1.5230488477842104e-08,
+    -0.03663355333736381,
+    -0.07326709144423915
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    9.417137349442184,
+    32.38764652165575,
+    118.57467724723159
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.947298006497709,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 1,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 5.98392658903556,
+   "committed_regret": 5.98392658903556,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.413485527066962,
+   "loss": 3.570441061968598,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-1.594, 2.48], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -0.756\n  X                    -0.7444",
+   "tolerance": 5.766748642546284,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-1.594, 2.48], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    5.937845112301669,
+    14.58020291452385,
+    30.311252700701683
+   ],
+   "predicted": [
+    -1.2240904620984865,
+    -2.053570440770272,
+    -3.1279262970409487
+   ],
+   "true": [
+    -0.036633538106875335,
+    -0.036636023506631754,
+    -0.03663850890638817
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.98392658903556,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 2,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 6.020560111911948,
+   "committed_regret": 6.020560111911948,
+   "committed_levels_match": true,
+   "dcbo_regret": 3.4821084579541184,
+   "loss": 2.5384516539578295,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.269, 3.164], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-2.323, 2.354], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -1.381\n  X                    +0.4968",
+   "tolerance": 7.350831523758708,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.269, 3.164], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-2.323, 2.354], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    6.569733253574018,
+    20.30445873543396,
+    55.23030025343607
+   ],
+   "predicted": [
+    -1.259096673222086,
+    -2.194304838010325,
+    -4.283713928144273
+   ],
+   "true": [
+    -1.5230488477842104e-08,
+    -2.5006302448974147e-06,
+    -4.986030001316987e-06
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 6.020560111911948,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 3,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 5.910664483621323,
+   "committed_regret": 5.910664483621323,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.2735602969502193,
+   "loss": 3.637104186671104,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-3.03, 1.754], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -1.038\n  Z                    -0.9603",
+   "tolerance": 7.885485501383858,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-3.03, 1.754], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    9.601313647575832,
+    32.32672069687259,
+    76.1521967797487
+   ],
+   "predicted": [
+    -1.0112098389202158,
+    -2.34794546661331,
+    -4.114999217051585
+   ],
+   "true": [
+    -0.036633538106875335,
+    -0.07326707621375067,
+    -0.109900614320626
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.910664483621323,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 4,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 6.020560111911948,
+   "committed_regret": 6.020560111911948,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.5739733573936596,
+   "loss": 3.446586754518288,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.148, 4.207], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +1.971\n  Z                    -0.3852",
+   "tolerance": 6.571304181148364,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.148, 4.207], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    8.628114503211565,
+    28.287562178971505,
+    70.90659583041024
+   ],
+   "predicted": [
+    -2.623083949988331,
+    -4.314356469885271,
+    -6.923716210269415
+   ],
+   "true": [
+    -1.5230488477842104e-08,
+    -2.5006302448974147e-06,
+    -4.986030001316987e-06
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 6.020560111911948,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 5,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 5.98392658903556,
+   "committed_regret": 5.98392658903556,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.677753199470312,
+   "loss": 3.3061733895652483,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-3.064, 2.2], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -2.11\n  X                    -0.8216",
+   "tolerance": 6.10762896896699,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-3.064, 2.2], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    9.514991234079378,
+    31.267042349646715,
+    79.99050962298948
+   ],
+   "predicted": [
+    -1.749277835421652,
+    -3.026417403388897,
+    -5.499097224181078
+   ],
+   "true": [
+    -0.036633538106875335,
+    -0.036636023506631754,
+    -0.03663850890638817
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.98392658903556,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 6,
+   "levels": [
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 5.947295536328442,
+   "committed_regret": 5.947295536328442,
+   "committed_levels_match": true,
+   "dcbo_regret": 1.0267466529962408,
+   "loss": 4.9205488833322,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -2.294\n  Z                    +0.7816",
+   "tolerance": 6.4730347819606555,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    6.4984556895056516,
+    21.901783801997627,
+    64.99456212691163
+   ],
+   "predicted": [
+    -1.4087106901278994,
+    -3.1715212549481646,
+    -6.355489512061125
+   ],
+   "true": [
+    -2.4853997564195726e-06,
+    -0.036636023506631754,
+    -0.07326956161350709
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    6.4984556895056516,
+    21.901783801997627,
+    64.99456212691163
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.947295536328442,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 7,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 5.910664483621323,
+   "committed_regret": 5.910664483621323,
+   "committed_levels_match": true,
+   "dcbo_regret": 3.1505756024412115,
+   "loss": 2.7600888811801116,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -0.593\n  X                    -0.0461",
+   "tolerance": 5.964310081212515,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    8.085673273641888,
+    15.747889948600802,
+    24.829744586592003
+   ],
+   "predicted": [
+    -0.9683700025535631,
+    -2.232405607193649,
+    -3.882380312713763
+   ],
+   "true": [
+    -0.036633538106875335,
+    -0.07326707621375067,
+    -0.109900614320626
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    8.085673273641888,
+    15.747889948600802,
+    24.829744586592003
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.910664483621323,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 8,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 5.910664483621323,
+   "committed_regret": 5.910664483621323,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.1245070075166756,
+   "loss": 3.7861574761046475,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -1.377\n  X                    -0.4774",
+   "tolerance": 5.783857293997977,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    9.406776356248653,
+    8.759301002959312,
+    8.903707692862374
+   ],
+   "predicted": [
+    -1.2800101145607847,
+    -1.413035962190359,
+    -1.4268607561793025
+   ],
+   "true": [
+    -0.036633538106875335,
+    -0.07326707621375067,
+    -0.109900614320626
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    9.406776356248653,
+    9.406776356248653,
+    9.406776356248653
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 5.910664483621323,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "ind",
+   "seed": 9,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 6.020560111911948,
+   "committed_regret": 6.020560111911948,
+   "committed_levels_match": true,
+   "dcbo_regret": 2.862963155214172,
+   "loss": 3.157596956697776,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.607, 3.637], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -0.9112\n  X                    +0.7792",
+   "tolerance": 6.390361099335289,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.607, 3.637], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    6.453554028608597,
+    13.925566967398913,
+    26.516996028994605
+   ],
+   "predicted": [
+    -1.7136247103505056,
+    -2.4643240897066665,
+    -3.533696893661976
+   ],
+   "true": [
+    -1.5230488477842104e-08,
+    -2.5006302448974147e-06,
+    -4.986030001316987e-06
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 0.0,
+   "within_pair": 6.020560111911948,
+   "facade_floor": 0.0,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 0,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 11.356945916202285,
+   "committed_regret": 11.356945916202285,
+   "committed_levels_match": true,
+   "dcbo_regret": 1.358346220334866,
+   "loss": 9.99859969586742,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.976, 2.234], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -3.291\n  X                    +0.04087",
+   "tolerance": 27.228978625238476,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.976, 2.234], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    15.198253415336408,
+    37.606019630019425,
+    62.83669429793594
+   ],
+   "predicted": [
+    1.6274019189014348,
+    2.8067030267312143,
+    -1.516665432986894
+   ],
+   "true": [
+    6.656854249492381,
+    -3.6568542494923806,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 10.184718294492798,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 1,
+   "levels": [
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 5.15551116464418,
+   "committed_regret": 5.15551116464418,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.3005215671012209,
+   "loss": 4.854989597542959,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 1,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.303, 2.518], first at step 2 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-7.982, 1.618], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -2.417\n  X                    +0.2081",
+   "tolerance": 42.24220432833252,
+   "tube_same_plan": true,
+   "tube_certificate_status": "partial",
+   "tube_certified_horizon": 1,
+   "tube_lever_range_step": 1,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-1.303, 2.518], first at step 2 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-7.982, 1.618], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    26.17261171200667,
+    67.26866097565565,
+    74.95614131931065
+   ],
+   "predicted": [
+    3.721089292749409,
+    -3.297211375580198,
+    -1.4481830562134643
+   ],
+   "true": [
+    5.47213595499958,
+    -8.47213595499958,
+    8.47213595499958
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    26.17261171200667,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 2.15551116464418,
+   "within_pair": 3.0,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 2,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 5.356945916202288,
+   "committed_regret": 5.356945916202288,
+   "committed_levels_match": true,
+   "dcbo_regret": 1.351626513292402,
+   "loss": 4.005319402909886,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.441, 2.66], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -5.89\n  X                    +4.799",
+   "tolerance": 26.24061612378825,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.441, 2.66], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    16.441132658302646,
+    43.90291160499007,
+    98.73265014192778
+   ],
+   "predicted": [
+    -3.913279223775994,
+    -9.166316574880447,
+    -16.21779433410667
+   ],
+   "true": [
+    6.656854249492381,
+    -9.65685424949238,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 4.184718294492801,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 3,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 11.356945916202285,
+   "committed_regret": 11.356945916202285,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.38920901843806455,
+   "loss": 10.96773689776422,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -2.78\n  X                    +0.6887",
+   "tolerance": 25.388348451700644,
+   "tube_same_plan": true,
+   "tube_certificate_status": "partial",
+   "tube_certified_horizon": 2,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    10.89232699067532,
+    23.489991862448747,
+    36.79249281840491
+   ],
+   "predicted": [
+    1.413516870058174,
+    3.0569468123877734,
+    -2.0276885146916315
+   ],
+   "true": [
+    6.656854249492381,
+    -3.6568542494923806,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    10.89232699067532,
+    23.489991862448747,
+    36.79249281840491
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 10.184718294492798,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 4,
+   "levels": [
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ]
+   ],
+   "regret": 5.15551116464418,
+   "committed_regret": 5.15551116464418,
+   "committed_levels_match": true,
+   "dcbo_regret": 3.0404507703025594,
+   "loss": 2.1150603943416204,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 1,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.181, 1.818], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -12.6\n  Z                    +3.869",
+   "tolerance": 323.498420401049,
+   "tube_same_plan": true,
+   "tube_certificate_status": "partial",
+   "tube_certified_horizon": 1,
+   "tube_lever_range_step": 1,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-3.181, 1.818], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    163.75434614011544,
+    1405.9574613832274,
+    14151.767283504425
+   ],
+   "predicted": [
+    -2.5427338687412044,
+    33.97500628790948,
+    -328.99212380429486
+   ],
+   "true": [
+    5.47213595499958,
+    -8.47213595499958,
+    8.47213595499958
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    163.75434614011544,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 2.15551116464418,
+   "within_pair": 3.0,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 5,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 5.356945916202288,
+   "committed_regret": 5.356945916202288,
+   "committed_levels_match": true,
+   "dcbo_regret": 1.2130506225841486,
+   "loss": 4.143895293618139,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.161, 1.635], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-10.11, 2.494], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +9.209\n  Z                    -7.194",
+   "tolerance": 27.664768181095955,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.161, 1.635], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    },
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'Z' outside the range the panel logged, [-10.11, 2.494], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    14.630689818488552,
+    46.12325078558811,
+    61.10247970239712
+   ],
+   "predicted": [
+    -8.46363966614599,
+    -10.453416718438628,
+    -10.921207512234709
+   ],
+   "true": [
+    6.656854249492381,
+    -9.65685424949238,
+    9.65685424949238
+   ],
+   "outside": [
+    true,
+    false,
+    false
+   ],
+   "coverage": [
+    0.3,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 4.184718294492801,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 6,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 11.356945916202285,
+   "committed_regret": 11.356945916202285,
+   "committed_levels_match": true,
+   "dcbo_regret": 1.2415579792535887,
+   "loss": 10.115387936948697,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 0,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.553, 2.328], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -1.571\n  X                    +0.2186",
+   "tolerance": 27.3249369472487,
+   "tube_same_plan": true,
+   "tube_certificate_status": "uncertified",
+   "tube_certified_horizon": 0,
+   "tube_lever_range_step": 0,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.553, 2.328], first at step 0 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    13.873497662808314,
+    30.565915810315115,
+    58.57859648954344
+   ],
+   "predicted": [
+    2.0901324355092044,
+    1.2223171704612863,
+    0.2369241898034462
+   ],
+   "true": [
+    6.656854249492381,
+    -3.6568542494923806,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    null,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 10.184718294492798,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 7,
+   "levels": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     -4.0,
+     -3.0
+    ],
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "regret": 15.34022945913698,
+   "committed_regret": 15.34022945913698,
+   "committed_levels_match": true,
+   "dcbo_regret": 1.0345234416662619,
+   "loss": 14.305706017470719,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": 1,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.887, 3.37], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    -2.96\n  Z                    -0.7802",
+   "tolerance": 325.004231201594,
+   "tube_same_plan": true,
+   "tube_certificate_status": "partial",
+   "tube_certified_horizon": 1,
+   "tube_lever_range_step": 1,
+   "tube_warnings": [
+    {
+     "logger": "chc.decision",
+     "level": "WARNING",
+     "event": "lever_range",
+     "message": "the plan sets 'X' outside the range the panel logged, [-2.887, 3.37], first at step 1 of 3; the fitted channel is extrapolated there, and the tube's error, read at the log's actions, does not price that, so the certified horizon ends there"
+    }
+   ],
+   "radius": [
+    15.217795854608438,
+    55.84394648463549,
+    128.32757563059963
+   ],
+   "predicted": [
+    2.796579443486822,
+    1.4065056508414915,
+    -0.0068915255686206045
+   ],
+   "true": [
+    6.656854249492381,
+    -3.6568542494923806,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    15.217795854608438,
+    null,
+    null
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 5.15551116464418,
+   "within_pair": 10.1847182944928,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 8,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     1.0,
+     -3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 11.356945916202285,
+   "committed_regret": 11.356945916202285,
+   "committed_levels_match": true,
+   "dcbo_regret": 0.5227231130442433,
+   "loss": 10.834222803158042,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  Z                    -2.619\n  X                    +0.346",
+   "tolerance": 29.72963636552813,
+   "tube_same_plan": true,
+   "tube_certificate_status": "partial",
+   "tube_certified_horizon": 1,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    15.621113210862996,
+    31.682983007850847,
+    58.608064283792466
+   ],
+   "predicted": [
+    2.3566543170136782,
+    2.5459058387777675,
+    -1.2927819161711582
+   ],
+   "true": [
+    6.656854249492381,
+    -3.6568542494923806,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    15.621113210862996,
+    31.682983007850847,
+    58.608064283792466
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 10.184718294492798,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  },
+  {
+   "scm": "nonstat",
+   "seed": 9,
+   "levels": [
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ],
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "regret": 5.356945916202288,
+   "committed_regret": 5.356945916202288,
+   "committed_levels_match": true,
+   "dcbo_regret": 3.4928380909249492,
+   "loss": 1.8641078252773386,
+   "identification": "identified",
+   "adjustment_status": "identified",
+   "certificate_status": "not_evaluated",
+   "certified_horizon": null,
+   "trustworthy_steps": 0,
+   "lever_range_step": null,
+   "estimability": "estimable",
+   "regret_status": "refused",
+   "warnings": [],
+   "explain": "levers ranked by reach on 'Y' (channel x box width):\n  X                    +5.677\n  Z                    -3.661",
+   "tolerance": 33.319025782871584,
+   "tube_same_plan": true,
+   "tube_certificate_status": "certified",
+   "tube_certified_horizon": 3,
+   "tube_lever_range_step": null,
+   "tube_warnings": [],
+   "radius": [
+    14.625278421663307,
+    21.75515728514395,
+    21.685648341706916
+   ],
+   "predicted": [
+    -3.3380843727899805,
+    -3.0760546625874934,
+    -3.096623216692498
+   ],
+   "true": [
+    6.656854249492381,
+    -9.65685424949238,
+    9.65685424949238
+   ],
+   "outside": [
+    false,
+    false,
+    false
+   ],
+   "coverage": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "certifiable_from": [
+    14.625278421663307,
+    21.75515728514395,
+    21.75515728514395
+   ],
+   "certified_outside": 0,
+   "certifiable_outside": 0,
+   "restriction": 1.172227621709487,
+   "within_pair": 4.184718294492801,
+   "facade_floor": 2.15551116464418,
+   "corner": true
+  }
+ ]
+}

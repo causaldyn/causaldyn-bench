@@ -67,6 +67,7 @@ from typing import Any
 import jax.numpy as jnp
 import numpy as np
 from chc import CausalGraph, Lever, Panel, Target, prescribe
+from chc.decision import Prescription
 
 from causaldyn_bench.dcbo_scm import (
     DOMAIN,
@@ -201,17 +202,19 @@ def _panel(log: dict[str, Array], seed: int) -> Panel:
     )
 
 
-def chc_decisions(
-    scm: DynamicSCM, seed: int, *, span: float = SETPOINT_SPAN
-) -> tuple[Decision, ...]:
-    """``prescribe``'s schedule on the seed's log, planned from the zero history.
+def chc_prescription(
+    scm: DynamicSCM, seed: int, *, span: float = SETPOINT_SPAN, tolerance: float | None = None
+) -> Prescription:
+    """``prescribe`` on the seed's log, planned from the zero history.
 
     The graph is the SCM's within-slice DAG, from which ``prescribe`` derives the adjustment set.
-    Euler, because the SCM is a discrete recursion and the one-step map *is* the model.
+    Euler, because the SCM is a discrete recursion and the one-step map *is* the model. The arm
+    passes no ``tolerance``, so its certificate has no tube; ``scripts/track_l_certificates.py``
+    passes one to read the tube against the SCM.
     """
     log = sample_log(scm, seed)
     lo, hi = float(np.min(log["Y"])), float(np.max(log["Y"]))
-    prescription = prescribe(
+    return prescribe(
         _panel(log, seed),
         levers=[Lever(name, *DOMAIN[name]) for name in ("X", "Z")],
         target=Target("Y", value=lo - span * (hi - lo)),
@@ -222,7 +225,15 @@ def chc_decisions(
         seed=seed,
         # the track's published numbers were read under the polynomial nuisances
         nuisance_knots=None,
+        tolerance=tolerance,
     )
+
+
+def chc_decisions(
+    scm: DynamicSCM, seed: int, *, span: float = SETPOINT_SPAN
+) -> tuple[Decision, ...]:
+    """``prescribe``'s schedule on the seed's log (:func:`chc_prescription`)."""
+    prescription = chc_prescription(scm, seed, span=span)
     magnitudes = np.asarray(prescription.schedule.magnitudes, dtype=float)
     return tuple(Decision(("X", "Z"), (float(x), float(z))) for x, z in magnitudes)
 
