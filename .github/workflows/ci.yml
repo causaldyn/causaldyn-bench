@@ -121,3 +121,33 @@ jobs:
         run: uv run pytest
         env:
           JAX_ENABLE_X64: "1"
+
+  # Each `preregistration-*` tag's message holds `sha256sum` lines of the pre-registered files. This
+  # job re-checks them against the public mixdyn repository, which a reader outside the project can
+  # fetch. The tags name mixdyn-private commits that the public repository does not hold, so the
+  # public commit is pinned here; it carries the same file bytes. Signatures are not checked here:
+  # the runner has no allowed-signers file. `results/preregistration_tags.md` records that check.
+  preregistration-tags:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: causaldyn-bench
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: causaldyn/mixdyn
+          ref: 980bef48fcc1fefe85e0890e4d91afc549a94bfc
+          path: mixdyn
+      - name: Check every pre-registration tag's hashes
+        run: |
+          set -euo pipefail
+          tags=$(git -C causaldyn-bench tag -l 'preregistration-*')
+          test -n "$tags"
+          for tag in $tags; do
+            echo "== $tag"
+            git -C causaldyn-bench cat-file -p "$tag" | grep -E '^[0-9a-f]{64}  ' > "$RUNNER_TEMP/$tag.sha256"
+            test -s "$RUNNER_TEMP/$tag.sha256"
+            (cd mixdyn && sha256sum -c "$RUNNER_TEMP/$tag.sha256")
+          done

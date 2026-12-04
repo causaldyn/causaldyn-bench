@@ -615,6 +615,14 @@ prints the SHA-256 of the pre-registration its run declares, in its header and i
 (`causaldyn_bench.scorecard.report`), and is not written without it; a test reads every committed
 scored report against its file, so a report whose file changed after its tag, or is gone, fails.
 
+Tags exist for M2, M4 and M5. The tags name mixdyn commits that the public mixdyn repository does
+not hold; the files' bytes are public, and CI job `preregistration-tags` re-checks them on every
+push. `results/preregistration_tags.md` records each tag's signature, remote and hash checks.
+**M3 has no public time-stamp before the run.** In mixdyn's words: "The repository was private
+when the file was frozen and while the run ran (2026-11-17 to 2026-11-20). Nothing public shows
+that the file was not changed after the results were known; the hash shows only that this file is
+the one the run declared." The six geo verdicts rest on M3.
+
 ### Reproducing a cell
 
 ```bash
