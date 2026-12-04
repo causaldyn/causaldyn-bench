@@ -621,7 +621,10 @@ push. `results/preregistration_tags.md` records each tag's signature, remote and
 **M3 has no public time-stamp before the run.** In mixdyn's words: "The repository was private
 when the file was frozen and while the run ran (2026-11-17 to 2026-11-20). Nothing public shows
 that the file was not changed after the results were known; the hash shows only that this file is
-the one the run declared." The six geo verdicts rest on M3.
+the one the run declared." The six geo verdicts rest on M3. GitHub's activity log of the then-private
+repository, exported to `results/preregistration_m3_github_activity.json`, records the branch
+holding the frozen file at 2026-11-17 20:22:16 UTC, 46 minutes before M3's instance was
+provisioned; that log is readable by the repository's admins only.
 
 ### Reproducing a cell
 

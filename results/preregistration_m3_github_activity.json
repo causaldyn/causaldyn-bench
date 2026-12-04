@@ -1,0 +1,34 @@
+{
+  "source": "GET https://api.github.com/repos/causaldyn/mixdyn-private/activity?time_period=quarter",
+  "exported_utc": "2026-12-05",
+  "note": "GitHub's activity log of the then-private repository; readable by its admins only. Exported because GitHub keeps it for a limited time.",
+  "activities": [
+    {
+      "id": 50737468413,
+      "timestamp": "2026-11-17T20:22:16Z",
+      "ref": "refs/heads/m3-scored",
+      "activity_type": "branch_creation",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "183ca759db87ae572061cbea2e823e9ef60c25d3",
+      "actor": "ilgrad"
+    },
+    {
+      "id": 51126189358,
+      "timestamp": "2026-11-20T09:54:00Z",
+      "ref": "refs/heads/main",
+      "activity_type": "push",
+      "before": "32cacdf881f988409fc6ba0d55b3e367e3bfa8af",
+      "after": "183ca759db87ae572061cbea2e823e9ef60c25d3",
+      "actor": "ilgrad"
+    },
+    {
+      "id": 51224987631,
+      "timestamp": "2026-11-21T01:57:34Z",
+      "ref": "refs/heads/main",
+      "activity_type": "push",
+      "before": "183ca759db87ae572061cbea2e823e9ef60c25d3",
+      "after": "a8dce28160166e4e57eb1991c1537d295fecf374",
+      "actor": "ilgrad"
+    }
+  ]
+}

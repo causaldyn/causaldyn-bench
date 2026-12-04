@@ -24,6 +24,13 @@ The signature check above was run on the maintainer's machine.
 **M3 has no tag.** Its pre-registration (`scorecard/preregistration/m3.md`, SHA-256
 `d684b25ccae0e3574fe2f962097e399c9f400f0641e52431cf794e131763d924`, the same bytes on public
 mixdyn `980bef4`) was frozen on 2026-11-17 at mixdyn commit `183ca75`, in a repository that was
-private then. Nothing public dates it before the run. The six geo verdicts rest on M3. A post-run
-tag can fix the file from now on; it cannot date it before the run. Whether to sign and push one,
-named `record-m3-postrun` and never `preregistration-m3`, is the maintainer's call.
+private then. Nothing public dates it before the run. The six geo verdicts rest on M3.
+
+GitHub's activity log of that repository dates it, and was exported on 2026-12-05 to
+`results/preregistration_m3_github_activity.json`, because GitHub keeps the log for a limited
+time. It records the branch `m3-scored` created at `183ca759` at 2026-11-17 20:22:16 UTC. M3's
+instance was provisioned at 21:08 UTC the same day, 46 minutes later, and `183ca759` holds
+`m3.md` with the SHA-256 above. The log is GitHub's, not the project's, but it is readable only by
+the repository's admins, so an outside reader has the export, not the source. No post-run tag was
+made: from now on the public mixdyn repository fixes the bytes, and a tag cannot date the file
+before the run.
