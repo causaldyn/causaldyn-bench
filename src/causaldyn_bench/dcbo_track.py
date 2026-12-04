@@ -297,6 +297,25 @@ def track_dcbo(seeds: Sequence[int] = SEEDS, reference: Path = REFERENCE) -> lis
     return out
 
 
+def leaderboard_notes(results: Path = Path("results")) -> dict[str, str]:
+    """The leaderboard's line under each SCM's table: the precision its CHC row was fitted at,
+    beside the committed report's precision and reading, since the CHC fit moves with it. Empty
+    when the report is not there to read."""
+    path = results / "track_l.json"
+    if not path.exists():
+        return {}
+    record = json.loads(path.read_text())
+    here = "float64" if jnp.zeros(()).dtype == jnp.float64 else "float32"
+    there = "float64" if record["x64"] else "float32"
+    return {
+        f"L-dcbo-{name}": (
+            f"{CHC} fitted at {here}, the precision this page ran at; `results/track_l.md` fits "
+            f"it at {there} (`just track-l`) and reads {scm['total'][CHC]['mean']:.4f}."
+        )
+        for name, scm in record["scms"].items()
+    }
+
+
 @dataclass(frozen=True)
 class Interval:
     """A mean over seeds with a percentile bootstrap interval."""

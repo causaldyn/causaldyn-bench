@@ -215,6 +215,8 @@ not pre-registered (exploratory)
 | 4 | DCBO | 0.4975 |
 | 5 | CHC-prescribe | 0.5420 |
 
+CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 0.5119.
+
 ## L-dcbo-ind  (metric: regret, lower is better)
 
 not pre-registered (exploratory)
@@ -227,6 +229,8 @@ not pre-registered (exploratory)
 | 4 | DCBO | 2.5448 |
 | 5 | CHC-prescribe | 5.9656 |
 
+CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 5.9656.
+
 ## L-dcbo-nonstat  (metric: regret, lower is better)
 
 not pre-registered (exploratory)
@@ -238,6 +242,8 @@ not pre-registered (exploratory)
 | 3 | ABO | 4.1100 |
 | 4 | BO | 4.1599 |
 | 5 | CHC-prescribe | 8.7150 |
+
+CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 8.7150.
 
 ## E-systems  (metric: solve_ms, lower is better)
 

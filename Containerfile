@@ -1,10 +1,10 @@
 # The bench's reproduction image: CPU only, every package pinned by the bench's locks.
 #
 # Build it from a directory that holds this repository and the library side by side, as uv.lock's
-# path dependency reads them, the library at the tag of the version uv.lock names:
+# path dependency reads them, the library at <tag>, the tag of the version uv.lock names:
 #
 #   git clone https://github.com/causaldyn/causaldyn-bench
-#   git clone --branch v1.5.0 https://github.com/causaldyn/causal-hybrid-control
+#   git clone --branch <tag> https://github.com/causaldyn/causal-hybrid-control
 #   podman build -f causaldyn-bench/Containerfile -t causaldyn-bench-reproduce .
 #   podman run --rm causaldyn-bench-reproduce            # scripts/reproduce.sh
 #

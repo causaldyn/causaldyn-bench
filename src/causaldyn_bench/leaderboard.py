@@ -12,6 +12,7 @@ from typing import Any, Literal
 
 from causaldyn_bench.adaptive_cv import track_adaptive_cv
 from causaldyn_bench.allocation import track_allocation
+from causaldyn_bench.dcbo_track import leaderboard_notes as dcbo_notes
 from causaldyn_bench.dcbo_track import track_dcbo
 from causaldyn_bench.delay_identification import track_delay_identification
 from causaldyn_bench.dynamic_effect import track_dynamic_effect
@@ -195,9 +196,11 @@ def to_markdown(results: list[TrackResult], notes: dict[str, str] | None = None)
 
 def track_notes(out_dir: str = "results") -> dict[str, str]:
     """The paragraphs the snapshot prints under a track's table, read off the track's own
-    committed runs: Track H's places its one market among the runs' markets."""
+    committed runs: Track H's places its one market among the runs' markets, and Track L's name
+    the precision CHC's row was fitted at beside its report's."""
+    notes = dcbo_notes(Path(out_dir))
     note = marketplace_note(Path(out_dir))
-    return {} if note is None else {MARKETPLACE_TRACK: note}
+    return notes if note is None else {MARKETPLACE_TRACK: note, **notes}
 
 
 def save_results(results: list[TrackResult], out_dir: str = "results") -> Path:
