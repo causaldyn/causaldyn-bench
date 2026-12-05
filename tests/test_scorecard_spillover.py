@@ -43,28 +43,30 @@ HORIZON = PLANNED + LENGTH - 1
 # AVX2 laptop, whose compiled kernels move the exports' last bits. On a third class, record what
 # origin/main reads there and check that the change reads the same before adding it.
 # One pair per machine class on each of the lock's forks. Python 3.11's fork holds older numpy and
-# jax, which move rung 4's readings by at most 3e-13, relative, and leave rung 0 alone.
+# jax, which move rung 4's readings by at most 3e-13, relative, and leave rung 0 alone. jax 0.12
+# moved both rungs on the main fork, whose two pairs are now the AVX2 laptop's and the AVX-512
+# GitHub runners', each read on the lock that took jax 0.12.1.
 DIGESTS = {
     (GEO, "policy-0"): {
-        ("b35cccc30d161f74", "6960cc8dcd601dd1"),
+        ("9c0313943d1f47dd", "f6abd81de20d1303"),
         ("c57bfe6a8f35bb92", "01b5f9dc59d2abda"),
         ("b35cccc30d161f74", "a17bf8c99848239b"),
         ("b9ff110d6eb32c4e", "6df546ec801a08fe"),
     },
     (GEO, "policy-0.5"): {
-        ("a846b14a3a7adf90", "7876835bb73ac1b3"),
+        ("3d1d93c6bfaed57e", "9a4e7b4c4d1b9615"),
         ("c94dd4aece2191ce", "5e26c0769a383083"),
         ("a846b14a3a7adf90", "991a4eefcb0a00d4"),
         ("f752b9f84a1fda67", "937991d1d9a1f1ab"),
     },
     (FEW_GEOS, "geos-3"): {
-        ("ef143986dfd2274a", "1859cea3dad99599"),
+        ("bf2a4526a571b908", "88d8a3548e73e5e3"),
         ("f482d908133282a5", "dcbe4fdd21c469b0"),
         ("ef143986dfd2274a", "e8960e342c27c881"),
         ("98888ed7bff6dcb1", "fa3309ae7fecfe9d"),
     },
     (FEW_GEOS, "geos-50"): {
-        ("93e080fc8fbe9bdc", "06667d86d2629408"),
+        ("d5013ac7702c7bc9", "1814e77188a27fe4"),
         ("cac0d76a513865b0", "0288820415224f9d"),
         ("93e080fc8fbe9bdc", "0ea6c7767ff7693f"),
         ("62b3b75f5933f620", "37422de79c4aaea8"),
