@@ -14,14 +14,14 @@ from dataclasses import asdict, dataclass, field
 
 import numpy as np
 import pandas as pd
-from src.demand.TravelerModels import (  # ty: ignore[unresolved-import]
+from src.demand.TravelerModels import (  # ty: ignore[import-not-found]
     IndividualConstraintRequest,
     PriceSensitiveIndividualConstraintRequest,
 )
-from src.fleetctrl.pricing.DynamicPricingBase import (  # ty: ignore[unresolved-import]
+from src.fleetctrl.pricing.DynamicPricingBase import (  # ty: ignore[import-not-found]
     DynamicPricingBase,
 )
-from src.misc.globals import (  # ty: ignore[unresolved-import]
+from src.misc.globals import (  # ty: ignore[import-not-found]
     G_OFFER_FARE,
     G_OP_FARE_B,
     G_OP_FARE_D,

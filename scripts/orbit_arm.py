@@ -99,7 +99,7 @@ import numpy as np
 import pandas as pd
 from arm_machine import machine
 from geo_export import geo, national
-from orbit.models import KTR  # ty: ignore[unresolved-import]
+from orbit.models import KTR  # ty: ignore[import-not-found]
 from scipy.optimize import brentq, minimize
 
 FIRST_MONDAY = "2023-01-02"

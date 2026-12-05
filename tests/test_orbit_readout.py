@@ -32,9 +32,9 @@ def _load(patch, name):
 @pytest.fixture(scope="module")
 def arm():
     models = types.ModuleType("orbit.models")
-    models.KTR = object  # ty: ignore[unresolved-attribute]
+    models.KTR = object  # ty: ignore[missing-attribute]
     package = types.ModuleType("orbit")
-    package.models = models  # ty: ignore[unresolved-attribute]
+    package.models = models  # ty: ignore[missing-attribute]
     with pytest.MonkeyPatch.context() as patch:
         patch.setitem(sys.modules, "orbit", package)
         patch.setitem(sys.modules, "orbit.models", models)

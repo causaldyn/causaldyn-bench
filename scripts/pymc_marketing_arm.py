@@ -160,25 +160,25 @@ import warnings
 from pathlib import Path
 from typing import Any
 
-import arviz as az  # ty: ignore[unresolved-import]
+import arviz as az  # ty: ignore[import-not-found]
 import numpy as np
 import pandas as pd
-import pytensor  # ty: ignore[unresolved-import]
-import xarray as xr  # ty: ignore[unresolved-import]
+import pytensor  # ty: ignore[import-not-found]
+import xarray as xr  # ty: ignore[import-not-found]
 from arm_machine import machine
 from geo_export import cells, geo, panel
-from pymc_marketing.hsgp_kwargs import HSGPKwargs  # ty: ignore[unresolved-import]
-from pymc_marketing.mmm import (  # ty: ignore[unresolved-import]
+from pymc_marketing.hsgp_kwargs import HSGPKwargs  # ty: ignore[import-not-found]
+from pymc_marketing.mmm import (  # ty: ignore[import-not-found]
     MMM,
     GeometricAdstock,
     HillSaturation,
     LogisticSaturation,
 )
-from pymc_marketing.mmm.constraints import (  # ty: ignore[unresolved-import]
+from pymc_marketing.mmm.constraints import (  # ty: ignore[import-not-found]
     Constraint,
     build_default_sum_constraint,
 )
-from pymc_marketing.mmm.tvp import create_hsgp_from_config  # ty: ignore[unresolved-import]
+from pymc_marketing.mmm.tvp import create_hsgp_from_config  # ty: ignore[import-not-found]
 from pymc_marketing_lift import apportioned, taken
 
 pytensor.config.numba__cache = False

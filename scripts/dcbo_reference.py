@@ -43,23 +43,23 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from dcbo.experimental.experiments import (  # ty: ignore[unresolved-import]
+from dcbo.experimental.experiments import (  # ty: ignore[import-not-found]
     optimal_sequence_of_interventions,
     run_all_opt_models,
 )
-from dcbo.utils.dag_utils.graph_functions import (  # ty: ignore[unresolved-import]
+from dcbo.utils.dag_utils.graph_functions import (  # ty: ignore[import-not-found]
     make_graphical_model,
 )
-from dcbo.utils.sem_utils.sem_estimate import build_sem_hat  # ty: ignore[unresolved-import]
-from dcbo.utils.sem_utils.toy_sems import (  # ty: ignore[unresolved-import]
+from dcbo.utils.sem_utils.sem_estimate import build_sem_hat  # ty: ignore[import-not-found]
+from dcbo.utils.sem_utils.toy_sems import (  # ty: ignore[import-not-found]
     NonStationaryDependentSEM,
     StationaryDependentSEM,
     StationaryIndependentSEM,
 )
-from dcbo.utils.sequential_intervention_functions import (  # ty: ignore[unresolved-import]
+from dcbo.utils.sequential_intervention_functions import (  # ty: ignore[import-not-found]
     get_interventional_grids,
 )
-from networkx import MultiDiGraph  # ty: ignore[unresolved-import]
+from networkx import MultiDiGraph  # ty: ignore[import-not-found]
 
 DCBO_COMMIT = "85a9bdfa3552d2227fb03f481cb47c3b26b8bf33"
 METHODS = ("DCBO", "CBO", "ABO", "BO")

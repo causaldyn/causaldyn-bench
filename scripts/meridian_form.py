@@ -89,8 +89,8 @@ def transformed(inputs: Path, outputs: Path) -> None:
     import platform
 
     import numpy as np
-    from meridian import backend  # ty: ignore[unresolved-import]
-    from meridian.model import (  # ty: ignore[unresolved-import]
+    from meridian import backend  # ty: ignore[import-not-found]
+    from meridian.model import (  # ty: ignore[import-not-found]
         adstock_hill,
         prior_distribution,
         spec,
