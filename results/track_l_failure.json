@@ -1,0 +1,7068 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "boot": 10000,
+ "x64": true,
+ "chc_version": "1.6.0",
+ "setpoint_span": 1000.0,
+ "near_span": 1.0,
+ "step_ratio": 100.0,
+ "experiment_rows": 30,
+ "how": {
+  "objective": "`Target(\"Y\", value=schedule)`, step t's set point `1000 * 100^(T-1-t)` log-ranges below the lowest logged `Y`, so the cost weighs `Y_0` before `Y_1` before `Y_2`, DCGO's order.",
+  "variables": "DCBO's exploration set at each step, from its run on the same log; step t's levels from `prescribe` with each lever outside the set held as `Lever(name, v, v)` at its logged mean at t, and the step played as `do` on DCBO's set alone. A step DCBO plays `do(X, Z)` keeps the arm's plan.",
+  "experiments": "the reference's `number_of_trials` series more in the panel, `do(X, Z)` at every step at levels uniform in the box, noise-free outcomes as the reference's queries read: as many interventional rows as DCBO queried.",
+  "model class": "`known=` the SCM's one-step map as an Euler rate, the fitted residual left the log's noise; on `nonstat` a `Constraint` on `Z_{t-1}` adds it as a state, and the rate reads the step off the clock."
+ },
+ "wall_clock": "runs[*][*].seconds; recorded, not quoted: not measured on a clean machine",
+ "reproduced": 30,
+ "committed": {
+  "stat": {
+   "chc": [
+    0.6022525326064514,
+    0.9033787989096764,
+    0.6022525326064514,
+    0.0,
+    0.9033787989096764,
+    0.6022525326064514,
+    0.0,
+    0.6022525326064514,
+    0.6022525326064514,
+    0.3011262663032257
+   ],
+   "dcbo": [
+    0.918834989774407,
+    0.015045725256100706,
+    0.44152097288127745,
+    0.6369896530781993,
+    0.9117077840980807,
+    0.6038694979164818,
+    0.3036022884936971,
+    0.3187176454818399,
+    0.17890730193895976,
+    0.6453916701641567
+   ],
+   "difference": {
+    "mean": 0.014455899807163507,
+    "lo": -0.23731757500858736,
+    "hi": 0.2869857262821113
+   },
+   "lower": 6,
+   "higher": 4
+  },
+  "ind": {
+   "chc": [
+    5.947298006497709,
+    5.98392658903556,
+    6.020560111911948,
+    5.910664483621323,
+    6.020560111911948,
+    5.98392658903556,
+    5.947295536328442,
+    5.910664483621323,
+    5.910664483621323,
+    6.020560111911948
+   ],
+   "dcbo": [
+    2.8624677019467226,
+    2.413485527066962,
+    3.4821084579541184,
+    2.2735602969502193,
+    2.5739733573936596,
+    2.677753199470312,
+    1.0267466529962408,
+    3.1505756024412115,
+    2.1245070075166756,
+    2.862963155214172
+   ],
+   "difference": {
+    "mean": 3.4207979548546787,
+    "lo": 3.068299671263952,
+    "hi": 3.8327915846772416
+   },
+   "lower": 0,
+   "higher": 10
+  },
+  "nonstat": {
+   "chc": [
+    11.356945916202285,
+    5.15551116464418,
+    5.356945916202288,
+    11.356945916202285,
+    5.15551116464418,
+    5.356945916202288,
+    11.356945916202285,
+    15.34022945913698,
+    11.356945916202285,
+    5.356945916202288
+   ],
+   "dcbo": [
+    1.358346220334866,
+    0.3005215671012209,
+    1.351626513292402,
+    0.38920901843806455,
+    3.0404507703025594,
+    1.2130506225841486,
+    1.2415579792535887,
+    1.0345234416662619,
+    0.5227231130442433,
+    3.4928380909249492
+   ],
+   "difference": {
+    "mean": 7.320502586489904,
+    "lo": 4.805744085489779,
+    "hi": 9.833316481538933
+   },
+   "lower": 0,
+   "higher": 10
+  }
+ },
+ "cells": {
+  "objective": {
+   "stat": {
+    "removed": {
+     "mean": -0.030112626630322503,
+     "lo": -0.0903378798909675,
+     "hi": 0.0
+    },
+    "against_dcbo": {
+     "mean": 0.04456852643748601,
+     "lo": -0.21600845781595426,
+     "hi": 0.31703091913601344
+    },
+    "total": 0.542027279345806,
+    "lower": 5,
+    "higher": 5,
+    "share": null
+   },
+   "ind": {
+    "removed": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "against_dcbo": {
+     "mean": 3.4207979548546787,
+     "lo": 3.068299671263952,
+     "hi": 3.8327915846772416
+    },
+    "total": 5.965612050749709,
+    "lower": 0,
+    "higher": 10,
+    "share": 0.0
+   },
+   "nonstat": {
+    "removed": {
+     "mean": 2.379856524844188,
+     "lo": -0.04028695031162215,
+     "hi": 4.779856524844188
+    },
+    "against_dcbo": {
+     "mean": 4.940646061645716,
+     "lo": 3.875971427445274,
+     "hi": 6.093746884022307
+    },
+    "total": 6.335130795339945,
+    "lower": 0,
+    "higher": 10,
+    "share": 0.3250946907984499
+   }
+  },
+  "variables": {
+   "stat": {
+    "removed": {
+     "mean": -0.49940555167320044,
+     "lo": -1.07260316035907,
+     "hi": -0.008857646218761995
+    },
+    "against_dcbo": {
+     "mean": 0.5138614514803639,
+     "lo": 0.04730675351867766,
+     "hi": 1.0175424147118153
+    },
+    "total": 1.0113202043886838,
+    "lower": 4,
+    "higher": 6,
+    "share": null
+   },
+   "ind": {
+    "removed": {
+     "mean": 0.4928783200552071,
+     "lo": 0.1353727249996205,
+     "hi": 0.9293638790362803
+    },
+    "against_dcbo": {
+     "mean": 2.927919634799472,
+     "lo": 2.310998984344037,
+     "hi": 3.4276890723508586
+    },
+    "total": 5.472733730694501,
+    "lower": 0,
+    "higher": 10,
+    "share": 0.14408285042258376
+   },
+   "nonstat": {
+    "removed": {
+     "mean": 3.0941007311959146,
+     "lo": 0.4277499963969091,
+     "hi": 5.52079763020237
+    },
+    "against_dcbo": {
+     "mean": 4.2264018552939895,
+     "lo": 2.2904898020818196,
+     "hi": 6.475239704899763
+    },
+    "total": 5.62088658898822,
+    "lower": 0,
+    "higher": 10,
+    "share": 0.42266233699665967
+   }
+  },
+  "experiments": {
+   "stat": {
+    "removed": {
+     "mean": 0.09033787989096786,
+     "lo": -0.09033787989096742,
+     "hi": 0.2710136396729033
+    },
+    "against_dcbo": {
+     "mean": -0.07588198008380435,
+     "lo": -0.28061041467999037,
+     "hi": 0.14514484482460935
+    },
+    "total": 0.4215767728245157,
+    "lower": 8,
+    "higher": 2,
+    "share": null
+   },
+   "ind": {
+    "removed": {
+     "mean": 0.003663846321441522,
+     "lo": -0.01831478530277888,
+     "hi": 0.021979372674898915
+    },
+    "against_dcbo": {
+     "mean": 3.4171341085332374,
+     "lo": 3.0549952473340847,
+     "hi": 3.837689883864129
+    },
+    "total": 5.961948204428267,
+    "lower": 0,
+    "higher": 10,
+    "share": 0.0010710501964145288
+   },
+   "nonstat": {
+    "removed": {
+     "mean": 1.5781848791376583,
+     "lo": 0.0,
+     "hi": 3.196656708586938
+    },
+    "against_dcbo": {
+     "mean": 5.742317707352244,
+     "lo": 3.855458982621559,
+     "hi": 7.834278972923192
+    },
+    "total": 7.136802441046477,
+    "lower": 0,
+    "higher": 10,
+    "share": 0.21558422533040583
+   }
+  },
+  "model class": {
+   "stat": {
+    "removed": {
+     "mean": 0.24090101304258055,
+     "lo": 0.03011262663032277,
+     "hi": 0.421576772824516
+    },
+    "against_dcbo": {
+     "mean": -0.22644511323541705,
+     "lo": -0.526357859905708,
+     "hi": 0.10580850524283886
+    },
+    "total": 0.271013639672903,
+    "lower": 7,
+    "higher": 3,
+    "share": null
+   },
+   "ind": {
+    "removed": {
+     "mean": 3.9486429048605176,
+     "lo": 3.4489007045939233,
+     "hi": 4.534393427217949
+    },
+    "against_dcbo": {
+     "mean": -0.5278449500058388,
+     "lo": -1.0307519968971117,
+     "hi": 0.02682887860171319
+    },
+    "total": 2.016969145889191,
+    "lower": 7,
+    "higher": 3,
+    "share": 1.15430462628076
+   },
+   "nonstat": {
+    "removed": {
+     "mean": 4.556322945833664,
+     "lo": 1.2612125269106003,
+     "hi": 7.650646578448729
+    },
+    "against_dcbo": {
+     "mean": 2.76417964065624,
+     "lo": 0.9170440977955664,
+     "hi": 4.90501316544308
+    },
+    "total": 4.1586643743504705,
+    "lower": 2,
+    "higher": 8,
+    "share": 0.622405755889278
+   }
+  }
+ },
+ "near": {
+  "stat": {
+   "removed": {
+    "mean": -0.030112626630322503,
+    "lo": -0.0903378798909675,
+    "hi": 0.0
+   },
+   "against_dcbo": {
+    "mean": 0.04456852643748601,
+    "lo": -0.21600845781595426,
+    "hi": 0.31703091913601344
+   },
+   "total": 0.542027279345806,
+   "lower": 5,
+   "higher": 5,
+   "share": null
+  },
+  "ind": {
+   "removed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "against_dcbo": {
+    "mean": 3.4207979548546787,
+    "lo": 3.068299671263952,
+    "hi": 3.8327915846772416
+   },
+   "total": 5.965612050749709,
+   "lower": 0,
+   "higher": 10,
+   "share": 0.0
+  },
+  "nonstat": {
+   "removed": {
+    "mean": 0.47980297609068084,
+    "lo": 0.0,
+    "hi": 1.4394089282720426
+   },
+   "against_dcbo": {
+    "mean": 6.840699610399223,
+    "lo": 4.4711719279435576,
+    "hi": 9.328231401102236
+   },
+   "total": 8.235184344093453,
+   "lower": 0,
+   "higher": 10,
+   "share": 0.06554235456130626
+  }
+ },
+ "runs": {
+  "objective": {
+   "stat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 2.0499467509798706,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.25875316601013765,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.3371037390315905,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.3427372189471498,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.25367232400458306,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.3261985499993898,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.2517179609858431,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.25086401600856334,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.24928162101423368,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.32311802898766473,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "ind": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      1.9702214945404408,
+      1.9702214945404406
+     ],
+     "fits": 1,
+     "seconds": 0.31872239598305896,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.24746680998941883,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.31858549802564085,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.3268120130524039,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.32647807500325143,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.3373343230341561,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.00685254724756,
+      1.9702214945404406,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.3431597439921461,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.26031841803342104,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.26906073198188096,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.2534960630000569,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "nonstat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.25937015999807045,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3290381289552897,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3306867990177125,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.2509297719807364,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      7.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.340054891014006,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.34371680597541854,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.25665432401001453,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      4.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3369935560040176,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3384529500035569,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3406977510312572,
+     "solver": [
+      "converged"
+     ]
+    }
+   ]
+  },
+  "variables": {
+   "stat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 2,
+     "seconds": 0.8830886850482784,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 3,
+     "seconds": 0.7348263610037975,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 3,
+     "seconds": 0.9676431609550491,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.13816579895881453,
+      0.0
+     ],
+     "fits": 3,
+     "seconds": 0.9447941789985634,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.10314465035985,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 2,
+     "seconds": 0.48608280101325363,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 2,
+     "seconds": 0.6352000320330262,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.10314465035985,
+      0.0,
+      0.0
+     ],
+     "fits": 3,
+     "seconds": 0.7322064749896526,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.3011262663032257
+     ],
+     "fits": 2,
+     "seconds": 0.49467881000600755,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.13816579895881453
+     ],
+     "fits": 3,
+     "seconds": 0.7556625480065122,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.7159396833075784,
+      0.0,
+      0.0
+     ],
+     "fits": 2,
+     "seconds": 0.6545786610222422,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    }
+   ],
+   "ind": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068505119885005,
+      2.00685254724756
+     ],
+     "fits": 2,
+     "seconds": 0.6642173000145704,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0067316187209223,
+      2.0068525472475596
+     ],
+     "fits": 2,
+     "seconds": 0.5132131399586797,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9933337387193828,
+      2.0068095499187995,
+      2.0068095499187995
+     ],
+     "fits": 3,
+     "seconds": 1.0124757870216854,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.2527805114156974,
+      1.970221494540441,
+      2.0060606975874244
+     ],
+     "fits": 2,
+     "seconds": 0.6778398170135915,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006731622833011,
+      2.006855032619539,
+      2.0068550174173363
+     ],
+     "fits": 3,
+     "seconds": 0.9966994110145606,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0067316187209223,
+      2.0068525472475596
+     ],
+     "fits": 2,
+     "seconds": 0.6607801479985937,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.2527805114156974,
+      2.0060606975874244,
+      1.970221494540441
+     ],
+     "fits": 2,
+     "seconds": 0.6700314690242521,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      }
+     ],
+     "regret": [
+      1.2527805114156974,
+      1.2527805114156974,
+      1.2527805114156974
+     ],
+     "fits": 3,
+     "seconds": 0.7563139830017462,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.2527805114156974,
+      2.0060606975874244,
+      1.970221494540441
+     ],
+     "fits": 2,
+     "seconds": 0.513128090009559,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006731622833011,
+      1.2527805114156976,
+      2.0067316187209228
+     ],
+     "fits": 3,
+     "seconds": 0.7605412490083836,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    }
+   ],
+   "nonstat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      5.999999999999999,
+      2.999999999999999
+     ],
+     "fits": 3,
+     "seconds": 0.7683758980128914,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.6833752096446,
+      5.0,
+      3.0
+     ],
+     "fits": 2,
+     "seconds": 0.6698932650033385,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      1.0125925566729013,
+      1.0
+     ],
+     "fits": 2,
+     "seconds": 0.6760507819708437,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      1.3609421272233515,
+      3.0
+     ],
+     "fits": 3,
+     "seconds": 0.7722557429806329,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      }
+     ],
+     "regret": [
+      2.6833752096446,
+      0.0,
+      1.0
+     ],
+     "fits": 3,
+     "seconds": 1.0308782270294614,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      1.0125925566729013,
+      3.0
+     ],
+     "fits": 3,
+     "seconds": 1.0418771450058557,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.7186194182090286,
+      3.0
+     ],
+     "fits": 2,
+     "seconds": 0.5578522330033593,
+     "solver": [
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.6833752096446,
+      0.0,
+      3.0
+     ],
+     "fits": 3,
+     "seconds": 1.1125675470102578,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        1.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      1.3609421272233515,
+      3.0
+     ],
+     "fits": 3,
+     "seconds": 1.1020282629760914,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X"
+       ],
+       "levels": [
+        -4.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "Z"
+       ],
+       "levels": [
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      1.0125925566729013,
+      3.0
+     ],
+     "fits": 3,
+     "seconds": 1.1283676329767331,
+     "solver": [
+      "converged",
+      "converged",
+      "converged"
+     ]
+    }
+   ]
+  },
+  "experiments": {
+   "stat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 3.440345790993888,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.25838009401923046,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.36831564200110734,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.4605243959813379,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.2525338039849885,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.32744313997682184,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.2518112459802069,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.25348420097725466,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.25171712902374566,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.25125282595399767,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "ind": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.42070634599076584,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.0068550174173367
+     ],
+     "fits": 1,
+     "seconds": 0.25424185500014573,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.3359903059899807,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.3453489579842426,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.00685254724756,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.33143971202662215,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.3342991570243612,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.00685254724756,
+      1.9702214945404406,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.3378195550176315,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.2563831909792498,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.256230863975361,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.345865881012287,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "nonstat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.37103924399707466,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.37051446799887344,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3674822869943455,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      6.016716457065306,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.27242007496533915,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.35435553698334843,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3413436649716459,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      6.016716457065306,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.25357423396781087,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      6.016716457065306,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.3391255739843473,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3406466640299186,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3382990710088052,
+     "solver": [
+      "converged"
+     ]
+    }
+   ]
+  },
+  "model class": {
+   "stat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 2.4247529939748347,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.2675757210236043,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.3351893810322508,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.33597596001345664,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.25254754995694384,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.33427636401029304,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.2568830400123261,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.25330706796376035,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.2484599370509386,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.32143490499584004,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "ind": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        0.992338616545822,
+        0.9726423377751308
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        1.0687769472054771
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0011362134706383031,
+      0.01044890431501777,
+      1.9702214945404402
+     ],
+     "fits": 1,
+     "seconds": 2.455352324002888,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9230947520322454,
+        -0.0291146090323774
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9503788587555947,
+        -0.0779944780297365
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9735447210367563,
+        -0.12153014767060477
+       ]
+      }
+     ],
+     "regret": [
+      0.9964179708895673,
+      1.0014227624143741,
+      1.0106380187692654
+     ],
+     "fits": 1,
+     "seconds": 0.3038732930435799,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -1.0023647682082804,
+        0.09165461302348132
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9137156898816353,
+        -0.009137348976969906
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        0.9319658429090524
+       ]
+      }
+     ],
+     "regret": [
+      0.9993255251288526,
+      0.995809564467844,
+      0.008406514018255429
+     ],
+     "fits": 1,
+     "seconds": 0.3063131289673038,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.910691133119076,
+        -0.004039297641389491
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9492488149104539,
+        -0.0007885418391649704
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9917020035447516,
+        0.0032882645546250086
+       ]
+      }
+     ],
+     "regret": [
+      0.9958605833437608,
+      0.9929874226203066,
+      0.9929132067667612
+     ],
+     "fits": 1,
+     "seconds": 0.38825854001333937,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -1.2100418335983314,
+        0.023337472892955215
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        0.9306149209318311
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        0.8432319190211304
+       ]
+      }
+     ],
+     "regret": [
+      1.0447061382709795,
+      0.008756690576511073,
+      0.04641300476572585
+     ],
+     "fits": 1,
+     "seconds": 0.38810234697302803,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        1.0470513497152136
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        0.8816290510148149
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.005158549074871566,
+      0.026264029127142763,
+      2.0068525472475596
+     ],
+     "fits": 1,
+     "seconds": 0.39435211499221623,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        0.9560451528268951
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        1.050955407124389
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        1.181810587077248
+       ]
+      }
+     ],
+     "regret": [
+      0.0033724662160339314,
+      0.005971875205393218,
+      0.06735289526388222
+     ],
+     "fits": 1,
+     "seconds": 0.3864890040131286,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9954070062425738,
+        0.024161628818458725
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9520095712309646,
+        0.052935158195621584
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        1.0259396735879978
+       ]
+      }
+     ],
+     "regret": [
+      0.9930631189217607,
+      0.993888504443361,
+      0.001807317017485488
+     ],
+     "fits": 1,
+     "seconds": 0.29870650998782367,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9618985468102693,
+        0.019687633944621575
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9418416610373033,
+        0.01706750857758151
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9293961493203319,
+        0.015513557514349276
+       ]
+      }
+     ],
+     "regret": [
+      0.9923978954825474,
+      0.9929905223473785,
+      0.9937263365408473
+     ],
+     "fits": 1,
+     "seconds": 0.2963412100216374,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -1.0412350836493678,
+        0.02938924138126486
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.9051178497298992,
+        -0.06425679614216215
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        0.9216995433866187
+       ]
+      }
+     ],
+     "regret": [
+      0.9973282512288661,
+      1.0028057501190784,
+      0.01124738629739852
+     ],
+     "fits": 1,
+     "seconds": 0.391535306989681,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "nonstat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -5.852101018847434e-11
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      5.852029971720185e-11
+     ],
+     "fits": 1,
+     "seconds": 10.339611441013403,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -3.8684685831757957,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        4.849417423623251e-09
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      4.849416868069056e-09
+     ],
+     "fits": 1,
+     "seconds": 0.5852539599873126,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -3.990998354391146,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        1.8055631550066e-08
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      4.0,
+      1.8055631656466176e-08
+     ],
+     "fits": 1,
+     "seconds": 0.8630204549990594,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        2.4061343564804917e-08
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      2.4061343140147073e-08
+     ],
+     "fits": 1,
+     "seconds": 0.5799649250111543,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -1.6845555760963076,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        2.3769481667322177e-07
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      2.3769481671820358e-07
+     ],
+     "fits": 1,
+     "seconds": 0.922787010029424,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      7.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.6694225110113621,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.5764995299978182,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -0.5814513767149692,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -1.5883357607945505e-07
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      1.5883357562529454e-07
+     ],
+     "fits": 1,
+     "seconds": 1.0392670479486696,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "regret": [
+      2.5994549927442163,
+      2.999999999999999,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.672523460991215,
+     "solver": [
+      "no_progress"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        2.7800551853805235e-08
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      2.780055119444569e-08
+     ],
+     "fits": 1,
+     "seconds": 0.6682771170162596,
+     "solver": [
+      "converged"
+     ]
+    }
+   ]
+  },
+  "near": {
+   "stat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.3221720000146888,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.2428245730116032,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.31449742399854586,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.319320360023994,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.24188608897384256,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.3011262663032255,
+      0.30112626630322525,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.32077767996815965,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fits": 1,
+     "seconds": 0.245362703979481,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.25700300600146875,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.3011262663032257,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.24342463101493195,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      0.0,
+      0.0,
+      0.3011262663032257
+     ],
+     "fits": 1,
+     "seconds": 0.3240528960013762,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "ind": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      1.9702214945404408,
+      1.9702214945404406
+     ],
+     "fits": 1,
+     "seconds": 0.3379788780002855,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.2595733519992791,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.3307194500230253,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.334699894010555,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.33156136400066316,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.348152405989822,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.00685254724756,
+      1.9702214945404406,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.34301232104189694,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.25427011103602126,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.9702214945404408,
+      1.9702214945404408,
+      1.970221494540441
+     ],
+     "fits": 1,
+     "seconds": 0.25129365600878373,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.006855017416828,
+      2.0068525472475596,
+      2.00685254724756
+     ],
+     "fits": 1,
+     "seconds": 0.2522911709966138,
+     "solver": [
+      "converged"
+     ]
+    }
+   ],
+   "nonstat": [
+    {
+     "seed": 0,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      6.016716457065306,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.2599503609817475,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 1,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.34404640598222613,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 2,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.34129506297176704,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 3,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        0.6128576340114552,
+        -1.8968173487934217
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      1.2186866961584961,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.26609375001862645,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 4,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      }
+     ],
+     "regret": [
+      1.1555111646441798,
+      1.0,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3663682219921611,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 5,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.3582845850032754,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 6,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      6.016716457065306,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.2612382720108144,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 7,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      10.0,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.35238906100858003,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 8,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        1.0,
+        -3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      6.016716457065306,
+      2.999999999999999
+     ],
+     "fits": 1,
+     "seconds": 0.3520251960144378,
+     "solver": [
+      "converged"
+     ]
+    },
+    {
+     "seed": 9,
+     "decisions": [
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "variables": [
+        "X",
+        "Z"
+       ],
+       "levels": [
+        -4.0,
+        3.0
+       ]
+      }
+     ],
+     "regret": [
+      2.3402294591369808,
+      0.01671645706530711,
+      3.0
+     ],
+     "fits": 1,
+     "seconds": 0.351699884980917,
+     "solver": [
+      "converged"
+     ]
+    }
+   ]
+  }
+ }
+}

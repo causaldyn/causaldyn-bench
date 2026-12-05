@@ -105,10 +105,25 @@ graph-blind baselines a formality: at ten explorative interventions a step, ABO 
 stationary SCMs (`0.0635` and `1.1738`).
 <!-- /record:track-l -->
 
-CHC loses on `ind` and `nonstat` because `prescribe` cannot state those problems. It tracks a set
-point where DCBO minimises, sets every lever at every step, fits one control-affine, time-invariant
-transition — `ind`'s optimum is an interior bump, `nonstat` changes its equations mid-horizon — and
-runs no experiments. The other way round, DCBO cannot run on Track M's confounded media log at all:
+<!-- record:track-l-failure -->
+CHC loses on `ind` and `nonstat` because `prescribe` cannot state those problems: it tracks a set
+point where DCBO minimises step by step, sets every lever at every step, runs no experiments, and
+fits one control-affine, time-invariant transition, where `ind`'s optimum is an interior bump and
+`nonstat` changes its equations mid-horizon. Lifted one at a time through chc's public API on the
+same logs (`just track-l-failure`, `results/track_l_failure.md`), against CHC minus DCBO of
+`+3.4208 [3.0683, 3.8328]` on `ind` and `+7.3205 [4.8057, 9.8333]` on `nonstat`, the regret each
+removes on `ind` and on `nonstat` is: the objective, a set point per step in DCGO's order,
+`+0.0000 [0.0000, 0.0000]` and `+2.3799 [−0.0403, 4.7799]`; the variables, DCBO's own exploration
+set at each step, `+0.4929 [0.1354, 0.9294]` and `+3.0941 [0.4277, 5.5208]`; the experiments, as
+many interventional rows as DCBO queried (30), `+0.0037 [−0.0183, 0.0220]` and
+`+1.5782 [0.0000, 3.1967]`; the model class, the SCM's own equations as known physics,
+`+3.9486 [3.4489, 4.5344]` and `+4.5563 [1.2612, 7.6506]`. The model class removes the most on both.
+With the model class lifted, CHC's mean regret falls below DCBO's on `ind`,
+`−0.5278 [−1.0308, 0.0268]`, lower on 7 of 10 seeds. Each is lifted with the other three in place,
+so the four do not add.
+<!-- /record:track-l-failure -->
+
+The other way round, DCBO cannot run on Track M's confounded media log at all:
 its `Root` takes the true SEM as the oracle its experiments query, and a log has none to give.
 
 **Track O** (`causaldyn_bench.ope_calibration`, needs the `gym` extra) asks whether

@@ -8,6 +8,8 @@ import importlib.util
 import re
 from pathlib import Path
 
+import pytest
+
 _PATH = Path(__file__).resolve().parents[1] / "scripts" / "readme_record.py"
 _SPEC = importlib.util.spec_from_file_location("readme_record", _PATH)
 assert _SPEC is not None and _SPEC.loader is not None
@@ -26,11 +28,12 @@ def test_every_block_is_the_one_the_script_writes() -> None:
     assert readme_record.differing(README) == []
 
 
-def test_a_changed_digit_in_a_block_is_caught() -> None:
+@pytest.mark.parametrize("name", ["track-l", "track-l-failure"])
+def test_a_changed_digit_in_a_block_is_caught(name: str) -> None:
     # A check that passed on any text would pass above too.
-    body = readme_record.blocks(README)["track-l"]
+    body = readme_record.blocks(README)[name]
     digit = re.search(r"\d", body)
     assert digit is not None
     wrong = str((int(digit[0]) + 1) % 10)
     planted = README.replace(body, body[: digit.start()] + wrong + body[digit.end() :], 1)
-    assert readme_record.differing(planted) == ["track-l"]
+    assert readme_record.differing(planted) == [name]
