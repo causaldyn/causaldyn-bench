@@ -124,6 +124,62 @@ def track_l() -> str:
     )
 
 
+def track_l_failure() -> str:
+    record = _load("track_l_failure.json")
+    cells, committed = record["cells"], record["committed"]
+    n = len(record["seeds"])
+    lost = ("ind", "nonstat")
+    for name in lost:
+        if not committed[name]["difference"]["lo"] > 0.0:
+            raise ValueError(f"CHC minus DCBO on {name} now holds zero: reword 'loses'")
+
+    def cell(raw: dict[str, float]) -> str:
+        return f"`{_signed(raw['mean'])} {_interval(raw['lo'], raw['hi'])}`"
+
+    limits = {
+        "objective": "the objective, a set point per step in DCGO's order,",
+        "variables": "the variables, DCBO's own exploration set at each step,",
+        "experiments": (
+            "the experiments, as many interventional rows as DCBO queried "
+            f"({record['experiment_rows']}),"
+        ),
+        "model class": "the model class, the SCM's own equations as known physics,",
+    }
+    listed = "; ".join(
+        f"{text} {' and '.join(cell(cells[limit][name]['removed']) for name in lost)}"
+        for limit, text in limits.items()
+    )
+    best = {
+        name: max(limits, key=lambda limit: cells[limit][name]["removed"]["mean"]) for name in lost
+    }
+    largest = (
+        f"The {best['ind']} removes the most on both."
+        if best["ind"] == best["nonstat"]
+        else f"The {best['ind']} removes the most on `ind`, the {best['nonstat']} on `nonstat`."
+    )
+    below = [
+        f"with the {limit} lifted, CHC's mean regret falls below DCBO's on `{name}`, "
+        f"{cell(cells[limit][name]['against_dcbo'])}, lower on {cells[limit][name]['lower']} of "
+        f"{n} seeds"
+        for limit in limits
+        for name in lost
+        if cells[limit][name]["against_dcbo"]["mean"] < 0.0
+    ]
+    return _paragraph(
+        "CHC loses on `ind` and `nonstat` because `prescribe` cannot state those problems: it "
+        "tracks a set point where DCBO minimises step by step, sets every lever at every step, "
+        "runs no experiments, and fits one control-affine, time-invariant transition, where "
+        "`ind`'s optimum is an interior bump and `nonstat` changes its equations mid-horizon. "
+        "Lifted one at a time through chc's public API on the same logs (`just track-l-failure`, "
+        "`results/track_l_failure.md`), against CHC minus DCBO of "
+        f"{cell(committed['ind']['difference'])} on `ind` and "
+        f"{cell(committed['nonstat']['difference'])} on `nonstat`, the regret each removes on "
+        f"`ind` and on `nonstat` is: {listed}. {largest} "
+        + (f"{'; '.join(below)[0].upper()}{'; '.join(below)[1:]}. " if below else "")
+        + "Each is lifted with the other three in place, so the four do not add."
+    )
+
+
 def _seeds(scm: dict[str, Any], n: int) -> str:
     return f"{scm['lower']} of {n} seeds"
 
@@ -224,6 +280,7 @@ def boptest_verdicts() -> str:
 
 RENDERERS: dict[str, Callable[[], str]] = {
     "track-l": track_l,
+    "track-l-failure": track_l_failure,
     "track-n": track_n,
     "adaptive-cv": adaptive_cv,
     "track-a": track_a,

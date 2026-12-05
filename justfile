@@ -176,6 +176,12 @@ track-l:
 track-l-certificates:
     JAX_ENABLE_X64=1 uv run python -u scripts/track_l_certificates.py --out results
 
+# Track L's failure table -> results/track_l_failure.{md,json}: the regret each of prescribe's four
+# limits costs, each lifted alone through chc's public API on the 30 logs. The arm is refitted
+# first and must reproduce results/track_l.json; then up to seven more prescribe fits a log.
+track-l-failure:
+    JAX_ENABLE_X64=1 uv run python -u scripts/track_l_failure.py --out results
+
 # Track O, version 2 -> results/track_o_v2.{md,json}; version 1, results/track_o.{md,json}, stays.
 # Minutes: 500 logs per design through each environment's own step, every evaluate_plan arm on
 # each, and a 400 000-step online truth per plan. Needs the `gym` extra. At 64-bit, so the estimate
