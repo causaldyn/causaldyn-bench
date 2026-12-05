@@ -141,17 +141,17 @@ import warnings
 from pathlib import Path
 from typing import Any
 
-import arviz as az  # ty: ignore[unresolved-import]
+import arviz as az  # ty: ignore[import-not-found]
 import numpy as np
 import pandas as pd
 from arm_machine import machine
 from geo_export import channel_quarter, geo, panel
-from meridian import backend, constants  # ty: ignore[unresolved-import]
-from meridian.analysis import analyzer, optimizer, tensors  # ty: ignore[unresolved-import]
-from meridian.analysis.review import reviewer  # ty: ignore[unresolved-import]
-from meridian.data import data_frame_input_data_builder  # ty: ignore[unresolved-import]
-from meridian.model import knots as knot_selection  # ty: ignore[unresolved-import]
-from meridian.model import model, prior_distribution, spec  # ty: ignore[unresolved-import]
+from meridian import backend, constants  # ty: ignore[import-not-found]
+from meridian.analysis import analyzer, optimizer, tensors  # ty: ignore[import-not-found]
+from meridian.analysis.review import reviewer  # ty: ignore[import-not-found]
+from meridian.data import data_frame_input_data_builder  # ty: ignore[import-not-found]
+from meridian.model import knots as knot_selection  # ty: ignore[import-not-found]
+from meridian.model import model, prior_distribution, spec  # ty: ignore[import-not-found]
 from meridian_roi import defaulted, pooled
 
 FIRST_MONDAY = "2023-01-02"

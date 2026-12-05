@@ -89,14 +89,14 @@ def transformed(inputs: Path, outputs: Path) -> None:
     import platform
 
     import numpy as np
-    import pytensor  # ty: ignore[unresolved-import]
-    import pytensor.tensor as pt  # ty: ignore[unresolved-import]
-    import pytensor.xtensor as ptx  # ty: ignore[unresolved-import]
-    from pymc_marketing.mmm import (  # ty: ignore[unresolved-import]
+    import pytensor  # ty: ignore[import-not-found]
+    import pytensor.tensor as pt  # ty: ignore[import-not-found]
+    import pytensor.xtensor as ptx  # ty: ignore[import-not-found]
+    from pymc_marketing.mmm import (  # ty: ignore[import-not-found]
         GeometricAdstock,
         LogisticSaturation,
     )
-    from pymc_marketing.mmm.transformers import (  # ty: ignore[unresolved-import]
+    from pymc_marketing.mmm.transformers import (  # ty: ignore[import-not-found]
         logistic_saturation,
     )
 

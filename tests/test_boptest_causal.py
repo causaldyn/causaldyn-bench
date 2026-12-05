@@ -387,7 +387,7 @@ def test_the_commanded_action_stops_moving_once_the_budget_is_spent() -> None:
             )(23.0, bounds, covariates).actions[0]
             for budget in (600, 3000)
         ]
-        assert commanded[0] == pytest.approx(commanded[1], abs=0.02), (authority, commanded)
+        assert commanded[0] == pytest.approx(float(commanded[1]), abs=0.02), (authority, commanded)
 
 
 def test_the_plan_does_not_depend_on_the_units_the_actuator_reports_in() -> None:
@@ -423,7 +423,7 @@ def test_the_plan_does_not_depend_on_the_units_the_actuator_reports_in() -> None
         in_setpoint_units = _mpc_solver(rescaled, rescaled_case, 0.5, **kwargs)(
             23.0, bounds, covariates
         ).actions[0]
-        assert (in_setpoint_units - lo) / span == pytest.approx(commanded, abs=2e-3), (
+        assert (in_setpoint_units - lo) / span == pytest.approx(float(commanded), abs=2e-3), (
             authority,
             commanded,
             in_setpoint_units,

@@ -52,8 +52,8 @@ import numpy as np
 import pandas as pd
 from arm_machine import machine
 from geo_export import geo
-from pymc_marketing.mmm import MMM, GeometricAdstock  # ty: ignore[unresolved-import]
-from pymc_marketing.mmm.time_slice_cross_validation import (  # ty: ignore[unresolved-import]
+from pymc_marketing.mmm import MMM, GeometricAdstock  # ty: ignore[import-not-found]
+from pymc_marketing.mmm.time_slice_cross_validation import (  # ty: ignore[import-not-found]
     TimeSliceCrossValidator,
 )
 from pymc_marketing_arm import (

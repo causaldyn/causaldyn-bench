@@ -79,13 +79,13 @@ def jsonable(value):
 
 def main():
     path, out, kpi, media, controls, geo, chains, draws, tune, seed = sys.argv[1:11]
-    from mmm_framework import BayesianMMM, ModelConfigBuilder  # ty: ignore[unresolved-import]
-    from mmm_framework.analysis import MMMAnalyzer  # ty: ignore[unresolved-import]
-    from mmm_framework.config import (  # ty: ignore[unresolved-import]
+    from mmm_framework import BayesianMMM, ModelConfigBuilder  # ty: ignore[import-not-found]
+    from mmm_framework.analysis import MMMAnalyzer  # ty: ignore[import-not-found]
+    from mmm_framework.config import (  # ty: ignore[import-not-found]
         DimensionType,
         create_simple_mff_config,
     )
-    from mmm_framework.data_loader import load_mff  # ty: ignore[unresolved-import]
+    from mmm_framework.data_loader import load_mff  # ty: ignore[import-not-found]
 
     where, TrendConfig, TrendType = trend_classes()
     dims = [DimensionType.PERIOD]

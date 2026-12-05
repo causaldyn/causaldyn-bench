@@ -57,8 +57,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import policies  # noqa: E402
 from dev import pricing  # noqa: E402
-from src.misc import config  # noqa: E402  # ty: ignore[unresolved-import]
-from src.misc.init_modules import (  # noqa: E402  # ty: ignore[unresolved-import]
+from src.misc import config  # noqa: E402  # ty: ignore[import-not-found]
+from src.misc.init_modules import (  # noqa: E402  # ty: ignore[import-not-found]
     load_simulation_environment,
 )
 

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Protocol, TypeVar
+from typing import Any, Protocol, TypeVar
 
 from causaldyn_bench.endogenous_mmm import Series, Vector
 from causaldyn_bench.mmm_decision import Plan, Quarter
@@ -105,13 +105,13 @@ class Family(Protocol[W]):
         ...
 
 
-def number(family: Family[W]) -> int:  # noqa: UP047 -- CI runs 3.11
+def number(family: Family[Any]) -> int:
     """The family's number, as its exports name it."""
     return family.stream - TRACK_M2
 
 
-def confirmatory(  # noqa: UP047 -- CI runs 3.11
-    family: Family[W], *, second: bool = False, third: bool = False
+def confirmatory(
+    family: Family[Any], *, second: bool = False, third: bool = False
 ) -> dict[str, range]:
     """Each environment's confirmatory worlds, in their seeded order: the first
     :data:`.seeds.SECOND_RUN` of its scored block's confirmatory block

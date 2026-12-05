@@ -26,8 +26,8 @@ from pathlib import Path
 
 def main():
     out, names = Path(sys.argv[1]), sys.argv[2:]
-    import mmm_framework  # ty: ignore[unresolved-import]
-    from mmm_framework.synth import generate_mff  # ty: ignore[unresolved-import]
+    import mmm_framework  # ty: ignore[import-not-found]
+    from mmm_framework.synth import generate_mff  # ty: ignore[import-not-found]
 
     out.mkdir(parents=True, exist_ok=True)
     worlds = {}
