@@ -25,6 +25,7 @@ from causaldyn_bench.dcbo_track import (
     Reference,
     _panel,
     chc_decisions,
+    leaderboard_notes,
     load_reference,
     paired_intervals,
     replays,
@@ -127,3 +128,17 @@ def test_the_track_scores_every_method_on_one_board_per_scm() -> None:
     assert {r.method for r in results} == {*METHODS, CHC}
     assert all(r.metric == "regret" and r.lower_is_better for r in results)
     assert min(r.value for r in results) > -1e-9
+
+
+def test_the_leaderboard_names_the_precision_of_chc_s_row_beside_its_report_s() -> None:
+    """The snapshot's CHC rows are fitted at the page's precision and the report's at its own, so
+    the page names both, and the report's reading, under each SCM's table."""
+    record = json.loads(REFERENCE.with_name("track_l.json").read_text())
+    notes = leaderboard_notes(REFERENCE.parent)
+    assert set(notes) == {f"L-dcbo-{scm.name}" for scm in SCMS}
+    for name, note in notes.items():
+        reading = record["scms"][name.removeprefix("L-dcbo-")]["total"][CHC]["mean"]
+        assert note.endswith(f"fits it at float64 (`just track-l`) and reads {reading:.4f}.")
+    board = (REFERENCE.parent / "leaderboard.md").read_text()
+    assert board.count(f"{CHC} fitted at float32, the precision this page ran at;") == len(SCMS)
+    assert leaderboard_notes(REFERENCE.parent / "absent") == {}

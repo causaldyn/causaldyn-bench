@@ -4,6 +4,8 @@
 
 not pre-registered (exploratory)
 
+oracle: exact (the plant's own RK4 step); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | hybrid-CHC **(best)** | 0.0021 |
@@ -14,6 +16,8 @@ not pre-registered (exploratory)
 ## B-rollout  (metric: rmse, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: exact (the plant's own rollout); data generator: bench; seeds: 1
 
 | rank | method | value |
 |---|---|---|
@@ -26,6 +30,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: exact (the system's known `b_true`); data generator: chc; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | backdoor-CHC **(best)** | 0.0015 |
@@ -35,6 +41,8 @@ not pre-registered (exploratory)
 ## D-control  (metric: regret, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: reference on pricing, monte-carlo on inventory, exact on support-shift (pricing: the controllers' own one-step rule at the true effect, a heuristic reference that two arms beat; inventory: the critical fractile of the true demand, scored on 5000 common draws; support-shift: the planner's descent on the true plant, convex there); data generator: chc; seeds: 1
 
 | rank | method | value |
 |---|---|---|
@@ -54,6 +62,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: best-of-arms (the cheapest cell's realised cost, so the best arm reads 0); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | plant/gradient **(best)** | 0.0000 |
@@ -67,6 +77,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: self (the same MPC run for three times the steps, so CHC-MPC's reading holds by construction); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | CHC-MPC **(best)** | 0.0000 |
@@ -77,6 +89,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: self (the same bilevel ascent run for three times the steps, so equilibrium-CHC's reading holds by construction); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | equilibrium-CHC **(best)** | 0.0000 |
@@ -86,6 +100,8 @@ not pre-registered (exploratory)
 ## H-marketplace  (metric: regret, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: exact (the market's optimum at equilibrium, found exactly with the vertex that certifies it); data generator: chc; seeds: 1
 
 | rank | method | value |
 |---|---|---|
@@ -100,6 +116,8 @@ The market is `SharedStateMarket(seed=0)`, one of the 30 that `results/track_h_m
 
 not pre-registered (exploratory)
 
+oracle: none (a cost level, not a regret: the track scores an assumed sensitivity); data generator: chc; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | robust-CHC (Gamma=2.5) **(best)** | 4.8401 |
@@ -111,6 +129,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: exact (the VAR's known edge set); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | chc-discovery **(best)** | 0.9333 |
@@ -120,6 +140,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: exact (the generator's effect, 1.0); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | chc-discovery-adjusted **(best)** | 0.0010 |
@@ -128,6 +150,8 @@ not pre-registered (exploratory)
 ## G-effect  (metric: irf_error, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: exact (the analytic response b a^(h-1)); data generator: bench; seeds: 1
 
 | rank | method | value |
 |---|---|---|
@@ -139,6 +163,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: exact (the target itself, reached through the known kernel); data generator: bench; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | chc-irf **(best)** | 0.0326 |
@@ -147,6 +173,8 @@ not pre-registered (exploratory)
 ## K-delay  (metric: |tau_hat - tau|, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: exact (the plant's delay, 1.0); data generator: bench; seeds: 1
 
 | rank | method | value |
 |---|---|---|
@@ -158,6 +186,8 @@ not pre-registered (exploratory)
 ## K-payoff  (metric: closed-loop regret, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: exact (exact on a grid: the cheapest gain at the true delay on the 400-point grid every arm picks its gain from); data generator: bench; seeds: 1
 
 | rank | method | value |
 |---|---|---|
@@ -172,6 +202,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: exact (the generator's coefficient, 1.0); data generator: chc; seeds: 120
+
 | rank | method | value |
 |---|---|---|
 | 1 | random rows **(best)** | 0.8396 |
@@ -183,6 +215,8 @@ not pre-registered (exploratory)
 ## N-fold-spillover  (metric: MSE / random unit folds (2 clusters), lower is better)
 
 not pre-registered (exploratory)
+
+oracle: exact (the generator's coefficient, 0.6); data generator: chc; seeds: 120
 
 | rank | method | value |
 |---|---|---|
@@ -196,6 +230,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: none (a lift, not a regret: no optimum is computed); data generator: chc; seeds: 1
+
 | rank | method | value |
 |---|---|---|
 | 1 | CHC-adjusted **(best)** | 48.4308 |
@@ -207,6 +243,8 @@ not pre-registered (exploratory)
 
 not pre-registered (exploratory)
 
+oracle: independent (the best response to the arm's own history, a grid search refined past the reference's 100-point grid on the noise-free SCM, with no bound on its gap); data generator: third-party; seeds: 10
+
 | rank | method | value |
 |---|---|---|
 | 1 | ABO **(best)** | 0.0635 |
@@ -215,9 +253,13 @@ not pre-registered (exploratory)
 | 4 | DCBO | 0.4975 |
 | 5 | CHC-prescribe | 0.5420 |
 
+CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 0.5119.
+
 ## L-dcbo-ind  (metric: regret, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: independent (the best response to the arm's own history, a grid search refined past the reference's 100-point grid on the noise-free SCM, with no bound on its gap); data generator: third-party; seeds: 10
 
 | rank | method | value |
 |---|---|---|
@@ -227,9 +269,13 @@ not pre-registered (exploratory)
 | 4 | DCBO | 2.5448 |
 | 5 | CHC-prescribe | 5.9656 |
 
+CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 5.9656.
+
 ## L-dcbo-nonstat  (metric: regret, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: independent (the best response to the arm's own history, a grid search refined past the reference's 100-point grid on the noise-free SCM, with no bound on its gap); data generator: third-party; seeds: 10
 
 | rank | method | value |
 |---|---|---|
@@ -239,9 +285,13 @@ not pre-registered (exploratory)
 | 4 | BO | 4.1599 |
 | 5 | CHC-prescribe | 8.7150 |
 
+CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 8.7150.
+
 ## E-systems  (metric: solve_ms, lower is better)
 
 not pre-registered (exploratory)
+
+oracle: none (a latency, not a regret); data generator: bench; seeds: 1
 
 | rank | method | value |
 |---|---|---|

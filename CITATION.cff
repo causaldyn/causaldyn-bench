@@ -17,14 +17,17 @@ date-released: "2026-08-28"
 abstract: >-
   A benchmark for causal, constrained, dynamical decision-making. It scores predictions and
   decisions on the axis each deserves, so a gradient-boosted tree can win one-step prediction
-  while a causal, constrained controller wins the closed loop. Eleven tracks cover one-step and
+  while a causal, constrained controller wins the closed loop. Its tracks cover one-step and
   rollout prediction, counterfactual effect recovery under confounding, oracle-regret control,
   lagged-structure discovery, impulse-response (dynamic) effects, offline incentive allocation
   when SUTVA fails through a shared equilibrium, control under partial identification where no
-  adjustment set exists, and causal identification of the control channel on two live external
-  plants: a BOPTEST building emulator logged by a weather-compensated controller, and
-  Gymnasium's Pendulum-v1, whose channel is known exactly. Results are committed as tables with
-  multi-seed bootstrap confidence intervals.
+  adjustment set exists, delay identification, cross-fitting fold design under network
+  interference, media allocation over time, sequential intervention against DCBO, off-policy
+  evaluation and drift monitoring on Gymnasium plants, errors in the causal graph, and causal
+  identification of the control channel on two external plants: a BOPTEST building emulator
+  logged by a weather-compensated controller, and Gymnasium's Pendulum-v1, whose channel is known
+  exactly. Results are committed as tables. The leaderboard is one run at one seed, with no
+  interval on any row; several tracks' own reports give intervals over seeds or replicates.
 keywords:
   - benchmark
   - causal inference

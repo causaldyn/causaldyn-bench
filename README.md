@@ -14,11 +14,12 @@ closed-loop decision. Built on
 
 | track | question | metric | expected winner |
 |---|---|---|---|
-| **A** one-step | `x_t, u_t → x_{t+1}` | RMSE | tree surrogate |
+| **A** one-step | `x_t, u_t → x_{t+1}` | in-sample RMSE | *none stated* — the score reads fit on the transitions each model was fitted to (below) |
 | **B** rollout | `x_t, u_{t:t+H} → x_{t+1:t+H}` | rollout RMSE | hybrid (physics anchors the horizon) |
 | **C** counterfactual | `x_{t+1}(do(u))` under confounding | \|effect − truth\| | causal / Double ML |
 | **D** control | `u_t = π(x_t)` under constraints | regret vs oracle | causal hybrid controller |
 | **D-planner** planner vs model | the same objective planned by a gradient and by a sampler, on three models | regret on the true plant | *neither* — the model axis decides it |
+| **D-interference** zone incentives | a fixed incentive budget over zones whose drivers migrate between them, so one zone's incentive moves its neighbours' supply (SUTVA fails) | completed-ride regret vs the same equilibrium-aware ascent run three times as long | equilibrium-aware CHC, by construction: the reference is its own ascent run longer, so its zero says the ascent converged; the SUTVA-naive uplift does worse than no incentive at all |
 | **E** systems | control-solve latency | ms (min of 7, after 2 warm-ups) | the known-only model — fewer terms to differentiate, same compiled solver |
 | **F** structure | which lagged parents drive the target, under confounding + autocorrelation | F1 / control payoff | discovery-informed residual |
 | **G** dynamic effect | the impulse response `∂x_{t+h}/∂u_t`, not just `h = 1` | IRF error / control payoff | structured (Levinson) IRF |
@@ -92,16 +93,23 @@ reference itself runs only in an isolated environment (`scripts/dcbo_reference.p
 NumPy 1.26), entering the bench as data. The port replays the outcomes the reference recorded for
 its own decisions, except in three CBO runs on `nonstat` whose history the reference re-drew with
 noise. Every arm reads the same log per seed and is scored on the noise-free SCM, each step against
-the best response to the arm's own history. Over ten seeds, mean total regret (`just track-l`): on
-`stat` the CHC arm ties DCBO — `0.42` against `0.50`, paired difference `−0.08 [−0.30, 0.12]` —
-from the log alone, without one experiment; on `ind` (`5.88` against `2.54`) and `nonstat` (`6.48`
-against `1.39`) it loses to every reference method, because `prescribe` cannot state those
-problems. It tracks a set point where DCBO minimises, sets every lever at every step, fits one
-control-affine, time-invariant transition — `ind`'s optimum is an interior bump, `nonstat` changes
-its equations mid-horizon — and runs no experiments. Nor are the graph-blind baselines a formality:
-at ten explorative interventions a step, ABO beats DCBO on both stationary SCMs (`0.06` and
-`1.17`). The other way round, DCBO cannot run on Track M's confounded media log at all: its `Root`
-takes the true SEM as the oracle its experiments query, and a log has none to give.
+the best response to the arm's own history.
+
+<!-- record:track-l -->
+Over 10 seeds, CHC fitted at float64, mean total regret (`just track-l`, `results/track_l.md`): on
+`stat` the CHC arm ties DCBO, `0.5119` against `0.4975`, paired difference
+`+0.0145 [−0.2373, 0.2870]`, CHC lower on 6 of 10 seeds, from the log alone, without one experiment;
+on `ind` (`5.9656` against `2.5448`) and `nonstat` (`8.7150` against `1.3945`) it loses to every
+reference method, CHC lower on 0 of 10 seeds on `ind` and on 0 of 10 seeds on `nonstat`. Nor are the
+graph-blind baselines a formality: at ten explorative interventions a step, ABO beats DCBO on both
+stationary SCMs (`0.0635` and `1.1738`).
+<!-- /record:track-l -->
+
+CHC loses on `ind` and `nonstat` because `prescribe` cannot state those problems. It tracks a set
+point where DCBO minimises, sets every lever at every step, fits one control-affine, time-invariant
+transition — `ind`'s optimum is an interior bump, `nonstat` changes its equations mid-horizon — and
+runs no experiments. The other way round, DCBO cannot run on Track M's confounded media log at all:
+its `Root` takes the true SEM as the oracle its experiments query, and a log has none to give.
 
 **Track O** (`causaldyn_bench.ope_calibration`, needs the `gym` extra) asks whether
 `chc.evaluate_plan`'s interval covers on plants the library did not write: `Pendulum-v1` hanging and
@@ -226,6 +234,18 @@ intact, while the two splits a practitioner reaches for first cost **+37%** MSE 
 blocks) and **+66%** (Emmenegger-style neighbour exclusion). One number explains all three — the
 fraction of edges left inside a fold: `0.50` designed, `0.46` random units, `0.83` contiguous.
 
+<!-- record:track-n -->
+The leaderboard (`results/leaderboard.md`, 120 draws at `g = 2`, no interval) ranks `random rows`
+first on both coefficients, `0.8396` direct and `0.9232` spillover, and puts the designed split at
+`0.8832` and `1.0034` against random units' `1.0000`.
+<!-- /record:track-n -->
+
+Those rows are a tie, not an ordering. The module says so of its own board: 120 draws "does NOT
+resolve designed against random units", and "those two rows should be read as the tie the module
+docstring reports, not as an ordering" (`causaldyn_bench.fold_design.track_fold_design`). Nor is
+fold design worth doing everywhere: of the three topologies the law forecasts, on two the module's
+honest answer is "it is not" (`causaldyn_bench.fold_design`).
+
 The law also forecasts *where* it matters, and paired bootstrap intervals (`just paper-2`) say the
 forecast holds: its mass ratio designed/contiguous is `0.720` on the cycle, `0.974` on a `3×4` torus
 and `0.966` on a random cubic graph, and each of those lands **inside** the 95% interval of the
@@ -243,7 +263,8 @@ was meant to replace.
 *forward-looking?*: the CHC schedule, the **same identified fit spent on this week alone**, an equal
 split, and a whole-horizon plan fitted observationally — all at matched budget, all audited on the
 true plant. The result is not the one the track was built to show. Over eight seeds
-(`allocation_report()`, float32, causal-hybrid-control 0.23.0), mean lift over doing nothing:
+(`allocation_report()`, float32, causal-hybrid-control 0.23.0; docstring only: the table is in
+`causaldyn_bench.allocation`'s docstring and in no result file), mean lift over doing nothing:
 `CHC-adjusted 49.26`, `myopic-greedy 48.31`, `equal-split 45.98`, `naive-MMM 35.46`. Adjusting for
 the season is worth **+13.8 and wins 8 of 8**; looking past this week is worth **+0.95**, positive
 at every seed but small, `+0.25…+1.54`, under 3.3% of the CHC schedule's lift at each. The CHC
@@ -390,8 +411,14 @@ score is non-monotone in `Γ`. "More pessimism is better" is a claim this track 
 Track D bundles the CHC oracle-regret tasks (pricing / inventory / support-shift) **and** an
 **adaptive-CV-compute** task (`adaptive_cv`): split a shared GPU budget across video streams under
 known, bursty arrivals and heterogeneous priorities. A priority-blind, load-proportional myopic split
-crowds out critical streams; the constrained CHC-MPC plans over the known dynamics and matches the
-oracle. First numbers — CHC-MPC regret `0.0`, myopic `166`, uniform `330`.
+crowds out critical streams; the constrained CHC-MPC plans over the known dynamics.
+
+<!-- record:adaptive-cv -->
+On the snapshot CHC-MPC's regret is `0.0000`, myopic's `166.0176` and uniform's `330.3924`.
+CHC-MPC's reading holds by construction: its oracle is the same MPC run for three times the steps
+(`causaldyn_bench.adaptive_cv`), so it says the longer run found no better plan, not that CHC-MPC
+matches an independent optimum.
+<!-- /record:adaptive-cv -->
 
 **Track D-planner** (`causaldyn_bench.shooting`) exists to let CHC lose. Cross-entropy-method
 planning needs no adjoint, no Jacobian and no differentiable model — only rollout evaluations —
@@ -406,7 +433,14 @@ against 0.0016). The defensible claim is therefore about identification and the 
 not about the solver.
 
 Design rule: to be honest about the win, **never** claim "best model" — claim the decision under a stated
-budget. Track A is expected to go to the trees; the value is Tracks B–D.
+budget. The value is Tracks B–D.
+
+<!-- record:track-a -->
+Track A is scored in-sample: every fitted model's one-step RMSE is read on the transitions it was
+fitted to (`causaldyn_bench.tracks.track_a_onestep`), so it reads fit, not prediction on new states.
+On the committed snapshot, lowest first: hybrid-CHC `0.0021`, tree-surrogate `0.0335`, dlm `0.0447`,
+known-only `0.0701`. No winner is claimed for it.
+<!-- /record:track-a -->
 
 ## Run
 
@@ -581,6 +615,17 @@ prints the SHA-256 of the pre-registration its run declares, in its header and i
 (`causaldyn_bench.scorecard.report`), and is not written without it; a test reads every committed
 scored report against its file, so a report whose file changed after its tag, or is gone, fails.
 
+Tags exist for M2, M4 and M5. The tags name mixdyn commits that the public mixdyn repository does
+not hold; the files' bytes are public, and CI job `preregistration-tags` re-checks them on every
+push. `results/preregistration_tags.md` records each tag's signature, remote and hash checks.
+**M3 has no public time-stamp before the run.** In mixdyn's words: "The repository was private
+when the file was frozen and while the run ran (2026-11-17 to 2026-11-20). Nothing public shows
+that the file was not changed after the results were known; the hash shows only that this file is
+the one the run declared." The six geo verdicts rest on M3. GitHub's activity log of the then-private
+repository, exported to `results/preregistration_m3_github_activity.json`, records the branch
+holding the frozen file at 2026-11-17 20:22:16 UTC, 46 minutes before M3's instance was
+provisioned; that log is readable by the repository's admins only.
+
 ### Reproducing a cell
 
 ```bash
@@ -670,18 +715,33 @@ Without the `trees` extra the tree baselines are simply omitted; the hybrid/caus
 On Tracks A/B the dynamics competitors are **known-only** (true physics), **dlm** (data-driven linear /
 state-space), **tree-surrogate** (LightGBM), and **hybrid-CHC** (physics + learned residual).
 
-A committed snapshot lives in [`results/leaderboard.md`](results/leaderboard.md): hybrid wins B-rollout
-~15× over the tree and ~11× over the DLM, causal wins C ~800× over naive, causal-CHC is near-oracle on
-D while predictive blows up, and CHC-MPC matches the oracle on the adaptive-CV task (myopic loses).
+<!-- record:snapshot -->
+A committed snapshot lives in [`results/leaderboard.md`](results/leaderboard.md), one run of
+`run_all` at its seed 0, with no interval on any row: hybrid wins B-rollout ~15× over the tree and
+~11× over the DLM; causal wins C ~820× over naive; on D's pricing task causal-CHC and predictive-all
+both beat the oracle, a heuristic reference, by `0.0025`, while predictive-omitted blows up
+(`13735.4927`); and CHC-MPC's `0.0000` on the adaptive-CV task holds by construction, its oracle
+being the same MPC run for three times the steps (myopic loses, `166.0176`).
+<!-- /record:snapshot -->
+
 Its rows were regenerated on 2026-10-27 with the `trees` extra, on causal-hybrid-control 0.23.0,
 except Track E's latency rows, which keep their 2026-08-31 to 2026-09-14 recording: the machine was
 under load and not fit to time on. Track L's rows, which `run_all` runs too, are in it now; its own
-report is [`results/track_l.md`](results/track_l.md). Under each track's heading the snapshot states
-the pre-registration its numbers were read under: the file, its SHA-256 as the file stood when the
-page was written, the commit that froze it and its signed tag, where one was pushed
+report is [`results/track_l.md`](results/track_l.md). The snapshot runs at float32, JAX's default,
+and the report fits CHC at float64; the CHC fit moves with the precision, so the two CHC rows on
+`stat` differ, and a line under each Track L table names both. Under each track's heading the
+snapshot states the pre-registration its numbers were read under: the file, its SHA-256 as the file
+stood when the page was written, the commit that froze it and its signed tag, where one was pushed
 (`causaldyn_bench.leaderboard.PREREGISTRATIONS`), and `leaderboard.json` holds the same in each
 row's `preregistration`. No track on it was pre-registered, so each reads
 `not pre-registered (exploratory)` and holds `null`.
+
+Below that line each track states the class of the oracle it is scored against, who wrote its data
+generator and how many seeds its number averages (`causaldyn_bench.oracles.ORACLES`), and each row
+of `leaderboard.json` holds its oracle's class in `oracle`. A `self` oracle is the scored solver
+run longer, so a win against it holds by construction; a `reference` is a stated rule, not an
+optimum, and an arm can land below it. The classes, and the code line behind every track's label,
+are in [`docs/oracle-standard.md`](docs/oracle-standard.md).
 
 For the visual version — leaderboard bar charts + the "prediction ≠ decision" figure — see the executed
 notebook [`notebooks/leaderboard.ipynb`](notebooks/leaderboard.ipynb) (renders on GitHub), or run it:
@@ -832,6 +892,30 @@ limit scales with the authority a model *believes* it has, the shared constant p
 arms that identified the channel best. Equal compute is not an equal iteration count; it is an
 optimiser that does not depend on the scale of the model being compared. See §7 of
 `results/boptest_causal.md`.
+
+### Pre-registered runs that did not confirm
+
+Three runs on the live heat pump were pre-registered, each in its module's docstring, committed
+before any scored episode ran. None confirmed its prediction.
+
+<!-- record:boptest-verdicts -->
+- **The capped block against the taper** (`causaldyn_bench.boptest_capped`,
+  `results/boptest_capped/results.md`): **INCONCLUSIVE**, and the verdict stands.
+  `D = R_taper − R_block` reads `−0.3084` K² [−1.4956, 0.8974] over 168 pairs, the taper winning 86.
+  The design had power `0.111` at its 168 pairs; 80% needed 2431.
+- **`prescribe` on BOPTEST** (`causaldyn_bench.boptest_prescribe`,
+  `results/boptest_prescribe/results.md`): **REFUTED**, and the verdict does not stand.
+  `E_naive / E_adjusted − 1` reads `−0.1165` [−0.2276, −0.0054] over 4 of 6 replicates, the adjusted
+  arm cheaper in 0. Both validity checks fail: a front misses the baseline's comfort in some
+  replicate, and up to `0.152` of an episode's solves stopped at the iteration budget, against 0.01
+  allowed.
+- **The rerun, with the band, the weather and the schedule stated**
+  (`causaldyn_bench.boptest_rerun`, `results/boptest_rerun/results.md`): **INCONCLUSIVE**, and the
+  verdict does not stand. `E_naive / E_adjusted − 1` reads `+0.0088` [−0.0140, 0.0317] over 4 of 6
+  replicates, the adjusted arm cheaper in 2. Both validity checks fail: a front misses the
+  baseline's comfort in some replicate, and up to `0.071` of an episode's calls from inside the band
+  stopped at the iteration budget, against 0.01 allowed.
+<!-- /record:boptest-verdicts -->
 
 ## Status
 

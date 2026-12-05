@@ -171,6 +171,11 @@ track-h:
 track-l:
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.dcbo_track --out results
 
+# Track L's certificates -> results/track_l_certificates.{md,json}: what prescribe's certificate
+# said on each of the 30 logs, and its tube read against the SCM. Two prescribe fits per log.
+track-l-certificates:
+    JAX_ENABLE_X64=1 uv run python -u scripts/track_l_certificates.py --out results
+
 # Track O, version 2 -> results/track_o_v2.{md,json}; version 1, results/track_o.{md,json}, stays.
 # Minutes: 500 logs per design through each environment's own step, every evaluate_plan arm on
 # each, and a 400 000-step online truth per plan. Needs the `gym` extra. At 64-bit, so the estimate

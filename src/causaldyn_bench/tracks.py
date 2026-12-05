@@ -88,8 +88,11 @@ def fit_dynamics_models(seed: int = 0, steps: int = 1500, n: int = 2000) -> dict
 
 
 def track_a_onestep(models: dict[str, Any]) -> list[TrackResult]:
-    """A: one-step prediction RMSE. Trees are expected to win here."""
-    xs, us, x_next = models["data"]["x"], models["data"]["u"], models["data"]["x_next"]
+    """A: one-step prediction RMSE, in-sample: every fitted model is scored on the transitions
+    :func:`fit_dynamics_models` fitted it to, so the score reads fit, not prediction on new
+    states."""
+    in_sample = models["data"]
+    xs, us, x_next = in_sample["x"], in_sample["u"], in_sample["x_next"]
     out = [
         TrackResult(
             "A-onestep",
