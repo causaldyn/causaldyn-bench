@@ -1,0 +1,1947 @@
+{
+ "budget_cap_core_hours_per_certificate": 164,
+ "certificates": [
+  {
+   "claim": "evaluate_plan's nominal 95 % interval holds the plan's average cost",
+   "key": "ope",
+   "level": "0.05: the share of logs, among those the certificate does not refuse, whose interval misses the truth",
+   "not_swept": [
+    "a plant nonlinear in the state: its truth has no closed form, and a Monte Carlo truth is a later extension",
+    "more states or actions: the box holds two states and one action"
+   ],
+   "premises": [
+    "a linear plant, two states, one action, companion form with b = e2",
+    "Gaussian state noise, independent of the past",
+    "an affine Gaussian logger, its closed loop stable (pole radius at most 0.95)",
+    "an affine deterministic plan, its closed loop stable (pole radius at most 0.95)",
+    "the model is the plant, or fitted to the log with its correction carried (model_error = 1)",
+    "refusals by certify_evaluation are no claim"
+   ],
+   "sweeps": [
+    {
+     "box": [
+      {
+       "high": 1.1,
+       "low": 0.3,
+       "name": "open_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "open_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "logger_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "logger_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "plan_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "plan_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": 0.1,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        500,
+        1000,
+        2000,
+        4000
+       ],
+       "name": "transitions",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "mis/exact/0",
+        "mis/exact/1",
+        "dr/exact/0",
+        "dr/exact/1",
+        "fqe/exact/0",
+        "fqe/exact/1",
+        "mis/fitted/1",
+        "dr/fitted/1",
+        "fqe/fitted/1"
+       ],
+       "name": "arm",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "gaussian"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "none"
+       ],
+       "name": "logger_clip",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 5000,
+      "elite": 0.1,
+      "generation_points": 250,
+      "generations": 20,
+      "random_points": 5000,
+      "replicates": 20,
+      "replicates_total": 213000,
+      "shortlist": 20,
+      "shortlist_replicates": 400,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "inside",
+     "premise": "the certificate's premises"
+    },
+    {
+     "box": [
+      {
+       "high": 1.1,
+       "low": 0.3,
+       "name": "open_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "open_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "logger_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "logger_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "plan_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "plan_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": 0.1,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        500,
+        1000,
+        2000,
+        4000
+       ],
+       "name": "transitions",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "mis/exact/0",
+        "mis/exact/1",
+        "dr/exact/0",
+        "dr/exact/1",
+        "fqe/exact/0",
+        "fqe/exact/1",
+        "mis/fitted/1",
+        "dr/fitted/1",
+        "fqe/fitted/1"
+       ],
+       "name": "arm",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "laplace",
+        "student_t3"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "none"
+       ],
+       "name": "logger_clip",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 3000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 10,
+      "random_points": 1000,
+      "replicates": 20,
+      "replicates_total": 47000,
+      "shortlist": 10,
+      "shortlist_replicates": 400,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "noise_law",
+     "premise": "Gaussian noise: Laplace or Student t(3) of the same variance"
+    },
+    {
+     "box": [
+      {
+       "high": 1.1,
+       "low": 0.3,
+       "name": "open_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "open_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "logger_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "logger_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "plan_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "plan_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": 0.1,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        500,
+        1000,
+        2000,
+        4000
+       ],
+       "name": "transitions",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "mis/exact/0",
+        "mis/exact/1",
+        "dr/exact/0",
+        "dr/exact/1",
+        "fqe/exact/0",
+        "fqe/exact/1",
+        "mis/fitted/1",
+        "dr/fitted/1",
+        "fqe/fitted/1"
+       ],
+       "name": "arm",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "gaussian"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "high": 3.0,
+       "low": 0.5,
+       "name": "logger_clip",
+       "scale": "log"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 3000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 10,
+      "random_points": 1000,
+      "replicates": 20,
+      "replicates_total": 47000,
+      "shortlist": 10,
+      "shortlist_replicates": 400,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "logger_clip",
+     "premise": "an affine Gaussian logger: its actuator clips at 0.5 to 3 of its own action sd, and the log holds the action as applied"
+    },
+    {
+     "box": [
+      {
+       "high": 1.1,
+       "low": 0.3,
+       "name": "open_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "open_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "logger_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "logger_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 0.95,
+       "low": 0.2,
+       "name": "plan_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5707963267948966,
+       "low": 0.0,
+       "name": "plan_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": 0.1,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        500,
+        1000,
+        2000,
+        4000
+       ],
+       "name": "transitions",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "mis/fitted/0",
+        "dr/fitted/0",
+        "fqe/fitted/0"
+       ],
+       "name": "arm",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "gaussian"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "none"
+       ],
+       "name": "logger_clip",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 3000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 10,
+      "random_points": 1000,
+      "replicates": 20,
+      "replicates_total": 47000,
+      "shortlist": 10,
+      "shortlist_replicates": 400,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "model_error",
+     "premise": "the model's error carried: a fitted model trusted (model_error = 0)"
+    }
+   ],
+   "tolerance": 0.02,
+   "tolerance_reason": "tested against 0.05 + 0.02 = 0.07: one calibration standard across the bench. Track O's gate already accepts coverage within two points of nominal, so a finite-sample undercoverage under two points is not a defect to turn into a library test. The raw violation rate and the test against 0.05 alone are reported beside it.",
+   "truth": "the deterministic plan's stationary average cost (x'Qx + u'Ru)/2, Q = I, R = 1, by the discrete Lyapunov equation; exact"
+  },
+  {
+   "claim": "DriftAlarm on channel_drift_evalues sounds by decision H on at most H / A of the runs while every entry of the channel lies within its radius of the model's",
+   "key": "drift",
+   "level": "H / A, A = 1000, H the world's horizon (20 to 300)",
+   "not_swept": [
+    "several actions and a projection that couples them: the box holds one action",
+    "a channel outside its radius: there an alarm is the monitor's power, not a silent failure"
+   ],
+   "premises": [
+    "a plant affine in the action over one step, two states, one action",
+    "any error of the model's drift: state matrix and a constant",
+    "any noise law independent of the step's dither: Gaussian, Laplace, Student t(3), AR(1) up to 0.95",
+    "a Gaussian dither drawn at its stated scale and logged as drawn",
+    "the action applied whole or cut by a box fixed before the draw",
+    "the channel within the radius, up to its edge",
+    "machine-checked core: proofs/dither_drift_evalue.v (the Gaussian integral and optional stopping cited there)"
+   ],
+   "sweeps": [
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_2",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": 0.0,
+       "name": "radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_2",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "drift_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 3.141592653589793,
+       "low": 0.0,
+       "name": "drift_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "model_error",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "model_error_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "drift_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_1",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_2",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": -2.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 4.0,
+       "low": 0.3,
+       "name": "clip",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "gaussian",
+        "laplace",
+        "student_t3"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 0.95,
+       "low": 0.0,
+       "name": "persistence",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.2,
+       "name": "residual_scale",
+       "scale": "log"
+      },
+      {
+       "high": 300,
+       "low": 20,
+       "name": "horizon",
+       "scale": "int"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "dither_excess",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "action_nonlinearity",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "drawn"
+       ],
+       "name": "dither_logged",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 10000,
+      "elite": 0.1,
+      "generation_points": 250,
+      "generations": 20,
+      "random_points": 5000,
+      "replicates": 50,
+      "replicates_total": 530000,
+      "shortlist": 20,
+      "shortlist_replicates": 1000,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "inside",
+     "premise": "the certificate's premises"
+    },
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_2",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": 0.0,
+       "name": "radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_2",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "drift_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 3.141592653589793,
+       "low": 0.0,
+       "name": "drift_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "model_error",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "model_error_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "drift_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_1",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_2",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": -2.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 4.0,
+       "low": 0.3,
+       "name": "clip",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "gaussian",
+        "laplace",
+        "student_t3"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 0.95,
+       "low": 0.0,
+       "name": "persistence",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.2,
+       "name": "residual_scale",
+       "scale": "log"
+      },
+      {
+       "high": 300,
+       "low": 20,
+       "name": "horizon",
+       "scale": "int"
+      },
+      {
+       "high": 0.1,
+       "low": 0.0,
+       "name": "dither_excess",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "action_nonlinearity",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "drawn"
+       ],
+       "name": "dither_logged",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 5000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 10,
+      "random_points": 1000,
+      "replicates": 50,
+      "replicates_total": 115000,
+      "shortlist": 10,
+      "shortlist_replicates": 1000,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "dither_scale",
+     "premise": "a dither drawn at its stated scale: drawn up to 10 % wider than stated"
+    },
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_2",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": 0.0,
+       "name": "radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_2",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "drift_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 3.141592653589793,
+       "low": 0.0,
+       "name": "drift_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "model_error",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "model_error_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "drift_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_1",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_2",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": -2.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 4.0,
+       "low": 0.3,
+       "name": "clip",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "gaussian",
+        "laplace",
+        "student_t3"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 0.95,
+       "low": 0.0,
+       "name": "persistence",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.2,
+       "name": "residual_scale",
+       "scale": "log"
+      },
+      {
+       "high": 300,
+       "low": 20,
+       "name": "horizon",
+       "scale": "int"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "dither_excess",
+       "scale": "choice"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "action_nonlinearity",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "drawn"
+       ],
+       "name": "dither_logged",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 5000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 10,
+      "random_points": 1000,
+      "replicates": 50,
+      "replicates_total": 115000,
+      "shortlist": 10,
+      "shortlist_replicates": 1000,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "action_nonlinear",
+     "premise": "a plant affine in the action: the first state also moves by eta (xi^2 - 1) residual scales, eta up to 1"
+    },
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "channel_2",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": 0.0,
+       "name": "radius",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_1",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "edge_2",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "drift_radius",
+       "scale": "linear"
+      },
+      {
+       "high": 3.141592653589793,
+       "low": 0.0,
+       "name": "drift_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.0,
+       "name": "model_error",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "model_error_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "drift_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_1",
+       "scale": "linear"
+      },
+      {
+       "high": 0.5,
+       "low": -0.5,
+       "name": "gain_2",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": -2.0,
+       "name": "offset",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "dither",
+       "scale": "log"
+      },
+      {
+       "high": 4.0,
+       "low": 0.3,
+       "name": "clip",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "gaussian",
+        "laplace",
+        "student_t3"
+       ],
+       "name": "noise_law",
+       "scale": "choice"
+      },
+      {
+       "high": 2.0,
+       "low": 0.05,
+       "name": "noise",
+       "scale": "log"
+      },
+      {
+       "high": 0.95,
+       "low": 0.0,
+       "name": "persistence",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.2,
+       "name": "residual_scale",
+       "scale": "log"
+      },
+      {
+       "high": 300,
+       "low": 20,
+       "name": "horizon",
+       "scale": "int"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "dither_excess",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "action_nonlinearity",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "applied"
+       ],
+       "name": "dither_logged",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 5000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 10,
+      "random_points": 1000,
+      "replicates": 50,
+      "replicates_total": 115000,
+      "shortlist": 10,
+      "shortlist_replicates": 1000,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "dither_logged",
+     "premise": "a dither logged as drawn: logged as applied, what the clip left of it"
+    }
+   ],
+   "tolerance": 0.0,
+   "tolerance_reason": "none: H / A is a proved bound, not an asymptotic level, so any excess over it is a break",
+   "truth": "every run is a null by construction: the generator puts the channel inside the radius, so every alarm by H is false; exact"
+  },
+  {
+   "claim": "certify_safety: every plant whose channel is within the radius of the model's, its drift the model's, stepped by the model's map under the plan's actions, is in the safe set at each certified step's state and the next",
+   "key": "safety",
+   "level": "0: a universal claim; a certified step with h below -1e-09 is a break",
+   "not_swept": [
+    "an absolute radius (ChannelSensitivity) and the drift_error bound: experimental or fit-bound, left to a later box",
+    "a barrier neither affine nor quadratic: its room is first order only, by the docstring"
+   ],
+   "premises": [
+    "a model affine in the state and the action, two states, one or two levers",
+    "a relative radius, (gamma - 1)/(gamma + 1) cvar_gap ||B||_2, which does not move with the state",
+    "a barrier affine (half-plane) or quadratic (disk), so the room is read exactly",
+    "the plant's drift the model's, stepped by the model's RK4 map",
+    "the plan free or held at the barrier by causal_plan; audited with the plan's box as u_max"
+   ],
+   "sweeps": [
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a22",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        1,
+        2
+       ],
+       "name": "levers",
+       "scale": "choice"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b22",
+       "scale": "linear"
+      },
+      {
+       "high": 0.3,
+       "low": 0.05,
+       "name": "dt",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        10,
+        20,
+        30
+       ],
+       "name": "horizon",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "halfplane",
+        "disk"
+       ],
+       "name": "barrier",
+       "scale": "choice"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "barrier_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "barrier_level",
+       "scale": "linear"
+      },
+      {
+       "high": 0.8,
+       "low": 0.0,
+       "name": "disk_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 0.0,
+       "name": "target_distance",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "target_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.001,
+       "name": "action_weight",
+       "scale": "log"
+      },
+      {
+       "high": 5.0,
+       "low": 0.5,
+       "name": "u_max",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 1.0,
+       "name": "gamma",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.05,
+       "name": "cvar_gap",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.1,
+       "name": "alpha",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "free",
+        "held"
+       ],
+       "name": "held",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        1.0
+       ],
+       "name": "channel_edge",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "drift_miss",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "drift_miss_angle",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "model"
+       ],
+       "name": "plant_map",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 2000,
+      "elite": 0.1,
+      "generation_points": 200,
+      "generations": 10,
+      "random_points": 3000,
+      "replicates": 20,
+      "replicates_total": 112000,
+      "shortlist": 20,
+      "shortlist_replicates": 500,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "inside",
+     "premise": "the certificate's premises"
+    },
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a22",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        1,
+        2
+       ],
+       "name": "levers",
+       "scale": "choice"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b22",
+       "scale": "linear"
+      },
+      {
+       "high": 0.3,
+       "low": 0.05,
+       "name": "dt",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        10,
+        20,
+        30
+       ],
+       "name": "horizon",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "halfplane",
+        "disk"
+       ],
+       "name": "barrier",
+       "scale": "choice"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "barrier_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "barrier_level",
+       "scale": "linear"
+      },
+      {
+       "high": 0.8,
+       "low": 0.0,
+       "name": "disk_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 0.0,
+       "name": "target_distance",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "target_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.001,
+       "name": "action_weight",
+       "scale": "log"
+      },
+      {
+       "high": 5.0,
+       "low": 0.5,
+       "name": "u_max",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 1.0,
+       "name": "gamma",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.05,
+       "name": "cvar_gap",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.1,
+       "name": "alpha",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "free",
+        "held"
+       ],
+       "name": "held",
+       "scale": "choice"
+      },
+      {
+       "high": 2.0,
+       "low": 1.0,
+       "name": "channel_edge",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "drift_miss",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "drift_miss_angle",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "model"
+       ],
+       "name": "plant_map",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 2000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 5,
+      "random_points": 800,
+      "replicates": 20,
+      "replicates_total": 33000,
+      "shortlist": 10,
+      "shortlist_replicates": 500,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "channel_outside",
+     "premise": "the channel within the radius: up to twice the radius from the model's"
+    },
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a22",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        1,
+        2
+       ],
+       "name": "levers",
+       "scale": "choice"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b22",
+       "scale": "linear"
+      },
+      {
+       "high": 0.3,
+       "low": 0.05,
+       "name": "dt",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        10,
+        20,
+        30
+       ],
+       "name": "horizon",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "halfplane",
+        "disk"
+       ],
+       "name": "barrier",
+       "scale": "choice"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "barrier_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "barrier_level",
+       "scale": "linear"
+      },
+      {
+       "high": 0.8,
+       "low": 0.0,
+       "name": "disk_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 0.0,
+       "name": "target_distance",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "target_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.001,
+       "name": "action_weight",
+       "scale": "log"
+      },
+      {
+       "high": 5.0,
+       "low": 0.5,
+       "name": "u_max",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 1.0,
+       "name": "gamma",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.05,
+       "name": "cvar_gap",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.1,
+       "name": "alpha",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "free",
+        "held"
+       ],
+       "name": "held",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        1.0
+       ],
+       "name": "channel_edge",
+       "scale": "choice"
+      },
+      {
+       "high": 0.5,
+       "low": 0.0,
+       "name": "drift_miss",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "drift_miss_angle",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "model"
+       ],
+       "name": "plant_map",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 2000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 5,
+      "random_points": 800,
+      "replicates": 20,
+      "replicates_total": 33000,
+      "shortlist": 10,
+      "shortlist_replicates": 500,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "drift_error",
+     "premise": "the plant's drift the model's: its state matrix off by up to 0.5 in a rotation"
+    },
+    {
+     "box": [
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": -1.0,
+       "name": "a22",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        1,
+        2
+       ],
+       "name": "levers",
+       "scale": "choice"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b11",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b12",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b21",
+       "scale": "linear"
+      },
+      {
+       "high": 1.5,
+       "low": -1.5,
+       "name": "b22",
+       "scale": "linear"
+      },
+      {
+       "high": 0.3,
+       "low": 0.05,
+       "name": "dt",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        10,
+        20,
+        30
+       ],
+       "name": "horizon",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "halfplane",
+        "disk"
+       ],
+       "name": "barrier",
+       "scale": "choice"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "barrier_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 2.0,
+       "low": 0.2,
+       "name": "barrier_level",
+       "scale": "linear"
+      },
+      {
+       "high": 0.8,
+       "low": 0.0,
+       "name": "disk_offset",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 0.0,
+       "name": "target_distance",
+       "scale": "linear"
+      },
+      {
+       "high": 6.283185307179586,
+       "low": 0.0,
+       "name": "target_angle",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.001,
+       "name": "action_weight",
+       "scale": "log"
+      },
+      {
+       "high": 5.0,
+       "low": 0.5,
+       "name": "u_max",
+       "scale": "linear"
+      },
+      {
+       "high": 4.0,
+       "low": 1.0,
+       "name": "gamma",
+       "scale": "linear"
+      },
+      {
+       "high": 1.0,
+       "low": 0.05,
+       "name": "cvar_gap",
+       "scale": "linear"
+      },
+      {
+       "high": 5.0,
+       "low": 0.1,
+       "name": "alpha",
+       "scale": "linear"
+      },
+      {
+       "choices": [
+        "free",
+        "held"
+       ],
+       "name": "held",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        1.0
+       ],
+       "name": "channel_edge",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "drift_miss",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        0.0
+       ],
+       "name": "drift_miss_angle",
+       "scale": "choice"
+      },
+      {
+       "choices": [
+        "continuous"
+       ],
+       "name": "plant_map",
+       "scale": "choice"
+      }
+     ],
+     "budget": {
+      "confirm_replicates": 2000,
+      "elite": 0.1,
+      "generation_points": 100,
+      "generations": 5,
+      "random_points": 800,
+      "replicates": 20,
+      "replicates_total": 33000,
+      "shortlist": 10,
+      "shortlist_replicates": 500,
+      "spread_floor": 0.02,
+      "step": 0.7
+     },
+     "name": "continuous_plant",
+     "premise": "the plant stepped by the model's map: the exact flow, read at ten points a step"
+    }
+   ],
+   "tolerance": 0.0,
+   "tolerance_reason": "none: the claim is universal, so one plant that leaves is a break",
+   "truth": "the plant's path by RK4's map in closed form, its channel drawn uniformly in direction on the radius's edge (an operator-norm sphere); exact up to rounding"
+  }
+ ],
+ "confirmation": {
+  "alpha": 0.01,
+  "multiplicity": "Holm's step down over the certificates' inside-the-box candidates; outside sweeps are reported as silent-failure rates and enter no family",
+  "none_found": "a sweep with no confirmed break prints 'none found in N evaluations', which is not a proof",
+  "test": "exact one-sided binomial: H0 the violation rate is at most the stated level plus the certificate's tolerance (`tested_level`); the test against the stated level alone is reported beside it as a secondary line and confirms nothing",
+  "unconfirmed": "a candidate that fails the test is reported as unconfirmed"
+ },
+ "schedule": "random search over the box's unit cube; then cross-entropy generations, a Gaussian on the unit cube clipped to it, fitted to the previous generation's elite (the random stage's first), its mean and spread moved toward the elite's by `step` and the spread floored at `spread_floor`; a short list of the distinct best searched worlds on fresh replicates; its best world confirmed on fresh seeds",
+ "seed": 20261208,
+ "seed_layout": "replicate r of point i, generation g, stage s (random 0, ce 1, shortlist 2, confirm 3), sweep w, certificate c draws from numpy default_rng([seed, c, w, s, g, i, r])",
+ "task": "BN5: search for inputs that break a certificate"
+}
