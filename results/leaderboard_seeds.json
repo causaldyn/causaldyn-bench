@@ -1,0 +1,42 @@
+{
+  "design": "The leaderboard's frozen seeds. Every seeded track runs at each seed below, one process per seed (python -m causaldyn_bench.leaderboard seed S); seed 0 was seen before the freeze and is not among them. Track L brings its own ten seeds. D-adaptive-cv draws nothing and runs once; Track E keeps the previous snapshot's latencies, not re-timed, because a timing needs a quiet machine. Each arm reads its mean over the seeds, a percentile interval from paired bootstrap resamples of seeds (one resample shared by every arm and difference of a track, numpy default_rng(rng_seed)), and its paired difference from the track's baseline, arm less baseline seed by seed. A track with several baselines compares each arm with the baseline of its task, the part of the method's name before '/'. Each baseline is the track's strongest arm not built on CHC at seed 0, run on this code before the freeze, or its declared reference where the track has one (random units on N, DCBO on L). H-marketplace's is naive-causal although predictive-MOPO reads lower at seed 0: seed 0 is the market on which both SUTVA planners leave their largest regret, and over the 30 markets of the track's own report naive-causal is the stronger.",
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  "seen": [0],
+  "own_seeds": {
+    "L-dcbo-stat": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "L-dcbo-ind": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "L-dcbo-nonstat": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  "single_instance": ["D-adaptive-cv", "E-systems"],
+  "baselines": {
+    "A-onestep": ["dlm"],
+    "B-rollout": ["tree-surrogate"],
+    "C-effect": ["naive"],
+    "D-control": ["pricing/predictive-all", "inventory/predictive-all", "support-shift/greedy"],
+    "D-planner": ["known_only/gradient"],
+    "D-adaptive-cv": ["myopic"],
+    "D-interference": ["no-incentive"],
+    "H-marketplace": ["naive-causal"],
+    "I-sensitivity": ["certainty-equivalence"],
+    "F-structure": ["naive-correlation"],
+    "F-payoff": ["naive-unadjusted"],
+    "G-effect": ["local-projections"],
+    "G-payoff": ["one-step"],
+    "K-delay": ["local-projection"],
+    "K-payoff": ["local-projection"],
+    "N-fold-direct": ["random units"],
+    "N-fold-spillover": ["random units"],
+    "M-allocation": ["myopic-greedy"],
+    "L-dcbo-stat": ["DCBO"],
+    "L-dcbo-ind": ["DCBO"],
+    "L-dcbo-nonstat": ["DCBO"],
+    "E-systems": ["known-only"]
+  },
+  "reader": {
+    "statistic": "mean over seeds",
+    "interval": "percentile",
+    "level": 0.95,
+    "resamples": 10000,
+    "rng_seed": 0
+  }
+}
