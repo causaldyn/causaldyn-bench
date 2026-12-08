@@ -182,6 +182,12 @@ track-l-certificates:
 track-l-failure:
     JAX_ENABLE_X64=1 uv run python -u scripts/track_l_failure.py --out results
 
+# Schedule over rate -> results/schedule_gain_pilot.{md,json}: what a schedule can gain over the
+# best rate at the truth on 40 pilot worlds of family 4's S-curves and of family 0, bracketed by
+# chc's schedule and bound; `m3` is the scores.jsonl of M3's side root xd-f0.
+schedule-gain-pilot m3:
+    JAX_ENABLE_X64=1 uv run python -u scripts/schedule_gain_pilot.py --out results --m3 {{m3}}
+
 # Track O, version 2 -> results/track_o_v2.{md,json}; version 1, results/track_o.{md,json}, stays.
 # Minutes: 500 logs per design through each environment's own step, every evaluate_plan arm on
 # each, and a 400 000-step online truth per plan. Needs the `gym` extra. At 64-bit, so the estimate
