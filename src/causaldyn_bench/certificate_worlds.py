@@ -331,8 +331,8 @@ class DriftCertificate:
                 residual[t] = after - model_a @ x - model_b * applied[t]
                 x = after
             density = np.exp(-0.5 * (logged / sigma) ** 2) / (sigma * math.sqrt(TAU))
-            log = DecisionLog(applied, density, saturated, logged)
             try:
+                log = DecisionLog(applied, density, saturated, logged)
                 evalues = channel_drift_evalues(
                     log,
                     residual,
@@ -341,9 +341,12 @@ class DriftCertificate:
                     residual_scale=scale,
                 )
             except ValueError as refused:
-                # the library's own refusal of a dither that is not drawn at its stated scale,
-                # reachable only outside the box: no claim is made on this run
-                if not str(refused).startswith("the dither of action"):
+                # the library's own refusal, reachable only outside the box: of a dither that is
+                # not drawn at its stated scale, or of a clipped dither logged so far out that its
+                # density rounds to zero. No claim is made on this run
+                if not str(refused).startswith(
+                    ("the dither of action", "a logged propensity must be positive")
+                ):
                     raise
                 continue
             issued += 1

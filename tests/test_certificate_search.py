@@ -110,6 +110,16 @@ def test_each_sweep_outside_the_box_relaxes_its_premise_and_keeps_the_rest():
             assert 1 <= len(moved) <= 2, (spec.key, sweep.name, moved)
 
 
+def test_a_clipped_dither_whose_logged_density_rounds_to_zero_is_refused_not_a_crash():
+    # Noise 1.8 drives the state, so the clip leaves the action ~40 dithers of 0.05 from nominal.
+    sweep = next(s for s in SPEC["drift"].sweeps if s.name == "dither_logged")
+    units = np.random.default_rng(0).random((29, len(sweep.box)))[28]
+    world = {p.name: p.decode(u) for p, u in zip(sweep.box, units, strict=True)}
+    assert world["dither"] < 0.06 and world["noise"] > 1.7
+    certificate = resolve("drift")
+    assert certificate.run(world, [[7, 28]]) == (0, 0)
+
+
 def test_the_planted_safety_plant_steps_by_the_map_the_library_rolls_out():
     rng = np.random.default_rng(0)
     a, b = rng.uniform(-1, 1, (2, 2)), rng.uniform(-1, 1, (2, 2))
