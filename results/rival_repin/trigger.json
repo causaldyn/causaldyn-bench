@@ -1,0 +1,363 @@
+{
+ "about": "The trigger rule of the pilot of the rivals at their current versions (Meridian 2.2.2, PyMC-Marketing 1.5.0) against the versions the scored records name (Meridian 2.1.0, PyMC-Marketing 1.3.0), fixed on 2026-12-08 before any pilot fit ran.",
+ "margin": "0.05",
+ "rule": [
+  "For each claimed family-rung and rival, slack = margin less the upper end of the claim's 95 % interval of the claim's arm less the rival, regret per euro of budget, as the pre-registered reading printed it (upper_end below).",
+  "fall = the mean over the paired worlds of the rival's old regret less its new regret, per euro: old is the scored record's, new is the pilot's fit at the new version of the same world at the same rung. A pair needs a plan on both sides; a failure on either side leaves the pair and is counted on its side.",
+  "The trigger fires for a family-rung and rival where fall > slack. The paired 95 % Student interval of the fall is printed beside it, and the line also says whether the interval's lower end exceeds the slack.",
+  "The claim's arms are deterministic and not refitted: a fall of the rival's regret moves the claim's difference by the same amount.",
+  "Outcome: 'M6 justified for <family-rungs and rivals>' where it fires on any; 'no slack consumed' where it fires on none and every claimed family-rung holds at least 30 paired worlds an environment; otherwise 'incomplete: N of M done', with the readings of the family-rungs below 30 an environment printed as provisional.",
+  "Rows with slack null have no claim against that rival: Meridian on family 19 was not compared (it refused the flat channel). If the new Meridian plans family 19, the pilot reports a new comparison a confirmatory run would add; it is not a trigger on slack. Family 4 at k = 0 is not claimed (it loses beyond the margin) and is reported without a trigger."
+ ],
+ "sources": {
+  "M4": {
+   "file": "mixdyn evidence/results/m4_record.json",
+   "sha256": "c7f3193109fc9c58aaa7cc918a7aa63c1afcf06124bb66b34471af2476d91f68",
+   "reading_sha256": "6f12c5af2cc81dbf7b00980ececcf4574dde42fe8224df182a221ea23ed6e5bb"
+  },
+  "M5": {
+   "file": "mixdyn evidence/results/m5_record.json",
+   "sha256": "357395e9b7d84384caa12801d0f428921281745993619d1fad23498dca5016df",
+   "reading_sha256": "9257574cf8635b1864e5f73c0c1ca628414924ad35437610cf3317330aef4cff"
+  }
+ },
+ "unclaimed": [
+  {
+   "family": 4,
+   "k": 0,
+   "why": "not claimed: loses beyond the margin to PyMC-Marketing"
+  }
+ ],
+ "slack": [
+  {
+   "family": 0,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 310,
+   "upper_end": "-0.0309",
+   "slack": "0.0809"
+  },
+  {
+   "family": 0,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 310,
+   "upper_end": "-0.0971",
+   "slack": "0.1471"
+  },
+  {
+   "family": 0,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 310,
+   "upper_end": "-0.0589",
+   "slack": "0.1089"
+  },
+  {
+   "family": 0,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "loses to",
+   "complete": 310,
+   "upper_end": "+0.0144",
+   "slack": "0.0356"
+  },
+  {
+   "family": 3,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 270,
+   "upper_end": "-0.0174",
+   "slack": "0.0674"
+  },
+  {
+   "family": 3,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 270,
+   "upper_end": "-0.0694",
+   "slack": "0.1194"
+  },
+  {
+   "family": 3,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 270,
+   "upper_end": "-0.0674",
+   "slack": "0.1174"
+  },
+  {
+   "family": 3,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "loses to",
+   "complete": 270,
+   "upper_end": "+0.0155",
+   "slack": "0.0345"
+  },
+  {
+   "family": 4,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 522,
+   "upper_end": "-0.0467",
+   "slack": "0.0967"
+  },
+  {
+   "family": 4,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "ties",
+   "complete": 522,
+   "upper_end": "+0.0044",
+   "slack": "0.0456"
+  },
+  {
+   "family": 6,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M5",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 240,
+   "upper_end": "-0.0542",
+   "slack": "0.1042"
+  },
+  {
+   "family": 6,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M5",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 240,
+   "upper_end": "-0.2412",
+   "slack": "0.2912"
+  },
+  {
+   "family": 6,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 240,
+   "upper_end": "-0.0141",
+   "slack": "0.0641"
+  },
+  {
+   "family": 6,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "loses to",
+   "complete": 240,
+   "upper_end": "+0.0427",
+   "slack": "0.0073"
+  },
+  {
+   "family": 12,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "ties",
+   "complete": 460,
+   "upper_end": "+0.0042",
+   "slack": "0.0458"
+  },
+  {
+   "family": 12,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 460,
+   "upper_end": "-0.0528",
+   "slack": "0.1028"
+  },
+  {
+   "family": 12,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 460,
+   "upper_end": "-0.0067",
+   "slack": "0.0567"
+  },
+  {
+   "family": 12,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "ties",
+   "complete": 460,
+   "upper_end": "+0.0005",
+   "slack": "0.0495"
+  },
+  {
+   "family": 13,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 520,
+   "upper_end": "-0.0110",
+   "slack": "0.0610"
+  },
+  {
+   "family": 13,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 520,
+   "upper_end": "-0.2275",
+   "slack": "0.2775"
+  },
+  {
+   "family": 13,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 520,
+   "upper_end": "-0.0134",
+   "slack": "0.0634"
+  },
+  {
+   "family": 13,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "ties",
+   "complete": 520,
+   "upper_end": "+0.0132",
+   "slack": "0.0368"
+  },
+  {
+   "family": 15,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M5",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 240,
+   "upper_end": "-0.0235",
+   "slack": "0.0735"
+  },
+  {
+   "family": 15,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M5",
+   "claim_arm": "margin held",
+   "word": "loses to",
+   "complete": 222,
+   "upper_end": "+0.0285",
+   "slack": "0.0215"
+  },
+  {
+   "family": 15,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M5",
+   "claim_arm": "anchored floored",
+   "word": "loses to",
+   "complete": 240,
+   "upper_end": "+0.0353",
+   "slack": "0.0147"
+  },
+  {
+   "family": 15,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M5",
+   "claim_arm": "anchored floored",
+   "word": "loses to",
+   "complete": 236,
+   "upper_end": "+0.0340",
+   "slack": "0.0160"
+  },
+  {
+   "family": 19,
+   "k": 0,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "not compared",
+   "complete": 0,
+   "upper_end": null,
+   "slack": null
+  },
+  {
+   "family": 19,
+   "k": 0,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "margin held",
+   "word": "beats",
+   "complete": 282,
+   "upper_end": "-0.0007",
+   "slack": "0.0507"
+  },
+  {
+   "family": 19,
+   "k": 4,
+   "rival": "meridian",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "not compared",
+   "complete": 0,
+   "upper_end": null,
+   "slack": null
+  },
+  {
+   "family": 19,
+   "k": 4,
+   "rival": "pymc-marketing",
+   "run": "M4",
+   "claim_arm": "anchored floored",
+   "word": "beats",
+   "complete": 282,
+   "upper_end": "-0.0089",
+   "slack": "0.0589"
+  }
+ ]
+}
