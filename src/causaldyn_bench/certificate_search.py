@@ -131,14 +131,17 @@ class Sweep:
 class Certificate(Protocol):
     """A certificate, honest or planted, over its world generator.
 
-    ``level`` is the violation rate the certificate states on a world. ``run`` draws one
-    replicate per seed of the world and returns how many of the replicates on which the certificate
-    made its claim violated it, and on how many it made one."""
+    ``level`` is the violation rate the certificate states on a world; ``tolerance`` how far above
+    it the confirmation test sets its null, the margin within which the bench already accepts a
+    rate. ``run`` draws one replicate per seed of the world and returns how many of the replicates
+    on which the certificate made its claim violated it, and on how many it made one."""
 
     @property
     def key(self) -> str: ...
 
     def level(self, world: Mapping[str, Any]) -> float: ...
+
+    def tolerance(self) -> float: ...
 
     def run(self, world: Mapping[str, Any], seeds: Sequence[Sequence[int]]) -> tuple[int, int]: ...
 
@@ -391,8 +394,12 @@ def search(
     finally:
         close()
 
+    from causaldyn_bench.certificate_worlds import resolve
+
     every = list(progress.points.values())
-    p_value = binomial_p(confirmed.violations, confirmed.issued, confirmed.level)
+    # the search ranks by excess over the stated level; the tolerance, one number per certificate,
+    # moves no rank, only the confirmation's null
+    null = confirmed.level + resolve(key).tolerance()
     best = ranked(searched)[0]
     return SweepResult(
         certificate=key,
@@ -426,7 +433,9 @@ def search(
             "interval": clopper_pearson(confirmed.violations, confirmed.issued)
             if confirmed.issued
             else None,
-            "p_value": p_value,
+            "null": null,
+            "p_value": binomial_p(confirmed.violations, confirmed.issued, null),
+            "p_value_nominal": binomial_p(confirmed.violations, confirmed.issued, confirmed.level),
         },
         seconds=sum(p.seconds for p in every),
     )
@@ -448,7 +457,9 @@ def design_record() -> dict[str, Any]:
         "shortlist 2, confirm 3), sweep w, certificate c draws from numpy "
         "default_rng([seed, c, w, s, g, i, r])",
         "confirmation": {
-            "test": "exact one-sided binomial: H0 the violation rate is at most the stated level",
+            "test": "exact one-sided binomial: H0 the violation rate is at most the stated level "
+            "plus the certificate's tolerance (`tested_level`); the test against the stated level "
+            "alone is reported beside it as a secondary line and confirms nothing",
             "alpha": ALPHA,
             "multiplicity": "Holm's step down over the certificates' inside-the-box candidates; "
             "outside sweeps are reported as silent-failure rates and enter no family",
@@ -499,16 +510,22 @@ def summarise(results: Sequence[SweepResult]) -> dict[str, Any]:
 
 def _verdict(row: Mapping[str, Any]) -> str:
     c = row["confirmation"]
+    nominal = (
+        f"; against the stated {row['level']:g} alone p = {c['p_value_nominal']:.3g}"
+        if c["null"] != row["level"]
+        else ""
+    )
     if row["confirmed"]:
         low, high = c["interval"]
         return (
             f"**confirmed**: {c['violations']} of {c['issued']} = {c['rate']:.4f} "
-            f"[{low:.4f}, {high:.4f}], p = {c['p_value']:.3g}"
+            f"[{low:.4f}, {high:.4f}], p = {c['p_value']:.3g} against {c['null']:g}{nominal}"
         )
     if c["issued"]:
         return (
             f"none found in {row['evaluations']} evaluations (candidate unconfirmed: "
-            f"{c['violations']} of {c['issued']}, p = {c['p_value']:.3g})"
+            f"{c['violations']} of {c['issued']}, p = {c['p_value']:.3g} against "
+            f"{c['null']:g}{nominal})"
         )
     return f"none found in {row['evaluations']} evaluations (the candidate made no claim)"
 

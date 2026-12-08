@@ -461,6 +461,8 @@
      "premise": "the model's error carried: a fitted model trusted (model_error = 0)"
     }
    ],
+   "tolerance": 0.02,
+   "tolerance_reason": "tested against 0.05 + 0.02 = 0.07: one calibration standard across the bench. Track O's gate already accepts coverage within two points of nominal, so a finite-sample undercoverage under two points is not a defect to turn into a library test. The raw violation rate and the test against 0.05 alone are reported beside it.",
    "truth": "the deterministic plan's stationary average cost (x'Qx + u'Ru)/2, Q = I, R = 1, by the discrete Lyapunov equation; exact"
   },
   {
@@ -1132,6 +1134,8 @@
      "premise": "a dither logged as drawn: logged as applied, what the clip left of it"
     }
    ],
+   "tolerance": 0.0,
+   "tolerance_reason": "none: H / A is a proved bound, not an asymptotic level, so any excess over it is a break",
    "truth": "every run is a null by construction: the generator puts the channel inside the radius, so every alarm by H is false; exact"
   },
   {
@@ -1924,6 +1928,8 @@
      "premise": "the plant stepped by the model's map: the exact flow, read at ten points a step"
     }
    ],
+   "tolerance": 0.0,
+   "tolerance_reason": "none: the claim is universal, so one plant that leaves is a break",
    "truth": "the plant's path by RK4's map in closed form, its channel drawn uniformly in direction on the radius's edge (an operator-norm sphere); exact up to rounding"
   }
  ],
@@ -1931,7 +1937,7 @@
   "alpha": 0.01,
   "multiplicity": "Holm's step down over the certificates' inside-the-box candidates; outside sweeps are reported as silent-failure rates and enter no family",
   "none_found": "a sweep with no confirmed break prints 'none found in N evaluations', which is not a proof",
-  "test": "exact one-sided binomial: H0 the violation rate is at most the stated level",
+  "test": "exact one-sided binomial: H0 the violation rate is at most the stated level plus the certificate's tolerance (`tested_level`); the test against the stated level alone is reported beside it as a secondary line and confirms nothing",
   "unconfirmed": "a candidate that fails the test is reported as unconfirmed"
  },
  "schedule": "random search over the box's unit cube; then cross-entropy generations, a Gaussian on the unit cube clipped to it, fitted to the previous generation's elite (the random stage's first), its mean and spread moved toward the elite's by `step` and the spread floored at `spread_floor`; a short list of the distinct best searched worlds on fresh replicates; its best world confirmed on fresh seeds",

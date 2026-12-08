@@ -82,6 +82,7 @@ def _noise(rng: np.random.Generator, law: str, shape: tuple[int, ...]) -> np.nda
 # ── ope: the interval of evaluate_plan ────────────────────────────────────────
 
 OPE_BURN_IN = 500
+OPE_TOLERANCE = 0.02  # Track O's gate: coverage within two points of nominal
 # method / model / model_error. Inside: the plant itself as the model, or a fitted one whose whole
 # correction the interval carries. A fitted model trusted (model_error 0) states a model error of
 # zero that it does not have: that is the premise one sweep relaxes.
@@ -212,6 +213,9 @@ class OpeCertificate:
         del world
         return 0.05
 
+    def tolerance(self) -> float:
+        return OPE_TOLERANCE
+
     def _interval(self, low: float, high: float, short_fqe: bool) -> tuple[float, float]:
         if self.planted is None or (self.planted == "corner" and not short_fqe):
             return low, high
@@ -283,6 +287,9 @@ class DriftCertificate:
 
     def level(self, world: Mapping[str, Any]) -> float:
         return world["horizon"] / ARL
+
+    def tolerance(self) -> float:
+        return 0.0
 
     def run(self, world: Mapping[str, Any], seeds: Sequence[Sequence[int]]) -> tuple[int, int]:
         logging.getLogger("chc.gate").setLevel(logging.ERROR)  # an alarm is the data here
@@ -441,6 +448,9 @@ class SafetyCertificate:
         del world
         return 0.0
 
+    def tolerance(self) -> float:
+        return 0.0
+
     def run(self, world: Mapping[str, Any], seeds: Sequence[Sequence[int]]) -> tuple[int, int]:
         levers, dt, horizon = world["levers"], world["dt"], world["horizon"]
         a = np.array([[world["a11"], world["a12"]], [world["a21"], world["a22"]]])
@@ -569,6 +579,8 @@ class Spec:
     key: str
     claim: str
     level: str
+    tolerance: float  # the confirmation's null is the level plus this
+    tolerance_reason: str
     truth: str
     premises: tuple[str, ...]
     not_swept: tuple[str, ...]
@@ -579,6 +591,8 @@ class Spec:
             "key": self.key,
             "claim": self.claim,
             "level": self.level,
+            "tolerance": self.tolerance,
+            "tolerance_reason": self.tolerance_reason,
             "truth": self.truth,
             "premises": list(self.premises),
             "not_swept": list(self.not_swept),
@@ -639,6 +653,11 @@ SPECS: tuple[Spec, ...] = (
         claim="evaluate_plan's nominal 95 % interval holds the plan's average cost",
         level="0.05: the share of logs, among those the certificate does not refuse, whose "
         "interval misses the truth",
+        tolerance=OPE_TOLERANCE,
+        tolerance_reason="tested against 0.05 + 0.02 = 0.07: one calibration standard across the "
+        "bench. Track O's gate already accepts coverage within two points of nominal, so a "
+        "finite-sample undercoverage under two points is not a defect to turn into a library "
+        "test. The raw violation rate and the test against 0.05 alone are reported beside it.",
         truth="the deterministic plan's stationary average cost (x'Qx + u'Ru)/2, Q = I, R = 1, by "
         "the discrete Lyapunov equation; exact",
         premises=(
@@ -686,6 +705,9 @@ SPECS: tuple[Spec, ...] = (
         claim="DriftAlarm on channel_drift_evalues sounds by decision H on at most H / A of the "
         "runs while every entry of the channel lies within its radius of the model's",
         level=f"H / A, A = {ARL:g}, H the world's horizon (20 to 300)",
+        tolerance=0.0,
+        tolerance_reason="none: H / A is a proved bound, not an asymptotic level, so any excess "
+        "over it is a break",
         truth="every run is a null by construction: the generator puts the channel inside the "
         "radius, so every alarm by H is false; exact",
         premises=(
@@ -734,6 +756,8 @@ SPECS: tuple[Spec, ...] = (
         "set at each certified step's state and the next",
         level=f"0: a universal claim; a certified step with h below -{SAFETY_TOLERANCE:g} is a "
         "break",
+        tolerance=0.0,
+        tolerance_reason="none: the claim is universal, so one plant that leaves is a break",
         truth="the plant's path by RK4's map in closed form, its channel drawn uniformly in "
         "direction on the radius's edge (an operator-norm sphere); exact up to rounding",
         premises=(

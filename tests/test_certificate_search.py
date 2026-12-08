@@ -182,6 +182,11 @@ def test_the_search_finds_and_confirms_each_planted_break(key, where, tmp_path):
     result = _search(key, tmp_path)
     confirmation = result["confirmation"]
     assert confirmation["p_value"] <= ALPHA / 3, (key, result["candidate"], confirmation)
+    # the interval is tested against Track O's two points over nominal, the alarm and the audit
+    # against their stated levels alone
+    tolerance = 0.02 if key.startswith("ope") else 0.0
+    assert math.isclose(confirmation["null"], result["level"] + tolerance)
+    assert confirmation["p_value_nominal"] <= confirmation["p_value"]
     if where is not None:
         assert where(result["candidate"]["world"]), result["candidate"]["world"]
 
