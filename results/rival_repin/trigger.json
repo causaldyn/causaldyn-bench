@@ -7,7 +7,9 @@
   "The trigger fires for a family-rung and rival where fall > slack. The paired 95 % Student interval of the fall is printed beside it, and the line also says whether the interval's lower end exceeds the slack.",
   "The claim's arms are deterministic and not refitted: a fall of the rival's regret moves the claim's difference by the same amount.",
   "Outcome: 'M6 justified for <family-rungs and rivals>' where it fires on any; 'no slack consumed' where it fires on none and every claimed family-rung holds at least 30 paired worlds an environment; otherwise 'incomplete: N of M done', with the readings of the family-rungs below 30 an environment printed as provisional.",
-  "Rows with slack null have no claim against that rival: Meridian on family 19 was not compared (it refused the flat channel). If the new Meridian plans family 19, the pilot reports a new comparison a confirmatory run would add; it is not a trigger on slack. Family 4 at k = 0 is not claimed (it loses beyond the margin) and is reported without a trigger."
+  "Rows with slack null have no claim against that rival: Meridian on family 19 was not compared (it refused the flat channel). If the new Meridian plans family 19, the pilot reports a new comparison a confirmatory run would add; it is not a trigger on slack. Family 4 at k = 0 is not claimed (it loses beyond the margin) and is reported without a trigger.",
+  "A fit the 4 GiB memory cap kills is recorded as its own outcome, 'cap-killed', never as a fit's failure, and counted per family-rung. A family-rung and rival with any cap-killed fit is reported 'not read at 4 GiB': nothing is imputed, its mean over the surviving fits is printed only as such, it neither fires nor counts as done, and a re-run of those fits at a higher cap is left to the author.",
+  "The pilot is exploratory and changes no frozen verdict. It re-plans worlds already exported and scored; a later confirmatory run must draw a fresh confirmatory block, not these worlds."
  ],
  "sources": {
   "M4": {
