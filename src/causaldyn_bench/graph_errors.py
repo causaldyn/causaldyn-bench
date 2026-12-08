@@ -110,7 +110,7 @@ SHOCK = 0.01
 SPREAD = 1.5  # the incentive's own sd
 STATES = ("supply", "wait")
 LEVER = "incentive"
-EDGES = (("demand", "supply"), ("incentive", "supply"), ("incentive", "wait"), ("supply", "wait"))
+EDGES = (("demand", "supply"), ("incentive", "supply"), ("incentive", "wait"), ("wait", "supply"))
 ARMS = ("oracle", "wrong", "by fit")
 MODES = ("as is", "stop")
 

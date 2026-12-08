@@ -2,6 +2,8 @@
 
 200 replicates a world (`causaldyn_bench.graph_errors`, x64 True): on each, one panel of 400 units x 12 periods to plan on and a later one to evaluate on. Tolerance 0.05; a plan loses when its true regret passes its bound by 0.1 of the stakes. Rate intervals are Clopper-Pearson's.
 
+**The base edge between the states was drawn backwards, and no number here moves.** The graphs this run handed to `prescribe`, recorded in `results/track_q.json`, hold `supply -> wait`; the generator's one-period step has wait move next period's supply (0.03) and supply leave wait alone, so the edge is `wait -> supply`, as `EDGES` now hold it. Turning it changes no input the run read: the adjustment set, the levers' parents and the columns the logger check tests are the same in every world and arm, read over the period a transition spans (0.20.0 on) or over the columns (0.9.0), and one replicate each of none, confounder AR, mediator, collider latent and non-ancestor, at version 1's and version 3's settings on causal-hybrid-control 1.6.0, gives identical records either way. What it does change is the conditional independences the graph asserts, which this track does not test.
+
 **Measured on causal-hybrid-control 0.8.0 (source as v0.9.0), and not reproduced from 0.17.0 on.**
 From 0.17.0 the plan's error tube carries the plant's own one-step noise (the library's ADR 0080).
 On these worlds that noise alone puts the tube at 0.30 or more at the first step, above the 0.05

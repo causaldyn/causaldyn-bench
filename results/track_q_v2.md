@@ -2,6 +2,8 @@
 
 200 replicates a world (`causaldyn_bench.graph_errors_v2`, seed 20261022, x64 True), on causal-hybrid-control `d8d87cc`, pre-registered in `results/track_q_v2_preregistration.md` at `e63ba74e4a5ca714f84cbf4f0bf263b2b3b5e8b6`. On each replicate, one panel of 400 units x 12 periods to plan on and a later one to evaluate on. Tolerance 0.8012, 1.1 times the mediator world's 0.95 radius at step 3 under its true plant, 0.7283. A plan leaves when the true plant is outside its tube with probability above 0.05 + 0.0048 = 0.0548 at a step its certificate trusts, read exactly from the Gaussian; it loses when its true regret passes its bound by 0.1 of the stakes. Rate intervals are Clopper-Pearson's.
 
+**The base edge between the states was drawn backwards, and no number here moves.** The graphs this run handed to `prescribe`, recorded in `results/track_q_v2.json`, hold `supply -> wait`; the generator's one-period step has wait move next period's supply (0.03) and supply leave wait alone, so the edge is `wait -> supply`, as `EDGES` now hold it. Turning it changes no input the run read: the adjustment set, the levers' parents and the columns the logger check tests are the same in every world and arm, read over the period a transition spans (0.20.0 on) or over the columns (0.9.0), and one replicate each of none, confounder AR, mediator, collider latent and non-ancestor, at version 1's and version 3's settings on causal-hybrid-control 1.6.0, gives identical records either way. What it does change is the conditional independences the graph asserts, which this track does not test.
+
 ## Read against the pre-registration
 
 **The gate is not met: in no world does the stop beat a random one** (p from 0.64 to 1; none at
