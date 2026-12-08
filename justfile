@@ -195,6 +195,18 @@ track-o:
 track-p:
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.drift_calibration --out results
 
+# BN5: the search for worlds that break a certificate, one certificate per call (`ope`, `drift`,
+# `safety`), inside its premises and one premise outside at a time, against the frozen design
+# results/certificates_adversarial_design.json. Resumes from outputs/certificates_adversarial/ if
+# stopped. Hours: see the design's budgets. `certificates-adversarial-report` then reads all three
+# into results/certificates_adversarial.{md,json}, Holm over the certificates.
+certificates-adversarial certificate workers="1":
+    JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.certificate_search run {{certificate}} \
+        --workers {{workers}}
+
+certificates-adversarial-report:
+    JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.certificate_search report
+
 # Track Q -> results/track_q.{md,json}. 200 panels per world, three prescribe fits and an evaluation
 # on each, dealt to `--workers` processes. At 64-bit, so the fitted channel is the one the truth is
 # read against.
