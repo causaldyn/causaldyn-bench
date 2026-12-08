@@ -54,10 +54,12 @@ def test_arms_are_paired_across_splits_in_the_measurement_itself() -> None:
     first = arm_errors(None, units, False, 2, 3)
     again = arm_errors(None, units, False, 2, 3)
     other = arm_errors(None, blocks, False, 2, 3)
-    assert first is not None and again is not None and other is not None
+    later = arm_errors(None, units, False, 2, 2, start=1)  # a leaderboard seed's block of draws
+    assert first is not None and again is not None and other is not None and later is not None
     for coefficient in ("direct", "spillover"):
         assert np.array_equal(first[coefficient], again[coefficient])
         assert not np.allclose(first[coefficient], other[coefficient])
+        assert np.array_equal(first[coefficient][1:], later[coefficient])
 
 
 def test_geometric_errors_are_the_one_case_where_residual_steps_recover_the_rate() -> None:

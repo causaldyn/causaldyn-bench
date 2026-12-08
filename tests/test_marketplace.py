@@ -263,6 +263,15 @@ def test_the_ascents_end_where_the_committed_run_s_machine_class_ends_them(
         assert board == pytest.approx(regrets, rel=0.0, abs=TO_THE_QUOTED_DIGIT)
 
 
+def test_the_note_places_the_frozen_seeds_among_the_runs_markets() -> None:
+    note = leaderboard_note(ROOT / "results", range(1, 21))
+    assert note is not None
+    assert note.startswith("The markets are `SharedStateMarket(seed=s)` at the leaderboard's 20 ")
+    assert "20 of the 30 that `results/track_h_markets_v4.md` scores" in note
+    with pytest.raises(ValueError, match=r"seeds \[99\] are not among"):
+        leaderboard_note(ROOT / "results", (99,))
+
+
 def test_the_leaderboard_prints_the_note_its_runs_read() -> None:
     """``--save`` writes the leaderboard's paragraph under Track H from the committed runs, so the
     committed leaderboard carries the note they read, under the track's table."""

@@ -461,8 +461,10 @@ known-only `0.0701`. No winner is claimed for it.
 
 ```bash
 uv sync --extra trees --extra gym        # tree baselines for A/B, Gymnasium for Tracks J, O and P
-uv run python -m causaldyn_bench         # print the leaderboard
-uv run python -m causaldyn_bench --save  # also write results/leaderboard.{md,json}
+uv run python -m causaldyn_bench         # print the leaderboard of one run at seed 0
+just leaderboard-seed 1                  # one frozen seed -> results/leaderboard_runs/seed-1.json
+just leaderboard-once                    # Track L on its own seeds and the single instances
+just leaderboard-render                  # the frozen-seed board -> results/leaderboard.{md,json}
 uv run pytest                            # smoke tests
 just check                               # the ladder ci.yml runs: format, lint, tests
 just track-h                             # Track H over 30 markets -> results/track_h_markets_v4{,_x64}.{md,json}
