@@ -37,7 +37,7 @@ at k = 4, 60 worlds), read post hoc with ``--m3``: how often it said "flighted" 
 and the true gain its records' schedule score holds.
 
     JAX_ENABLE_X64=1 uv run python -u scripts/schedule_gain_pilot.py --out results \\
-        --m3 <research>/discoveries/scratch-archive/2026-11-16/m3run/scored/xd-f0/scores.jsonl
+        --m3 <M3 side root xd-f0>/scores.jsonl
 """
 
 from __future__ import annotations
