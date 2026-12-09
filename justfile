@@ -179,6 +179,11 @@ leaderboard-once:
 leaderboard-render:
     uv run python -u -m causaldyn_bench.leaderboard render
 
+# A run whose rows' oracle was replaced, scored again in place with the replaced rows kept beside
+# them (`once` for the adaptive-CV task); `leaderboard-render` prints both for one release.
+leaderboard-rescore seed:
+    uv run python -u -m causaldyn_bench.leaderboard rescore {{seed}}
+
 # Track L against DCBO -> results/track_l.{md,json}. Minutes: sixty prescribe fits and the scoring.
 # At 64-bit, because the fit is load-bearing. The DCBO arms are read from results/track_l_dcbo.json,
 # which scripts/dcbo_reference.py writes in an isolated environment (its docstring has the setup),

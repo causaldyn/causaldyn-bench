@@ -4,33 +4,6 @@
   "x64": false,
   "rows": [
     {
-      "seed": null,
-      "track": "D-adaptive-cv",
-      "method": "uniform",
-      "metric": "regret",
-      "value": 330.39239501953125,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": null,
-      "track": "D-adaptive-cv",
-      "method": "myopic",
-      "metric": "regret",
-      "value": 166.01763916015625,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": null,
-      "track": "D-adaptive-cv",
-      "method": "CHC-MPC",
-      "metric": "regret",
-      "value": 0.0,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
       "seed": 0,
       "track": "L-dcbo-stat",
       "method": "DCBO",
@@ -1379,6 +1352,79 @@
       "value": 5.356945916202288,
       "lower_is_better": true,
       "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "uniform",
+      "metric": "regret",
+      "value": 331.4636535644531,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "myopic",
+      "metric": "regret",
+      "value": 167.08889770507812,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "CHC-MPC",
+      "metric": "regret",
+      "value": 1.071258544921875,
+      "lower_is_better": true,
+      "in_sample": null
     }
-  ]
+  ],
+  "superseded": [
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "uniform",
+      "metric": "regret",
+      "value": 330.39239501953125,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "myopic",
+      "metric": "regret",
+      "value": 166.01763916015625,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "CHC-MPC",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    }
+  ],
+  "rescored": {
+    "seconds": 2.543650133000483,
+    "tracks": [
+      "D-adaptive-cv",
+      "D-control",
+      "D-interference",
+      "M-allocation"
+    ],
+    "checks": {
+      "D-adaptive-cv": {
+        "optimum": 210.8019666671753,
+        "bound": 210.8019666671753,
+        "relaxed": 210.80196666717526,
+        "early": 1.5542182922363255
+      }
+    }
+  }
 }

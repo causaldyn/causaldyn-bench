@@ -12,6 +12,12 @@ single instance. ::
     python -m causaldyn_bench.leaderboard seed S    # one seed into results/leaderboard_runs/
     python -m causaldyn_bench.leaderboard once      # Track L and the single instances
     python -m causaldyn_bench.leaderboard render    # results/leaderboard.{md,json}
+
+Where a row's oracle was replaced after its seeds ran, ``rescore S`` (or ``rescore once``) scores
+the rows of :data:`RESCORED` again under the new oracle in that seed's file and keeps the rows they
+replace beside them, which the board prints as the previous oracle's values for one release. ::
+
+    python -m causaldyn_bench.leaderboard rescore S
 """
 
 from __future__ import annotations
@@ -28,19 +34,26 @@ from typing import Any, Literal
 
 import jax.numpy as jnp
 import numpy as np
+from chc.causal import ConfoundedLinearSystem
+from chc.research.benchmark import PricingTask
 
-from causaldyn_bench.adaptive_cv import track_adaptive_cv
-from causaldyn_bench.allocation import track_allocation
+from causaldyn_bench.adaptive_cv import AdaptiveCVTask, track_adaptive_cv
+from causaldyn_bench.allocation import allocation_regrets, allocation_rows, track_allocation
 from causaldyn_bench.dcbo_track import leaderboard_notes as dcbo_notes
 from causaldyn_bench.dcbo_track import paired_intervals, track_dcbo, track_dcbo_by_seed
 from causaldyn_bench.delay_identification import track_delay_identification
 from causaldyn_bench.dynamic_effect import track_dynamic_effect
 from causaldyn_bench.fold_design import track_fold_design
-from causaldyn_bench.interference import track_interference
+from causaldyn_bench.interference import (
+    ZoneIncentiveGame,
+    multistart_allocation,
+    track_interference,
+)
 from causaldyn_bench.marketplace import TRACK as MARKETPLACE_TRACK
 from causaldyn_bench.marketplace import leaderboard_note as marketplace_note
 from causaldyn_bench.marketplace import track_marketplace
 from causaldyn_bench.oracles import check_regret, oracle_line, oracle_of
+from causaldyn_bench.pricing_oracle import expected_cost, optimal_cost, rule_policy
 from causaldyn_bench.scorecard.preregistration import Stamp, digest
 from causaldyn_bench.sensitivity import track_sensitivity
 from causaldyn_bench.shooting import track_planner
@@ -48,6 +61,7 @@ from causaldyn_bench.structure import track_structure
 from causaldyn_bench.tracks import (
     TrackResult,
     fit_dynamics_models,
+    pricing_rows,
     track_a_onestep,
     track_b_rollout,
     track_c_effect,
@@ -68,6 +82,15 @@ FOLD_DRAWS = 120  # Track N's draws per seed; seed s reads draws 120 s to 120 s 
 # planner on the oracle's plan) and equilibrium-CHC 4.8e-7 below its own longer ascent (one ulp:
 # the ascent picks its best plan by a jitted value, the track scores it eagerly).
 FLOAT32_ROUNDING = 1e-5
+# The rows scored again when their oracle was replaced, by track and the prefix of the method names
+# replaced ("" for every arm): D pricing's optimum, D-interference's and D-adaptive-cv's exact
+# optima, and Track M's best schedule, which turned its lift into a regret.
+RESCORED: dict[str, str] = {
+    "D-control": "pricing/",
+    "D-interference": "",
+    "M-allocation": "",
+    "D-adaptive-cv": "",
+}
 
 
 @dataclass(frozen=True)
@@ -417,6 +440,7 @@ class Scored:
     difference: Estimate  # this arm less the baseline, seed by seed
     in_sample: Estimate | None
     seed0: float | None  # the previous snapshot's value, beside for one release
+    superseded: Estimate | None = None  # the same arm under the oracle :data:`RESCORED` replaced
 
 
 def _record(seed: int | None, r: TrackResult) -> dict[str, Any]:
@@ -475,11 +499,66 @@ def write_once(design: Design, runs: Path = Path(RUNS)) -> Path:
     return out
 
 
+def oracle_rows(seed: int | None) -> tuple[list[TrackResult], dict[str, Any]]:
+    """The rows of :data:`RESCORED` at ``seed`` (``None``: the once-run's), scored under their
+    oracles now, and what each oracle's check read: the exact optimum and the bench's multi-start
+    on D-interference, the programme's optimum, dual bound and linear relaxation on
+    D-adaptive-cv, the best schedules' certified gaps on Track M."""
+    if seed is None:
+        task = AdaptiveCVTask()
+        plan = task.exact_plan()
+        relaxed, early = task.relaxed_bound()
+        check = {"optimum": plan.cost, "bound": plan.bound, "relaxed": relaxed, "early": early}
+        return track_adaptive_cv(), {"D-adaptive-cv": check}
+    game = ZoneIncentiveGame(seed=seed)
+    found, _ = multistart_allocation(game)
+    regrets = allocation_regrets(seed)
+    rows = [*pricing_rows(seed), *track_interference(seed=seed), *allocation_rows(regrets)]
+    checks = {
+        "D-interference": {"exact": game.oracle_allocation().value, "multistart": found},
+        "M-allocation": {"gaps": {method: gap for method, (_, gap) in regrets.items()}},
+    }
+    return rows, checks
+
+
+def _replaced(row: dict[str, Any]) -> bool:
+    prefix = RESCORED.get(row["track"])
+    return prefix is not None and row["method"].startswith(prefix)
+
+
+def rescore(seed: int | None, design: Design, runs: Path = Path(RUNS)) -> Path:
+    """Score the rows of :data:`RESCORED` again in the run at ``seed`` (``None``: the once-run),
+    keeping the rows they replace under ``superseded`` and the oracles' checks under ``rescored``.
+
+    Raises:
+        ValueError: the run was rescored before, or ran on another library version or precision,
+            or a new row's baseline did not run.
+    """
+    path = runs / ("once.json" if seed is None else f"seed-{seed}.json")
+    payload = json.loads(path.read_text())
+    here = _versions()
+    if "superseded" in payload or (payload["chc"], payload["x64"]) != (here["chc"], here["x64"]):
+        msg = f"{path}: rescored already, or run on another (chc, x64) than this process's"
+        raise ValueError(msg)
+    start = time.perf_counter()
+    rows, checks = oracle_rows(seed)
+    new = [_record(seed, r) for r in rows]
+    seconds = time.perf_counter() - start
+    kept = [row for row in payload["rows"] if not _replaced(row)]
+    check_baselines(design, kept + new)
+    payload["superseded"] = [row for row in payload["rows"] if _replaced(row)]
+    payload["rows"] = kept + new
+    payload["rescored"] = {"seconds": seconds, "tracks": sorted(RESCORED), "checks": checks}
+    path.write_text(json.dumps(payload, indent=2) + "\n")
+    return path
+
+
 def load_records(
     design: Design, runs: Path = Path(RUNS), previous: Path = Path(PREVIOUS)
 ) -> list[dict[str, Any]]:
     """Every row the frozen board reads: each frozen seed's run, the once-run, and the previous
-    snapshot's rows of the single-instance tracks no run produced (Track E, not re-timed).
+    snapshot's rows of the single-instance tracks no run produced (Track E, not re-timed). A
+    rescored run's replaced rows come with them, marked ``superseded``.
 
     Raises:
         FileNotFoundError: a frozen seed or the once-run has no file in ``runs``.
@@ -497,6 +576,7 @@ def load_records(
         msg = f"the runs' (chc, x64) {sorted(versions)} are not this process's: the notes name it"
         raise ValueError(msg)
     records = [row for p in payloads for row in p["rows"]]
+    records += [{**row, "superseded": True} for p in payloads for row in p.get("superseded", [])]
     ran = {r["track"] for r in records}
     carried = [
         {
@@ -525,19 +605,35 @@ def summarise(
     track's baseline, all under one resample of seeds per track, as ``design`` reads them.
     ``x64`` is the precision the runs scored in, as their files record it, not this process's.
 
+    A superseded row is read beside its arm, under the same resample, and is not checked: its
+    oracle is the one replaced. The seed-0 snapshot's value is printed only where its metric is
+    the arm's now.
+
     Raises:
         ValueError: an arm was not run at exactly its track's seeds, a seed repeats, a baseline
-            did not run (:func:`check_baselines`), or a regret is negative, past float32's
-            :data:`FLOAT32_ROUNDING` in a float32 run, against an oracle that bounds the sample
+            did not run (:func:`check_baselines`), a superseded arm has no arm now or other
+            seeds, or a regret is negative, past float32's :data:`FLOAT32_ROUNDING` in a float32
+            run, against an oracle that bounds the sample
             (:func:`~causaldyn_bench.oracles.check_regret`).
     """
-    old = {(r["track"], r["method"]): r["value"] for r in json.loads(previous.read_text())}
+    old = {
+        (r["track"], r["method"]): (r["value"], r["metric"])
+        for r in json.loads(previous.read_text())
+    }
     arms: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    superseded: dict[tuple[str, str], list[dict[str, Any]]] = {}
     rounding = 0.0 if x64 else FLOAT32_ROUNDING
     for r in records:
+        if r.get("superseded"):
+            superseded.setdefault((r["track"], r["method"]), []).append(r)
+            continue
         check_regret(r["track"], r["method"], r["metric"], r["value"], rounding)
         arms.setdefault((r["track"], r["method"]), []).append(r)
-    check_baselines(design, records)
+    orphans = sorted(set(superseded) - set(arms))
+    if orphans:
+        msg = f"superseded arms with no arm now: {orphans}"
+        raise ValueError(msg)
+    check_baselines(design, [r for rs in arms.values() for r in rs])
     out: list[Scored] = []
     tracks = dict.fromkeys(track for track, _ in arms)
     for track in tracks:
@@ -545,23 +641,25 @@ def summarise(
         rows = {method: rs for (t, method), rs in arms.items() if t == track}
         values: dict[str, np.ndarray] = {}
         in_sample: dict[str, np.ndarray] = {}
+        before: dict[str, np.ndarray] = {}
         for method, rs in rows.items():
             by_seed = {r["seed"]: r for r in rs}
-            if len(by_seed) != len(rs) or set(by_seed) != set(expected):
-                msg = f"{track}/{method} ran at seeds {[r['seed'] for r in rs]}, not {expected}"
-                raise ValueError(msg)
-            values[method] = np.array([by_seed[seed]["value"] for seed in expected])
+            values[method] = _at_seeds(track, method, rs, expected)
             if by_seed[expected[0]].get("in_sample") is not None:
                 in_sample[method] = np.array([by_seed[seed]["in_sample"] for seed in expected])
+            if (track, method) in superseded:
+                before[method] = _at_seeds(track, method, superseded[track, method], expected)
         base = {method: design.comparator(track, method) for method in rows}
         series = {
             **{("score", m): v for m, v in values.items()},
             **{("difference", m): v - values[base[m]] for m, v in values.items()},
             **{("in_sample", m): v for m, v in in_sample.items()},
+            **{("superseded", m): v for m, v in before.items()},
         }
         estimates = _estimates(series, design, single=expected == (None,))
         for method, rs in rows.items():
             first = rs[0]
+            seed0, seed0_metric = old.get((track, method), (None, None))
             out.append(
                 Scored(
                     track=track,
@@ -574,10 +672,26 @@ def summarise(
                     baseline=base[method],
                     difference=estimates["difference", method],
                     in_sample=estimates.get(("in_sample", method)),
-                    seed0=old.get((track, method)),
+                    seed0=seed0 if seed0_metric == first["metric"] else None,
+                    superseded=estimates.get(("superseded", method)),
                 )
             )
     return out
+
+
+def _at_seeds(
+    track: str, method: str, rows: Sequence[dict[str, Any]], expected: tuple[int | None, ...]
+) -> np.ndarray:
+    """``rows``' values in the order of ``expected``.
+
+    Raises:
+        ValueError: the rows are not one at each of ``expected``.
+    """
+    by_seed = {r["seed"]: r for r in rows}
+    if len(by_seed) != len(rows) or set(by_seed) != set(expected):
+        msg = f"{track}/{method} ran at seeds {[r['seed'] for r in rows]}, not {expected}"
+        raise ValueError(msg)
+    return np.array([by_seed[seed]["value"] for seed in expected])
 
 
 def _estimates(
@@ -652,7 +766,10 @@ def frozen_markdown(
         f'"{SINGLE}" marks a track with one deterministic instance, or Track E, whose latencies '
         "are the previous snapshot's, not re-timed: a timing needs a quiet machine. The last "
         f"column is the previous snapshot, one run at seed 0 (`{PREVIOUS}`), beside for one "
-        "release; Track A's is in-sample, the score the held-out one replaced.",
+        "release; Track A's is in-sample, the score the held-out one replaced. Where a track's "
+        'oracle was replaced after its seeds ran, "previous oracle" holds the same arms at the '
+        "same seeds scored against the oracle it replaced, read under the same resample, for one "
+        "release; the seed-0 column is left empty where the metric changed.",
         "",
     ]
     for track, rows in _by_scored_track(scored).items():
@@ -664,7 +781,10 @@ def frozen_markdown(
         score = "value" if single else "mean [95%]"
         heads = ["rank", "method", score, "minus baseline" + ("" if single else " [95%]")]
         in_sample = any(r.in_sample is not None for r in rows)
-        heads += [f"in-sample {score}"] * in_sample + ["seed 0, previous snapshot"]
+        replaced = any(r.superseded is not None for r in rows)
+        heads += [f"in-sample {score}"] * in_sample
+        heads += [f"previous oracle{'' if single else ' [95%]'}"] * replaced
+        heads += ["seed 0, previous snapshot"]
         lines += ["| " + " | ".join(heads) + " |", "|" + "---|" * len(heads)]
         for i, r in enumerate(_ranked(rows)):
             cells = [
@@ -675,6 +795,8 @@ def frozen_markdown(
             ]
             if in_sample:
                 cells.append("" if r.in_sample is None else r.in_sample.cell())
+            if replaced:
+                cells.append("" if r.superseded is None else r.superseded.cell())
             cells.append("" if r.seed0 is None else f"{r.seed0:.4f}")
             lines.append("| " + " | ".join(cells) + " |")
         lines.append("")
@@ -708,6 +830,7 @@ def frozen_snapshot(scored: Sequence[Scored]) -> list[dict[str, Any]]:
             "difference": _estimate_json(r.difference),
             "in_sample": _estimate_json(r.in_sample),
             "seed0": r.seed0,
+            "previous_oracle": _estimate_json(r.superseded),
         }
         for r in scored
     ]
@@ -728,11 +851,87 @@ def rank_flips(scored: Sequence[Scored]) -> list[str]:
     return flips
 
 
-def save_frozen(scored: Sequence[Scored], design: Design, out_dir: str = "results") -> Path:
-    """Write the frozen board's leaderboard.md and leaderboard.json to ``out_dir``."""
+def oracle_notes(design: Design, runs: Path = Path(RUNS)) -> dict[str, str]:
+    """The paragraphs under the tracks whose oracle :func:`rescore` replaced, read off the checks
+    the rescored runs hold; none where no run was rescored."""
+    paths = [runs / f"seed-{seed}.json" for seed in design.seeds] + [runs / "once.json"]
+    checks: dict[str, list[dict[str, Any]]] = {}
+    for path in paths:
+        if path.exists():
+            for track, check in (
+                json.loads(path.read_text()).get("rescored", {}).get("checks", {}).items()
+            ):
+                checks.setdefault(track, []).append(check)
+    if not checks:
+        return {}
+    task = PricingTask()
+    system = ConfoundedLinearSystem(kappa=task.kappa)
+    best = optimal_cost(task, system)
+    rule = expected_cost(task, system, rule_policy(system, task.x_target, system.b_true)) - best
+    notes = {
+        "D-control": (
+            "Pricing is scored against its optimum: the least expected cost any controller that "
+            f"sees the state reaches, {best:.6f}, the LQR policy's Riccati value "
+            "(`causaldyn_bench.pricing_oracle`; `scripts/pricing_lqr.mac` checks it in exact "
+            "rationals). Each controller's regret is its expected cost over noise paths less "
+            "that, so it cannot fall below 0 and only the log's draw moves it. `pricing/oracle` "
+            "is the LQR policy; `pricing/true-effect-rule` is the controllers' one-step rule at "
+            f"the true effect, the task's own oracle before, {rule:.6f} above the optimum because "
+            "it ignores the control weight. The previous oracle column scores the same arms on "
+            "one noise path against that rule."
+        ),
+    }
+    if "D-interference" in checks:
+        rows = checks["D-interference"]
+        short = [c["exact"] - c["multistart"] for c in rows]
+        reached = sum(gap <= 1e-6 for gap in short)
+        notes["D-interference"] = (
+            "The oracle is the exact optimum (`chc.games.exact_congestion_allocation`, "
+            "`ZoneIncentiveGame.oracle_allocation`), read through the same equilibrium solve as "
+            "every arm. The bench's own float64 multi-start (`multistart_allocation`, "
+            f"{len(rows)} seeds) reaches it to 1e-6 at {reached}, falls short by at most "
+            f"{max(short):.1e} at the others and passes it at none by more than "
+            f"{max(0.0, -min(short)):.1e}. The previous oracle column is the same ascent run "
+            "three times as long."
+        )
+    if "D-adaptive-cv" in checks:
+        (cv,) = checks["D-adaptive-cv"]
+        notes["D-adaptive-cv"] = (
+            "The oracle is the exact optimum of the mixed-integer programme that states the "
+            f"queue (`AdaptiveCVTask.exact_plan`, HiGHS): {cv['optimum']:.4f}, dual bound "
+            f"{cv['bound']:.4f}. The linear relaxation, the rule that a frame drops only from a "
+            f"full queue taken out, bounds the optimum at {cv['relaxed']:.4f} and drops "
+            f"{cv['early']:.2f} frames early to get there, so the certified gap is "
+            f"{cv['optimum'] - cv['relaxed']:.4f}: an early drop does not pay here. The previous "
+            "oracle column is the same MPC run for three times the steps."
+        )
+    if "M-allocation" in checks:
+        gaps = [gap for c in checks["M-allocation"] for gap in c["gaps"].values()]
+        notes["M-allocation"] = (
+            "The regret is the best schedule's summed sales at the arm's own total spend less "
+            "the arm's (`causaldyn_bench.allocation.best_schedule`): the audited sales are "
+            "concave in the schedule, and each best schedule's Frank-Wolfe gap certifies it, at "
+            f"most {max(gaps):.1e} over {len(gaps)} schedules. The previous oracle column is the "
+            "lift over doing nothing the track printed before it had one, higher better. "
+            "Naive-MMM's under-investment is in that lift and not in its regret, which prices "
+            "its allocation only."
+        )
+    return notes
+
+
+def save_frozen(
+    scored: Sequence[Scored],
+    design: Design,
+    out_dir: str = "results",
+    runs: Path | None = None,
+) -> Path:
+    """Write the frozen board's leaderboard.md and leaderboard.json to ``out_dir``, with the notes
+    of the runs in ``runs`` (``out_dir``'s ``leaderboard_runs`` by default)."""
     out = Path(out_dir)
     out.mkdir(exist_ok=True)
     notes = track_notes(out_dir, design.seeds)
+    for track, note in oracle_notes(design, runs or out / "leaderboard_runs").items():
+        notes[track] = f"{notes[track]}\n\n{note}" if track in notes else note
     (out / "leaderboard.md").write_text(frozen_markdown(scored, design, notes))
     (out / "leaderboard.json").write_text(json.dumps(frozen_snapshot(scored), indent=2) + "\n")
     return out
@@ -746,6 +945,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     seed = commands.add_parser("seed", help="run every seeded track at one seed")
     seed.add_argument("seed", type=int)
     commands.add_parser("once", help="run Track L and the single instances")
+    again = commands.add_parser("rescore", help="score a run's replaced-oracle rows again")
+    again.add_argument("seed", help="a frozen seed, or 'once'")
     render = commands.add_parser("render", help="read the runs into leaderboard.{md,json}")
     render.add_argument("--previous", type=Path, default=Path(PREVIOUS))
     render.add_argument("--out", default="results")
@@ -756,10 +957,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(write_seed(args.seed, design, args.runs))
     elif args.command == "once":
         print(write_once(design, args.runs))
+    elif args.command == "rescore":
+        print(rescore(None if args.seed == "once" else int(args.seed), design, args.runs))
     else:
         records = load_records(design, args.runs, args.previous)
         scored = summarise(records, design, args.previous, x64=_versions()["x64"])
-        print(save_frozen(scored, design, args.out))
+        print(save_frozen(scored, design, args.out, args.runs))
         for flip in rank_flips(scored):
             print(f"rank flip since seed 0 -- {flip}")
 

@@ -76,9 +76,9 @@ def test_the_committed_leaderboard_states_every_tracks_label_beside_its_heading(
 
 def test_a_page_that_drops_a_weak_label_is_caught() -> None:
     board = (ROOT / "results" / "leaderboard.md").read_text()
-    dropped = board.replace(oracle_line("D-adaptive-cv") + "\n", "")
-    assert _unlabelled_regret(dropped) == ["D-adaptive-cv"]
-    assert _mislabelled(dropped) == ["D-adaptive-cv: the page states another"]
+    dropped = board.replace(oracle_line("D-planner") + "\n", "")
+    assert _unlabelled_regret(dropped) == ["D-planner"]
+    assert _mislabelled(dropped) == ["D-planner: the page states another"]
     exact = board.replace(oracle_line("C-effect") + "\n", "")
     assert _unlabelled_regret(exact) == []  # its metric is an error, and its oracle is exact
     assert _mislabelled(exact) == ["C-effect: the page states another"]
@@ -115,13 +115,15 @@ def test_the_standard_lists_every_track_with_its_class() -> None:
 
 def test_a_negative_regret_raises_unless_the_oracle_is_a_reference_or_monte_carlo() -> None:
     below = -1e-9
-    to_markdown([TrackResult("D-control", "pricing/causal-CHC", "regret", below)])
     # Inventory's fractile is optimal in expectation; on its 5000 scored draws an order that reads
     # the draws costs 5.7e-5 less, so a negative regret there is noise, not a broken oracle.
     to_markdown([TrackResult("D-control", "inventory/causal-CHC", "regret", -5.7e-5)])
     to_markdown([TrackResult("M-allocation", "naive-MMM", "lift", below, False)])
     for track, method, metric in (
         ("D-adaptive-cv", "CHC-MPC", "regret"),
+        ("D-interference", "equilibrium-CHC", "regret"),
+        ("M-allocation", "CHC-adjusted", "regret"),
+        ("D-control", "pricing/causal-CHC", "regret"),
         ("D-control", "support-shift/causal-CHC", "regret"),
         ("K-payoff", "adjusted-LP", "closed-loop regret"),
     ):
@@ -133,12 +135,12 @@ def test_a_negative_regret_raises_unless_the_oracle_is_a_reference_or_monte_carl
 
 def test_a_written_snapshot_holds_each_rows_oracle(tmp_path: Path) -> None:
     results = [
-        TrackResult("D-control", "pricing/causal-CHC", "regret", -0.0025),
+        TrackResult("D-control", "pricing/causal-CHC", "regret", 0.0009),
         TrackResult("D-control", "inventory/causal-CHC", "regret", 0.0),
         TrackResult("D-planner", "plant/cem", "regret", 0.002),
     ]
     out = save_results(results, out_dir=str(tmp_path))
     board = (out / "leaderboard.md").read_text()
     rows = json.loads((out / "leaderboard.json").read_text())
-    assert [row["oracle"] for row in rows] == ["reference", "monte-carlo", "best-of-arms"]
+    assert [row["oracle"] for row in rows] == ["exact", "monte-carlo", "best-of-arms"]
     assert _mislabelled(board) == [] and _unlabelled_regret(board) == []
