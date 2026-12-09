@@ -98,13 +98,13 @@ noise. Every arm reads the same log per seed and is scored on the noise-free SCM
 the best response to the arm's own history.
 
 <!-- record:track-l -->
-Over 10 seeds, CHC fitted at float64, mean total regret (`just track-l`, `results/track_l.md`): on
-`stat` the CHC arm ties DCBO, `0.5119` against `0.4975`, paired difference
-`+0.0145 [−0.2373, 0.2870]`, CHC lower on 6 of 10 seeds, from the log alone, without one experiment;
-on `ind` (`5.9656` against `2.5448`) and `nonstat` (`8.7150` against `1.3945`) it loses to every
-reference method, CHC lower on 0 of 10 seeds on `ind` and on 0 of 10 seeds on `nonstat`. Nor are the
-graph-blind baselines a formality: at ten explorative interventions a step, ABO beats DCBO on both
-stationary SCMs (`0.0635` and `1.1738`).
+Over 10 seeds, CHC fitted at float64 on causal-hybrid-control 0.19.0, mean total regret
+(`just track-l`, `results/track_l.md`): on `stat` the CHC arm ties DCBO, `0.5119` against `0.4975`,
+paired difference `+0.0145 [−0.2373, 0.2870]`, CHC lower on 6 of 10 seeds, from the log alone,
+without one experiment; on `ind` (`5.9656` against `2.5448`) and `nonstat` (`8.7150` against
+`1.3945`) it loses to every reference method, CHC lower on 0 of 10 seeds on `ind` and on 0 of 10
+seeds on `nonstat`. Nor are the graph-blind baselines a formality: at ten explorative interventions
+a step, ABO beats DCBO on both stationary SCMs (`0.0635` and `1.1738`).
 <!-- /record:track-l -->
 
 <!-- record:track-l-failure -->
@@ -529,6 +529,11 @@ the scoring refuses those records rather than score them on other worlds. `just 
 extras, `cuda13`, `cuda12`, `cuda13-local`, `cuda12-local`, `rocm7-local`, `tpu` and `oneapi`, are
 the library's, which are JAX's. Python 3.11–3.15, the free-threaded 3.14t and 3.15t included.
 
+Every file under `results/` has a row in [`docs/results-manifest.csv`](docs/results-manifest.csv):
+the command that wrote it, the bench commit, the library version, the precision, the machine class,
+and whether it is frozen, current or superseded. [`docs/results-policy.md`](docs/results-policy.md)
+says when a result is re-run; `just push` runs `just check` and the record's tests before it pushes.
+
 ### Scorecard families
 
 The scorecard (`causaldyn_bench.scorecard`) scores every arm on families of worlds whose truth is
@@ -620,13 +625,14 @@ cells state no reach week by week, so their schedules are refused.
 
 `just pymc-marketing-pilot` pilots PyMC-Marketing's arm at the version
 `scripts/pymc_marketing_arm.txt` pins on the scorecard's version-2 exports at rung 4
-(`causaldyn_bench.scorecard.pymc_marketing_pilot`): its national model on family 0's pilot, the
-budgets run's 60 worlds, and on family 13's 100, then its geo model on families 8 and 10. An export
-holds every test, whichever way its sales moved, and 1.3.0's default likelihood, a Normal of the
-signed change, takes each: on family 0's and family 13's 160 worlds the records count 1 920 rows
-taken and none refused, and `results/pymc_marketing_pilot.md` counts the geo worlds' rows beside
-them, with any pilot world not fitted counted as not run. Family 0's 49 tests whose sales did not
-fall are the ones the budgets run's version-1 export left out, which its 1.3.0 record
+(`causaldyn_bench.scorecard.pymc_marketing_pilot`, scored under causal-hybrid-control 1.2.0): its
+national model on family 0's pilot, the budgets run's 60 worlds, and on family 13's 100, then its
+geo model on families 8 and 10. An export holds every test, whichever way its sales moved, and
+1.3.0's default likelihood, a Normal of the signed change, takes each: on family 0's and family 13's
+160 worlds the records count 1 920 rows taken and none refused, and
+`results/pymc_marketing_pilot.md` counts the geo worlds' rows beside them, with any pilot world not
+fitted counted as not run. Family 0's 49 tests whose sales did not fall are the ones the budgets
+run's version-1 export left out, which its 1.3.0 record
 (`results/track_m2_budgets_pilot_pymc130.md`) counts as dropped.
 
 `python -m causaldyn_bench.scorecard.variance` measures what the design removes of a comparison's
@@ -686,17 +692,18 @@ scripts/reproduce.sh                     # the scorecard's committed cells, rege
 ([`results/scorecard_reproduce.json`](results/scorecard_reproduce.json)) from their stored seeds:
 family 0's first five pilot worlds of each environment at rungs 0, 1 and 2, scored through every arm
 the bench runs (`causaldyn_bench.scorecard.reproduce`). Every number must be the committed one
-within 1e-9, the bench's tie between two regrets, so a reproduction moves no verdict. Every export's
-digest must be the committed one where the machine class and the versions of numpy, SciPy, JAX and
-the library are those it was recorded under: a digest hashes a world's exact bits, which move with
-numpy's AVX-512 kernels, so the digests are kept by machine class, and printed rather than compared
-elsewhere. The script exits 0 only where the cells reproduce. Outside the image it runs the status
-quo and the equal split, and names each tool's arm it skipped and why: PyMC-Marketing, Meridian,
-Orbit and Robyn each need an environment of their own, which the [`Containerfile`](Containerfile)
-builds, CPU only, beside the bench's environment from `uv.lock`: the tools' Python environments from
-their pinned files under `scripts/`, and Robyn's R library from `scripts/robyn_arm.lock.txt`, which
-compiles for hours. `.github/workflows/image.yml` builds the image weekly and on demand, never on a
-push, and publishes nothing.
+within 1e-9, the bench's tie between two regrets, so a reproduction moves no verdict. The committed
+cells and digests were recorded on causal-hybrid-control 0.23.0. Every export's digest must be the
+committed one where the machine class and the versions of numpy, SciPy, JAX and the library are
+those it was recorded under: a digest hashes a world's exact bits, which move with numpy's AVX-512
+kernels, so the digests are kept by machine class, and printed rather than compared elsewhere. The
+script exits 0 only where the cells reproduce. Outside the image it runs the status quo and the
+equal split, and names each tool's arm it skipped and why: PyMC-Marketing, Meridian, Orbit and Robyn
+each need an environment of their own, which the [`Containerfile`](Containerfile) builds, CPU only,
+beside the bench's environment from `uv.lock`: the tools' Python environments from their pinned
+files under `scripts/`, and Robyn's R library from `scripts/robyn_arm.lock.txt`, which compiles for
+hours. `.github/workflows/image.yml` builds the image weekly and on demand, never on a push, and
+publishes nothing.
 
 The image is not published, so there is no digest to quote here. It bundles R and GPL-licensed R
 packages, and to distribute it would carry their licences' duty to offer the sources; the
@@ -808,8 +815,9 @@ pinned instance of every seeded track. Track H's markets at seeds 1-20 were publ
 `results/track_h_markets_v4.md` before the freeze: they are not fresh, and the note under its table
 says so. D-adaptive-cv draws nothing and runs once; Track E keeps its 2026-08-31 to 2026-09-14
 latencies, recorded under load, and is not re-timed until a quiet machine. Both print as a single
-instance, no interval. The previous snapshot, one run at seed 0 on causal-hybrid-control 0.23.0,
-is kept as `results/leaderboard_seed0.json` and printed beside each arm for this release; between
+instance, no interval. The previous snapshot, one run at seed 0 on causal-hybrid-control 0.23.0
+(Track H's two equilibrium-CHC rows on 1.5.0, run again at `9481fe2`), is kept as
+`results/leaderboard_seed0.json` and printed beside each arm for this release; between
 it and the frozen run the library moved, which alone moves the hybrid's fit (Track A in-sample
 at seed 0: `0.0021` then, `0.0005` now on the same transitions). A float32 regret may read a few ulps below an oracle that bounds it
 (the expected planner on Track H's exact oracle, `−1.9e−6`); the board's check allows `1e−5`
