@@ -25,8 +25,8 @@ authors made it. No one independent of the project has rerun M3, M4 or M5 yet.
 ## Before you start
 
 You need `git`, [`uv`](https://docs.astral.sh/uv/), `curl`, `zstd`, GNU `tar` and `sha256sum`.
-uv fetches the Python each environment pins. Family 15 at Level 2 also needs R 4.6.2
-([Family 15](#family-15)).
+uv fetches the Python each environment pins. Family 15 at Level 2 reads M5's worlds from a release
+asset; M3's need R 4.6.1 ([Family 15](#family-15)).
 
 Work in one directory. It holds three clones and a directory `records/` that holds only the
 release's files. The bench reads the library from a sibling clone, at the version its `uv.lock`
@@ -171,11 +171,25 @@ M4 and M3 take the same command with their roots, each root a directory under `.
 ### Family 15
 
 Family 15's worlds are siMMMulator's records, which the bench reads from files
-(`causaldyn_bench.scorecard.simmmulator`). The release does not hold them. `--worlds` names their
-directory, one `<seed>.json` a world. The bench reads a file only where its SHA-256 is the one it
-pins, and refuses it otherwise. `scripts/simmmulator_worlds.R` writes the files into `worlds/`,
-beside `records/`. It runs in the R library that `scripts/simmmulator_worlds.lock.txt` describes,
-`RLIB` below:
+(`causaldyn_bench.scorecard.simmmulator`). `--worlds` names their directory, one `<seed>.json` a
+world. The bench reads a file only where its SHA-256 is the one it pins, and refuses it otherwise.
+
+**M5's 240 worlds are a release asset.** They were added to v0.3.0 on 2026-12-10, after the
+release, so `SHA256SUMS` does not list them; the digest below and the bench's pins check them.
+siMMMulator is MIT-licensed; the archive is under CC BY 4.0, as the runs' records are. These
+commands fetch it, check it and extract it into `worlds/`, beside `records/`:
+
+```bash
+release=https://github.com/causaldyn/mixdyn/releases/download/v0.3.0
+name=mixdyn-m5-family15-worlds.tar.zst
+curl --fail --location --output "$name" "$release/$name"
+echo "171310e1211f25d24820fb2b7567ba519a49530e2cccdbba42f4f3cd1963c426  $name" | sha256sum -c
+mkdir worlds && zstd -dc "$name" | tar -xf - -C worlds
+```
+
+**M3's worlds are not published.** `scripts/simmmulator_worlds.R` writes worlds into `worlds/`. It
+runs in the R library that `scripts/simmmulator_worlds.lock.txt` describes, `RLIB` below. This
+command writes M5's again:
 
 ```bash
 R_LIBS=RLIB R_LIBS_USER=RLIB Rscript --vanilla causaldyn-bench/scripts/simmmulator_worlds.R \
@@ -212,7 +226,8 @@ script names that world and that arm, and exits 1.
 runs Level 2 on M5 on a GitHub-hosted runner, often an AVX-512 machine. It logs the runner's CPU
 flags and machine class first. It runs only when dispatched by hand, never on a push. Its `worlds`
 input is the URL of a `.tar.zst` of family 15's worlds; without it, family 15 is not run and the job
-says so.
+says so. For M5, give it the asset's URL,
+`https://github.com/causaldyn/mixdyn/releases/download/v0.3.0/mixdyn-m5-family15-worlds.tar.zst`.
 
 ## Level 3, the fits
 
@@ -235,8 +250,8 @@ Measured by the project on an 8-core laptop, AMD Ryzen 7 5800HS, x86-64 without 
 | 2 | M4 | 2.39 GB | 7.2 GB of records and 0.84 GB of environment | 9 min | 1.2 GB |
 | 2 | M3 | 4.68 GB | 24.5 GB of records and 0.84 GB of environment | 10 min | 1.2 GB |
 
-Family 15's 240 worlds of M5 add about 3 CPU-hours where they must be written: 43 s a world on
-average, 38 minutes for 210 of them on four cores.
+Family 15's 240 worlds of M5 are a 0.05 GB download. Written again instead, they add about 3
+CPU-hours: 43 s a world on average, 38 minutes for 210 of them on four cores.
 
 ## Level 2 on the committed runs
 
@@ -250,7 +265,8 @@ are not reproductions.
 | M4 | 15 384 | 174 352 | 5 916 | 0 | 1.54e-11 | none | 0 |
 | M3 | 11 220 | 149 420 | 1 760 | 0 | 9.83e-11 | family 15's 200 lines; 60 `flighting` scores | 2 |
 
-Family 15's 240 worlds of M5, written on the laptop under R 4.6.2, all had their pinned SHA-256.
+Family 15's 240 worlds of M5, written on the laptop under R 4.6.2, all had their pinned SHA-256;
+they are the release asset `mixdyn-m5-family15-worlds.tar.zst`.
 M3's 200 lines of family 15 were not recomputed: their worlds need R 4.6.1, which the laptop does
 not have. M3's `flighting` arm is scored by mixdyn's harness, so its 60 scores were counted and
 not compared.
