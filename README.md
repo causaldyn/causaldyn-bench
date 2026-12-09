@@ -33,7 +33,7 @@ closed-loop decision. Built on
 | **L** sequential intervention | which variables to set, and to what, at each step of DCBO's three synthetic dynamic SCMs | regret vs the per-step oracle, each step against the arm's own history | *the reference methods, on their own ground* — the track says where CHC cannot follow, and where DCBO cannot |
 | **O** off-policy evaluation | does `evaluate_plan`'s 95% interval cover a feedback plan's online cost, estimated from another policy's logs, on two Gymnasium plants CHC did not write | interval coverage over 500 replicates, against ±2 points of nominal | *the interval, not a method* — the track is the 0.8.0 evidence gate |
 | **Q** graph errors | the graph handed to `prescribe` is wrong: does the logger check flag it before a plan or its evaluation fails silently | silent-failure rate, with the flag read as a stop, over 200 replicates of nine worlds | *the check, not a method* — on 0.8.0 it earned its stop on one error of eight; on 0.20, scored on the tube's claim, on none; on 0.23.0 the logged draw's contrast earns it on three |
-| **R** pricing on a third-party fleet | a fare factor per origin zone and 15-minute period on FleetPy's Manhattan case study, the riders' price response the bench's | revenue a day while the accepted share of requests stays within 1 percentage point of the status quo's | *not run* — the library's public planners cannot state the decision |
+| **R** pricing on a third-party fleet | a fare factor per origin zone and 15-minute period on FleetPy's Manhattan case study, the riders' price response the bench's | revenue a day while the accepted share of requests stays within 1 percentage point of the status quo's | *not run* — six arms built, the five that are not CHC frozen; no pilot yet |
 
 **Track H** (`causaldyn_bench.marketplace`, `just track-h`) learns where to spend an incentive
 budget from logs whose operator chased demand, in a market whose drivers move between zones. The
@@ -283,22 +283,40 @@ the same numbers: 4600 riders paying 3 411 893 cents, the largest `|z|` over the
 day took 27 s on one core and 2.2 GiB of resident memory at its peak, 2.4 GiB charged to its memory
 scope: a sizing figure, taken beside other jobs, not a speed claim (`results/track_r/plant.json`).
 
-**No arm has run.** The decision, the most revenue a day while the accepted share of requests
-stays within 1 percentage point of the status quo's, every factor on [0.6, 2], cannot be stated in
-causal-hybrid-control's public API (1.6.0, and its main of 2026-12-09). Every planner that fits a
-channel and certifies a plan minimises a set-point quadratic, ½(x − x*)ᵀQ(x − x*) + ½uᵀRu:
-`prescribe` through `Target` and `Lever.unit_cost`; `causal_plan`, `RecedingHorizon` and
-`chc.control`'s solvers through `QuadraticCost`; `ZoneDecision` through its own. None has a term
-linear in an outcome, or the product of a lever and an outcome, which revenue is: the factor times
-the list fare times the riders. Their constraints bound a state at every step (`Constraint`) or a
-sum of the levers (`PeriodBudget`, `LinearConstraint`), not a sum of outcomes over the day, which
-the guardrail is. The planners that maximise, `chc.allocation.allocate`,
-`chc.marketplace.pessimistic_equilibrium_allocation` and `chc.games.stackelberg_allocation`, spend
-a budget over channels or zones, not a price in a box, and the last fits and certifies nothing. Nor
-is a target set far above reach the objective: the channel `prescribe` fits is affine in the factor,
-so a revenue column fitted on it peaks on the box's faces, where under the riders' law a zone's
-revenue from the riders offered a ride peaks inside the box, at 0.748 times its median, 0.82 to
-1.20. The track waits for the library to state both.
+**The arms** (`causaldyn_bench.track_r.arms`, `.chc_arm`). A world's logging days run under the
+dithered logger; from them alone each arm sets a scored day, another 5 % sample of a logged date
+with riders of its own, and the scored day then runs once under every arm on the same riders.
+`status_quo` is the surge rule and `list_fare` holds factor 1. `predictive` regresses each zone and
+period's accepted riders on the factor by least squares, the logger's draws unread; `naive_causal`
+regresses them on the logger's draw, each cell alone. Both plan each cell on its own line, with one
+multiplier for the day's guardrail. `reference` knows the riders' law and prices each zone at its
+static revenue peak, 0.74789 times its median (`scripts/track_r_peak.mac`); it ignores the fleet.
+The CHC arm fits one response over every cell by two-stage least squares on the logger's draws:
+each zone's accepted share answers its own factor and the fleet's request-weighted price level, now
+and a period before. It plans with the library's economic planner under the box and the guardrail,
+and plays the plan only where the planner's certificate says `certified`; otherwise it plays the
+status quo, and the run counts it. The five arms that are not CHC were frozen with their code on
+2026-12-10, before any scored day ran: `results/track_r/arms_frozen.json` records their files'
+SHA-256, and a test holds the files to it. No exact oracle exists, so the scored quantity is a paired
+difference of revenue between two arms on the same world and day. Beside it
+`causaldyn_bench.track_r.score` prints the informed reference, labelled `reference`, and each day's
+best arm among those that meet the guardrail, labelled `best-of-arms`, and counts each arm's days
+more than a point under the status quo's accepted share. `just track-r-campaign` runs a set of
+worlds' logging days, plans, arms' days and score, resumably: world 0 is the development world,
+900 to 907 are the pilot's, and a scored run draws its worlds from 1 to 899.
+
+**Deviation, 2026-12-10.** On 2026-12-09 the decision could not be stated in
+causal-hybrid-control's public API (1.6.0, and its main of that day), and the track stopped before
+its arms. Every planner that fits a channel and certifies a plan minimised a set-point quadratic,
+with no term linear in an outcome or the product of a lever and an outcome, which revenue is: the
+factor times the list fare times the riders. No constraint bounded a sum of outcomes over the day,
+which the guardrail is, and a target set far above reach peaks on the box's faces, where a zone's
+revenue under the riders' law peaks inside the box. The library's experimental `chc.economic`
+(causal-hybrid-control PR #102, not merged on 2026-12-10; its ADR 0179) states the decision: the
+revenue as a `BilinearValue`, the fitted response as an `AffineResponse`, the guardrail as an
+`OutcomeSum` with a lower side only, and `economic_plan`, which certifies the value's concavity and a
+gap and refuses a value that is not concave. The arms above are built on it, and the CHC arm's
+tests need that module.
 
 **Track N** (`causaldyn_bench.fold_design`) is the only track that varies nothing but the
 cross-fitting split, and its result is an ordering whose useful half is negative. On `C_12` with two

@@ -1,0 +1,26 @@
+{
+ "frozen": "2026-12-10",
+ "arms": [
+  "status_quo",
+  "list_fare",
+  "predictive",
+  "naive_causal",
+  "reference"
+ ],
+ "note": "Track R's arms other than CHC, frozen with their code before the CHC arm saw a scored day: no scored day had run. The status quo's and the list fare's rules, and the logger's, are policies.py's; the logs reach every arm through panel.py. A change to a file after its freeze is a dated deviation, added below.",
+ "files": [
+  {
+   "path": "src/causaldyn_bench/track_r/arms.py",
+   "sha256": "e6b66082122d3185e557317b2a8943e9f9113831b679f5fc9cfbe77ff01c8bc2"
+  },
+  {
+   "path": "src/causaldyn_bench/track_r/policies.py",
+   "sha256": "f25af173f671874dd17996d92e86ca62383cd78587ab37bd954e2a2d2f98c350"
+  },
+  {
+   "path": "src/causaldyn_bench/track_r/panel.py",
+   "sha256": "0a641e759e24a1735020e8fae767ed57cabccbf609ab7852d4c34b6cd0fb0647"
+  }
+ ],
+ "deviations": []
+}

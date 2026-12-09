@@ -401,3 +401,12 @@ track-r-check fleetpy out factor="1" vehicles="80":
         uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
         python -I scripts/fleetpy/check_day.py --factor {{factor}} --vehicles {{vehicles}} \
         --out {{out}}
+
+# Track R's runs for `worlds` (0 the development world, 900-907 the pilot's) under `root`: the
+# logger's days, every arm's plan for each scored day, the arms' days and the score, root/score.md;
+# resumable. `wrap` prefixes each FleetPy day's command, a memory scope for one; `parallel` days run
+# at once, each on one core.
+track-r-campaign fleetpy root worlds parallel="1" wrap="" logging_days="16" scored_days="16":
+    uv run python -m causaldyn_bench.track_r.campaign {{root}} --fleetpy {{fleetpy}} \
+        --worlds {{worlds}} --parallel {{parallel}} --wrap '{{wrap}}' \
+        --logging-days {{logging_days}} --scored-days {{scored_days}}

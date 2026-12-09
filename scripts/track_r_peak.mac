@@ -1,0 +1,38 @@
+/* Track R's informed reference: the factor at which a zone's revenue from a rider offered a ride
+   peaks under the bench's rider law, the value tests/test_track_r_arms.py holds
+   causaldyn_bench.track_r.arms.peak_ratio to.
+
+   A rider offered factor f takes it where its ratio, m exp(s N(0, 1)), is at least f, so the
+   revenue per rider offered is R(f) = f (1 - Phi((ln f - ln m) / s)). In z = (ln f - ln m) / s,
+   f = m exp(s z) and dR/dz = s f (1 - Phi(z)) - f phi(z), zero where the hazard
+   phi(z) / (1 - Phi(z)) equals s. The hazard rises in z, so that root is the one peak, and
+   f* = m exp(s z*). Here s = 2/5, solved by Newton's method in 40-digit bfloat from the root's
+   neighbourhood; the residual, the derivative at f* and its signs either side are checked.
+
+   timeout 120 maxima -X "--dynamic-space-size 8192" --very-quiet --suppress-input-echo -Q \
+       --no-init -b scripts/track_r_peak.mac */
+
+display2d: false$
+fpprec: 40$
+fails: 0$
+check(name, ok) := if ok then print("PASS", name) else (fails: fails + 1, print("FAIL", name))$
+
+s: 2/5$
+phi(z) := exp(-z^2/2)/sqrt(2*%pi)$
+tail(z) := erfc(z/sqrt(2))/2$
+g(z) := phi(z) - s*tail(z)$
+slope: diff(g(w), w)$
+z: bfloat(-0.73)$
+for i thru 20 do z: bfloat(z - g(z)/subst(w = z, slope))$
+print("zstar", z)$
+print("ratio f*/m", bfloat(exp(s*z)))$
+
+R(f, m) := f*tail((log(f) - log(m))/s)$
+dR: diff(R(f, m), f)$
+fstar: bfloat(exp(s*z))$
+check("the hazard equals s at z*", is(abs(bfloat(phi(z)/tail(z)) - s) < 10^-35))$
+check("dR/df vanishes at f* (m = 1)", is(abs(bfloat(subst([f = fstar, m = 1], dR))) < 10^-35))$
+check("dR/df > 0 below f*", is(bfloat(subst([f = 0.9*fstar, m = 1], dR)) > 0))$
+check("dR/df < 0 above f*", is(bfloat(subst([f = 1.1*fstar, m = 1], dR)) < 0))$
+check("f* scales with m", is(abs(bfloat(subst([f = 13/10*fstar, m = 13/10], dR))) < 10^-35))$
+print("fails", fails)$

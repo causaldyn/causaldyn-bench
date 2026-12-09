@@ -14,4 +14,8 @@ run as a script there, one simulated day per process. This package is the bench'
 :mod:`~causaldyn_bench.track_r.panel`, which reads the days' records into the library's panel. The
 two sides exchange files only: a policy's JSON or a ``(96, zones)`` schedule in, a day's
 ``periods.npz`` and ``meta.json`` out.
+
+**The arms** are :mod:`~causaldyn_bench.track_r.arms`, the five frozen ones, and
+:mod:`~causaldyn_bench.track_r.chc_arm`; :mod:`~causaldyn_bench.track_r.score` reads their scored
+days side by side, and :mod:`~causaldyn_bench.track_r.campaign` runs a set of worlds end to end.
 """
