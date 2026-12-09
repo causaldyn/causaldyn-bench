@@ -480,7 +480,11 @@ def leaderboard_note(results: Path = Path("results"), seeds: Sequence[int] = (0,
         )
         markets = f"The market is `SharedStateMarket(seed={seeds[0]})`, one of the {n}"
     else:
-        where = ""
+        where = (
+            ". **Not fresh:** that report published these markets before the leaderboard's seeds "
+            f"were frozen, scored on causal-hybrid-control {run['chc']}; the rows above rescore "
+            f"them on causal-hybrid-control {importlib.metadata.version('causal-hybrid-control')}"
+        )
         markets = (
             f"The markets are `SharedStateMarket(seed=s)` at the leaderboard's {len(seeds)} seeds, "
             f"{len(seeds)} of the {n}"

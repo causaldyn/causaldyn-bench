@@ -63,6 +63,11 @@ DESIGN = "results/leaderboard_seeds.json"
 PREVIOUS = "results/leaderboard_seed0.json"
 RUNS = "results/leaderboard_runs"
 FOLD_DRAWS = 120  # Track N's draws per seed; seed s reads draws 120 s to 120 s + 119
+# A float32 regret is the difference of two values rounded apart: the frozen run read the expected
+# planner 1.9e-6 below Track H's exact oracle (two float32 ulps of the market's completions, the
+# planner on the oracle's plan) and equilibrium-CHC 4.8e-7 below its own longer ascent (one ulp:
+# the ascent picks its best plan by a jitted value, the track scores it eagerly).
+FLOAT32_ROUNDING = 1e-5
 
 
 @dataclass(frozen=True)
@@ -85,9 +90,36 @@ class Preregistration:
         return Stamp(self.path, digest(self.path))
 
 
-# No track on the leaderboard was pre-registered, so every one reads as exploratory: the studies
-# that were pre-registered write reports of their own, outside the leaderboard.
-PREREGISTRATIONS: dict[str, Preregistration] = {}
+# The seed file, frozen in its own commit and signed in a tag pushed before the first frozen seed
+# ran. Every track read from the frozen runs is read under it; Track E's latencies are the previous
+# snapshot's, read under nothing, so E stays exploratory.
+FROZEN = Preregistration(DESIGN, "d316eab", "leaderboard-seeds-v1")
+PREREGISTRATIONS: dict[str, Preregistration] = {
+    track: FROZEN
+    for track in (
+        "A-onestep",
+        "B-rollout",
+        "C-effect",
+        "D-control",
+        "D-planner",
+        "D-adaptive-cv",
+        "D-interference",
+        "H-marketplace",
+        "I-sensitivity",
+        "F-structure",
+        "F-payoff",
+        "G-effect",
+        "G-payoff",
+        "K-delay",
+        "K-payoff",
+        "N-fold-direct",
+        "N-fold-spillover",
+        "M-allocation",
+        "L-dcbo-stat",
+        "L-dcbo-ind",
+        "L-dcbo-nonstat",
+    )
+}
 
 
 def preregistration(track: str) -> dict[str, str | None] | None:
@@ -490,13 +522,15 @@ def summarise(
 
     Raises:
         ValueError: an arm was not run at exactly its track's seeds, a seed repeats, a baseline
-            did not run (:func:`check_baselines`), or a regret is negative against an oracle that
-            bounds the sample (:func:`~causaldyn_bench.oracles.check_regret`).
+            did not run (:func:`check_baselines`), or a regret is negative, past float32's
+            :data:`FLOAT32_ROUNDING` in a float32 run, against an oracle that bounds the sample
+            (:func:`~causaldyn_bench.oracles.check_regret`).
     """
     old = {(r["track"], r["method"]): r["value"] for r in json.loads(previous.read_text())}
     arms: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    rounding = 0.0 if _versions()["x64"] else FLOAT32_ROUNDING
     for r in records:
-        check_regret(r["track"], r["method"], r["metric"], r["value"])
+        check_regret(r["track"], r["method"], r["metric"], r["value"], rounding)
         arms.setdefault((r["track"], r["method"]), []).append(r)
     check_baselines(design, records)
     out: list[Scored] = []
@@ -584,6 +618,13 @@ def _by_scored_track(scored: Sequence[Scored]) -> dict[str, list[Scored]]:
     return tracks
 
 
+def _tagged(design: Design) -> str:
+    """Where the seed file was signed, when it is :data:`FROZEN`'s."""
+    if design.path != FROZEN.path:
+        return ", no signed tag"
+    return f", committed in {FROZEN.commit} and signed in tag `{FROZEN.tag}`"
+
+
 def frozen_markdown(
     scored: Sequence[Scored], design: Design, notes: dict[str, str] | None = None
 ) -> str:
@@ -594,8 +635,9 @@ def frozen_markdown(
     lines = [
         "# causaldyn-bench leaderboard",
         "",
-        f"Frozen {_span(design.seeds)} in `{design.path}` (SHA-256 `{digest(design.path)}`), "
-        "fixed before the first was run and leaving out what was seen before: seed "
+        f"Frozen {_span(design.seeds)} in `{design.path}` (SHA-256 `{digest(design.path)}`"
+        f"{_tagged(design)}), fixed before the first was run and leaving out what was seen "
+        "before: seed "
         f"{', '.join(map(str, design.seen))}. Each arm of a seeded track reads its mean over the "
         "seeds with a "
         f"{design.level:.0%} percentile interval from {design.resamples} paired bootstrap "

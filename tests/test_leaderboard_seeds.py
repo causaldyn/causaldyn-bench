@@ -15,6 +15,7 @@ from causaldyn_bench.dcbo_track import ARMS, CHC
 from causaldyn_bench.leaderboard import (
     DESIGN,
     EXPLORATORY,
+    FLOAT32_ROUNDING,
     PREVIOUS,
     SINGLE,
     Design,
@@ -23,6 +24,7 @@ from causaldyn_bench.leaderboard import (
     frozen_markdown,
     frozen_snapshot,
     load_records,
+    preregistration_line,
     rank_flips,
     save_frozen,
     summarise,
@@ -175,7 +177,30 @@ def test_a_run_that_misses_a_seed_or_a_baseline_is_refused(design: Design) -> No
     with pytest.raises(ValueError, match="no baseline for Z-new"):
         check_baselines(design, [_row(1, "Z-new", "m", 0.1)])
     with pytest.raises(ValueError, match="below a exact oracle"):
-        summarise([_row(1, "K-payoff", "oracle", -1e-9, metric="closed-loop regret")], design)
+        summarise([_row(1, "K-payoff", "oracle", -1e-3, metric="closed-loop regret")], design)
+
+
+def test_a_float32_regret_a_few_ulps_below_its_oracle_is_rounding(design: Design) -> None:
+    """The frozen run's worst: Track H's expected planner on the exact oracle's plan, 1.9e-6
+    below it in float32. Past :data:`FLOAT32_ROUNDING` the oracle is broken."""
+    records = [
+        r
+        for seed in design.seeds
+        for r in (
+            _row(seed, "H-marketplace", "naive-causal", 3.0, metric="regret"),
+            _row(
+                seed,
+                "H-marketplace",
+                "equilibrium-CHC expected",
+                -1.9073486328125e-06,
+                metric="regret",
+            ),
+        )
+    ]
+    assert summarise(records, design)[1].score.mean < 0.0
+    records[1]["value"] = -2 * FLOAT32_ROUNDING
+    with pytest.raises(ValueError, match="below a exact oracle"):
+        summarise(records, design)
 
 
 def test_a_seed_file_that_reuses_a_seen_seed_is_refused(tmp_path: Path) -> None:
@@ -211,7 +236,9 @@ def test_the_frozen_board_reads_its_runs_and_carries_track_e(
     page = (out / "leaderboard.md").read_text()
     for track in ("C-effect", "D-adaptive-cv", "E-systems"):
         head = page.split(f"## {track}", 1)[1].split("\n| rank |", 1)[0].splitlines()
-        assert EXPLORATORY in head and oracle_line(track) in head, track
+        assert preregistration_line(track) in head and oracle_line(track) in head, track
+    assert EXPLORATORY in page.split("## E-systems", 1)[1].splitlines()  # old latencies
+    assert "signed in tag `leaderboard-seeds-v1`" in page
     assert "| 1 | known-only **(best)** | 0.6366 | baseline | 0.6366 |" in page
     assert rank_flips(scored) == []
 

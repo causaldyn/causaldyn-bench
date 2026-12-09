@@ -1,0 +1,1384 @@
+{
+  "seconds": 24.56769333500415,
+  "chc": "1.6.0",
+  "x64": false,
+  "rows": [
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "uniform",
+      "metric": "regret",
+      "value": 330.39239501953125,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "myopic",
+      "metric": "regret",
+      "value": 166.01763916015625,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": null,
+      "track": "D-adaptive-cv",
+      "method": "CHC-MPC",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.918834989774407,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.015045725256100706,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.44152097288127745,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.6369896530781993,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.9117077840980807,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.6038694979164818,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.3036022884936971,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.3187176454818399,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.17890730193895976,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-stat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.6453916701641567,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.6309367056127513,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.1810962356837229,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.20703266968061174,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.45229312416588296,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.9097175571886533,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.32180382277843655,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.3428117152530037,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.39395755026931756,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.1428032706627107,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-stat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 0.36343419923566644,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.04625996041103697,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.008373069049678605,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.008645764829590341,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.041685181937439975,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.14173755476848404,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.008782112719546209,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.016760561595359658,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.1088504828482133,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.19558623902967787,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-stat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.0583837997746981,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.3520423094124201,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.30866332139425534,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.31266700780485523,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.10543351955204505,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.14173755476848404,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.13753425395107266,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.019779210108848755,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.34666669897093794,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.6101957757208729,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-stat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.34362381485297977,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.6022525326064514,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.9033787989096764,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.6022525326064514,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.9033787989096764,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.9033787989096764,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.6022525326064514,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.6022525326064514,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-stat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 0.3011262663032257,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.8624677019467226,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.413485527066962,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 3.4821084579541184,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.2735602969502193,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.5739733573936596,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.677753199470312,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 1.0267466529962408,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 3.1505756024412115,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.1245070075166756,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-ind",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 2.862963155214172,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.916371442472703,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.1045103655078137,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 3.4933428625892935,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 3.610104794259333,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.1211608369975443,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.5990856087759284,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.198668935865061,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.257627388003348,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.290431940512441,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-ind",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.434216155952608,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.247242454170209,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.5046271134215028,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.7745517716033992,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.1369725148241534,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.9604896370514209,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 0.4940121007070222,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.2383893909779462,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.8777799173359357,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.44011170558266,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-ind",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 1.0634489474303794,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 2.5898037948123913,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 1.6338236556867416,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 0.7850393950665668,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 1.3462891448409564,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 2.0542871953043442,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 1.5832217383769496,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 2.3748869752410426,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 3.2437699661150345,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 1.44011170558266,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-ind",
+      "method": "BO",
+      "metric": "regret",
+      "value": 2.2914381087866733,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.947298006497709,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.98392658903556,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 6.020560111911948,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.910664483621323,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 6.020560111911948,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.98392658903556,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.947295536328442,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.910664483621323,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.910664483621323,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-ind",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 6.020560111911948,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 1.358346220334866,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.3005215671012209,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 1.351626513292402,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.38920901843806455,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 3.0404507703025594,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 1.2130506225841486,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 1.2415579792535887,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 1.0345234416662619,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 0.5227231130442433,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-nonstat",
+      "method": "DCBO",
+      "metric": "regret",
+      "value": 3.4928380909249492,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.0921467832723248,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.5378926173070866,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.2370331638446306,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.434109488976093,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.3451062006715757,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.3374739519250856,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.2264769846631847,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.0298904927574997,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 1.7903639089804333,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-nonstat",
+      "method": "CBO",
+      "metric": "regret",
+      "value": 2.3323931965642135,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 3.66457773562271,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 2.7763547749897626,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 3.7097004735039505,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 4.150648366723496,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 6.346438907906848,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 2.7390556879767853,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 6.185288193799316,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 4.544329520636963,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 2.3649493044511747,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-nonstat",
+      "method": "ABO",
+      "metric": "regret",
+      "value": 4.618829353313751,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 3.294264711288471,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 3.140448295391632,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 2.4840453474816115,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 4.203579455947571,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 7.235277731048657,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 4.327600861157965,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 4.521492973313812,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 4.377441791839817,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 2.3678542479198637,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-nonstat",
+      "method": "BO",
+      "metric": "regret",
+      "value": 5.646719632766307,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 0,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 11.356945916202285,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 1,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.15551116464418,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 2,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.356945916202288,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 3,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 11.356945916202285,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 4,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.15551116464418,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 5,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.356945916202288,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 6,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 11.356945916202285,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 15.34022945913698,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 8,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 11.356945916202285,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 9,
+      "track": "L-dcbo-nonstat",
+      "method": "CHC-prescribe",
+      "metric": "regret",
+      "value": 5.356945916202288,
+      "lower_is_better": true,
+      "in_sample": null
+    }
+  ]
+}

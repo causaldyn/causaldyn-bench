@@ -42,6 +42,25 @@ def _board() -> dict[str, dict[str, float]]:
     return board
 
 
+def _rows(track: str) -> dict[str, dict[str, Any]]:
+    """``results/leaderboard.json``'s rows of ``track``, by method."""
+    return {row["method"]: row for row in _load("leaderboard.json") if row["track"] == track}
+
+
+def _mean(row: dict[str, Any], key: str | None = None) -> str:
+    """A row's mean, or its ``key`` estimate's, with its interval where it has one."""
+    if key is None:
+        mean, interval = row["value"], row["interval"]
+    else:
+        mean, interval = row[key]["mean"], None
+        if row[key]["lo"] is not None:
+            interval = [row[key]["lo"], row[key]["hi"]]
+    signed = _signed if key == "difference" else _num
+    if interval is None:
+        return f"`{signed(mean)}`"
+    return f"`{signed(mean)} {_interval(*interval)}`"
+
+
 def _num(value: float, digits: int = 4) -> str:
     return f"{value:.{digits}f}".replace("-", MINUS)
 
@@ -78,13 +97,25 @@ def _ratio(value: float) -> str:
 
 
 def track_a() -> str:
-    rows = sorted(_board()["A-onestep"].items(), key=lambda kv: kv[1])
-    listed = ", ".join(f"{method} `{_num(value)}`" for method, value in rows)
+    rows = _rows("A-onestep")
+    n = len(rows["dlm"]["seeds"])
+    held = sorted(rows, key=lambda m: rows[m]["value"])
+    fit = sorted(rows, key=lambda m: rows[m]["in_sample"]["mean"])
+    if not fit.index("tree-surrogate") < fit.index("dlm") or held.index(
+        "tree-surrogate"
+    ) < held.index("dlm"):
+        raise ValueError(
+            "the tree no longer leads the DLM in-sample and trails it held out: reword"
+        )
+    listed = ", ".join(
+        f"{m} {_mean(rows[m])} (in-sample `{_num(rows[m]['in_sample']['mean'])}`)" for m in held
+    )
     return _paragraph(
-        "Track A is scored in-sample: every fitted model's one-step RMSE is read on the "
-        "transitions it was fitted to (`causaldyn_bench.tracks.track_a_onestep`), so it reads "
-        f"fit, not prediction on new states. On the committed snapshot, lowest first: {listed}. "
-        "No winner is claimed for it."
+        "Track A is scored on 2000 fresh transitions per seed that no model was fitted to "
+        "(`causaldyn_bench.tracks.track_a_onestep`); the in-sample score it replaced, which read "
+        f"fit, is printed beside it for this release. Over the {n} frozen seeds, held-out RMSE, "
+        f"lowest first: {listed}. In-sample the tree read second; held out it falls behind the "
+        "DLM, which is the track's baseline. No winner was stated for it in advance."
     )
 
 
@@ -185,19 +216,28 @@ def _seeds(scm: dict[str, Any], n: int) -> str:
 
 
 def track_n() -> str:
-    board = _board()
-    direct, spill = board["N-fold-direct"], board["N-fold-spillover"]
-    first = {min(direct, key=direct.__getitem__), min(spill, key=spill.__getitem__)}
+    direct, spill = _rows("N-fold-direct"), _rows("N-fold-spillover")
+    first = {
+        min(direct, key=lambda m: direct[m]["value"]),
+        min(spill, key=lambda m: spill[m]["value"]),
+    }
     if len(first) != 1:
         raise ValueError("the two coefficients rank different arms first: reword 'on both'")
     (top,) = first
-    designed, units = "designed folds (chc)", "random units"
+    designed = "designed folds (chc)"
+    gap_d, gap_s = direct[designed]["difference"], spill[designed]["difference"]
+    if not (gap_d["hi"] < 0.0 and gap_s["lo"] < 0.0 < gap_s["hi"]):
+        raise ValueError(
+            "designed against random units is no longer ahead on direct, tied on spillover"
+        )
+    n = len(direct[designed]["seeds"])
     return _paragraph(
-        f"The leaderboard (`results/leaderboard.md`, 120 draws at `g = 2`, no interval) ranks "
-        f"`{top}` first on both coefficients, `{_num(direct[top])}` direct and "
-        f"`{_num(spill[top])}` spillover, and puts the designed split at "
-        f"`{_num(direct[designed])}` and `{_num(spill[designed])}` against random units' "
-        f"`{_num(direct[units])}`."
+        f"The leaderboard (`results/leaderboard.md`, 120 draws per seed at `g = 2`, {n} frozen "
+        f"seeds) ranks `{top}` first on both coefficients, {_mean(direct[top])} direct and "
+        f"{_mean(spill[top])} spillover, and puts the designed split at {_mean(direct[designed])} "
+        f"and {_mean(spill[designed])} against random units' `1.0000`. Designed less random "
+        f"units, seed by seed: {_mean(direct[designed], 'difference')} direct, ahead, and "
+        f"{_mean(spill[designed], 'difference')} spillover, a tie."
     )
 
 
@@ -206,33 +246,92 @@ def adaptive_cv() -> str:
     chc = rows["CHC-MPC"]
     found = "no better plan" if chc == 0.0 else f"a plan `{_num(chc)}` better"
     return _paragraph(
-        f"On the snapshot CHC-MPC's regret is `{_num(chc)}`, myopic's `{_num(rows['myopic'])}` "
-        f"and uniform's `{_num(rows['uniform'])}`. CHC-MPC's reading holds by construction: its "
-        "oracle is the same MPC run for three times the steps (`causaldyn_bench.adaptive_cv`), so "
-        f"it says the longer run found {found}, not that CHC-MPC matches an independent optimum."
+        "On the board, a single instance because the task draws nothing, CHC-MPC's regret is "
+        f"`{_num(chc)}`, myopic's `{_num(rows['myopic'])}` and uniform's "
+        f"`{_num(rows['uniform'])}`. CHC-MPC's reading holds by construction: its oracle is the "
+        "same MPC run for three times the steps (`causaldyn_bench.adaptive_cv`), so it says the "
+        f"longer run found {found}, not that CHC-MPC matches an independent optimum."
     )
 
 
 def snapshot() -> str:
-    board = _board()
-    b, c, d = board["B-rollout"], board["C-effect"], board["D-control"]
-    cv = board["D-adaptive-cv"]
-    beat = [m for m in ("pricing/causal-CHC", "pricing/predictive-all") if d[m] < 0.0]
-    if len(beat) != 2:
-        raise ValueError("the two pricing arms no longer both beat the reference: reword it")
-    margin = -max(d[m] for m in beat)
+    b, c, d = _rows("B-rollout"), _rows("C-effect"), _rows("D-control")
+    cv = _board()["D-adaptive-cv"]
+    stamp = c["naive"]["preregistration"]
+    n = len(c["naive"]["seeds"])
+    pricing = [d[m] for m in ("pricing/causal-CHC", "pricing/predictive-all")]
+    if not all(row["interval"][0] < 0.0 < row["interval"][1] for row in pricing):
+        raise ValueError("a pricing arm's interval no longer holds the reference: reword it")
     return _paragraph(
-        "A committed snapshot lives in [`results/leaderboard.md`](results/leaderboard.md), one run "
-        "of `run_all` at its seed 0, with no interval on any row: hybrid wins B-rollout "
-        f"~{_ratio(b['tree-surrogate'] / b['hybrid-CHC'])}{TIMES} over the tree and "
-        f"~{_ratio(b['dlm'] / b['hybrid-CHC'])}{TIMES} over the DLM; causal wins C "
-        f"~{_ratio(c['naive'] / c['backdoor-CHC'])}{TIMES} over naive; on D's pricing task "
-        "causal-CHC and predictive-all both beat the oracle, a heuristic reference, by "
-        f"`{_num(margin)}`, "
-        f"while predictive-omitted blows up (`{_num(d['pricing/predictive-omitted'])}`); and "
-        f"CHC-MPC's `{_num(cv['CHC-MPC'])}` on the adaptive-CV task holds by construction, its "
-        f"oracle being the same MPC run for three times the steps (myopic loses, "
-        f"`{_num(cv['myopic'])}`)."
+        "The committed board, [`results/leaderboard.md`](results/leaderboard.md), runs every "
+        f"seeded track at the {n} seeds frozen in `{stamp['path']}` (SHA-256 "
+        f"`{stamp['sha256']}`, signed tag `{stamp['tag']}`, pushed before the first frozen seed "
+        "ran), and prints each arm's mean with a 95% paired bootstrap interval over seeds and "
+        "its paired difference from the track's baseline. Hybrid wins B-rollout, "
+        f"{_mean(b['hybrid-CHC'])} against the tree's {_mean(b['tree-surrogate'])}, the "
+        "strongest other arm, a paired difference of "
+        f"{_mean(b['hybrid-CHC'], 'difference')}; causal wins C, {_mean(c['backdoor-CHC'])} "
+        f"against naive's {_mean(c['naive'])}. On D's pricing task causal-CHC and "
+        f"predictive-all read {_mean(pricing[0])} and {_mean(pricing[1])} against the oracle, a "
+        "heuristic reference: both intervals hold zero, so the seed-0 snapshot's reading of "
+        "both below the reference was one draw. Predictive-omitted blows up "
+        f"({_mean(d['pricing/predictive-omitted'])}), and CHC-MPC's `{_num(cv['CHC-MPC'])}` on "
+        "the adaptive-CV task, a single instance, holds by construction, its oracle being the "
+        f"same MPC run for three times the steps (myopic loses, `{_num(cv['myopic'])}`)."
+    )
+
+
+def _task(method: str) -> str:
+    return method.split("/", 1)[0] if "/" in method else ""
+
+
+def rank_flips() -> str:
+    """Every pair of arms of one track, one task, whose order at the seed-0 snapshot is not their
+    order by the frozen seeds' mean (R18)."""
+    tracks: dict[str, list[dict[str, Any]]] = {}
+    for row in _load("leaderboard.json"):
+        tracks.setdefault(row["track"], []).append(row)
+    flips = []
+    for track, rows in tracks.items():
+        if any(row["seed0"] is None for row in rows):
+            continue
+        sign = 1.0 if rows[0]["lower_is_better"] else -1.0
+        for i, a in enumerate(rows):
+            for z in rows[i + 1 :]:
+                if _task(a["method"]) != _task(z["method"]):
+                    continue
+                before = sign * (a["seed0"] - z["seed0"])
+                now = sign * (a["value"] - z["value"])
+                if before * now < 0.0:
+                    ahead, behind = (a, z) if now < 0.0 else (z, a)
+                    paired = next(
+                        (
+                            r
+                            for r in (ahead, behind)
+                            if r["baseline"] in (a["method"], z["method"])
+                            and r["method"] != r["baseline"]
+                        ),
+                        None,
+                    )
+                    gap = (
+                        ""
+                        if paired is None
+                        else (
+                            f", {paired['method']} less {paired['baseline']} "
+                            f"{_mean(paired, 'difference')}"
+                        )
+                    )
+                    flips.append(
+                        f"{track}, `{ahead['method']}` now ahead of `{behind['method']}` "
+                        f"(seed 0 `{_num(ahead['seed0'])}` against `{_num(behind['seed0'])}`, "
+                        f"mean `{_num(ahead['value'])}` against `{_num(behind['value'])}`{gap})"
+                    )
+    n = len(next(iter(tracks.values()))[0]["seeds"])
+    return _paragraph(
+        f"Between the seed-0 snapshot and the mean over the {n} frozen seeds the order of two "
+        f"arms flips {len(flips)} times: " + "; ".join(flips) + ". Track A's seed 0 is "
+        "in-sample, its mean held out. A pair equal to four decimals, or whose paired "
+        "difference holds zero, is a tie, not an ordering."
     )
 
 
@@ -285,6 +384,7 @@ RENDERERS: dict[str, Callable[[], str]] = {
     "adaptive-cv": adaptive_cv,
     "track-a": track_a,
     "snapshot": snapshot,
+    "rank-flips": rank_flips,
     "boptest-verdicts": boptest_verdicts,
 }
 
