@@ -252,9 +252,9 @@ dither contrast's. There are none in the omitted promotion drawn afresh, the log
 or in the mediator turned parent, an orientation within one Markov equivalence class. The size, a
 world's own graph declared, is 0.053 [0.043, 0.065] over 1800 panels. The four worlds are those
 whose plans fail at about the control's rate, and read as Track Q's stop, the test beats a random
-stop only where the dither contrast already does (collider latent). Track Q's true graph itself
-fails: its base edge `supply -> wait` runs against the generator's `wait -> supply`, and the
-statement that edge makes is rejected on every panel. By construction, the worlds are CHC's. See
+stop only where the dither contrast already does (collider latent). Track Q's true graph is
+rejected at about the size in seven worlds and on every panel in sticky and confounder AR, where
+no graph over the columns states the world. By construction, the worlds are CHC's. See
 `results/track_q_independences.md`.
 
 **Track N** (`causaldyn_bench.fold_design`) is the only track that varies nothing but the

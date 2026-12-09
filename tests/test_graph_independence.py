@@ -35,10 +35,10 @@ def test_the_lists_do_not_move_when_unrolled_further(name):
         assert set(getattr(near, list_name)) == set(getattr(far, list_name))
 
 
-def test_the_control_world_has_no_error_beyond_the_base():
+def test_the_control_world_declares_what_its_generator_asserts():
     found = lists(WORLDS["none"])
     assert found.attributed == []
-    assert found.base_only
+    assert set(found.wrong) == set(found.oracle) == set(found.null)
 
 
 def test_denying_the_channel_asserts_what_the_world_breaks():

@@ -15,8 +15,11 @@ from scipy.optimize import minimize
 
 from causaldyn_bench.graph_errors import (
     DIRECT,
+    EDGES,
     HORIZON,
+    LEVER,
     STATES,
+    STEP,
     TOLERANCE,
     WORLDS,
     _markdown,
@@ -68,6 +71,17 @@ def test_the_plant_the_truth_is_read_on_is_the_law_the_panels_are_drawn_from(nam
     np.testing.assert_allclose(np.diag(covariance), np.diag(system.noise), rtol=0.03)
     scale = np.sqrt(np.outer(np.diag(covariance), np.diag(covariance)))
     np.testing.assert_allclose(covariance / scale, system.noise / scale, atol=0.01)
+
+
+def test_the_base_graph_draws_the_edges_the_generator_moves():
+    """``prescribe`` reads an edge into a state as a move of its next value, and ``draw`` steps the
+    state by ``STEP``, row the child: so the base graph's edges between the states are ``STEP``'s
+    nonzero off-diagonal entries, and the incentive's edges are ``DIRECT``'s nonzero pushes."""
+    between = {edge for edge in EDGES if edge[0] in STATES and edge[1] in STATES}
+    stepped = {(STATES[j], STATES[i]) for i, j in zip(*np.nonzero(STEP), strict=True) if i != j}
+    assert between == stepped
+    pushed = {edge for edge in EDGES if edge[0] == LEVER}
+    assert pushed == {(LEVER, STATES[i]) for i in np.flatnonzero(DIRECT)}
 
 
 def test_the_mediator_carries_most_of_the_incentives_push_and_the_total_is_unchanged():

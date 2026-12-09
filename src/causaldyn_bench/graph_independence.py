@@ -15,19 +15,15 @@ its statements are over the columns it names at two adjacent periods, ``t-1`` an
 period after them; the periods before are latent. A column of the panel the graph does not name
 is a column it makes no claim about. The world's own graph is read off the generator,
 :func:`causaldyn_bench.graph_errors.draw`, edge by edge: it differs from Track Q's true graph
-where no graph over the columns states the world (a logger that keeps half its last incentive, a
-promotion that persists) and in one edge of the base every world shares. The generator moves
-supply by last period's wait (``STEP[0, 1]``, 0.03) and wait not by supply; the base declares
-``supply -> wait``.
+only where no graph over the columns states the world (a logger that keeps half its last
+incentive, a promotion that persists).
 
 **The statements.** For each pair of the declared graph's nodes in the window that no edge joins,
 the conditioning set is their parents in the window, and the pair enters if the graph d-separates
 it given them. That list is the procedure a caller could run, the **full** list. The plan's step
 asks the narrower one, the **attributed** list: of the wrong graph's full list, the statements the
-world breaks (d-connected in its generator's graph), less those the base edge alone breaks, which
-Track Q's true graph shares and which are no world's error (d-separated in the generator's graph
-with the base's ``supply -> wait`` in place of ``wait -> supply``). The attributed list needs the
-truth, so it bounds what a caller's test can do; the full one is what it does.
+world breaks (d-connected in its generator's graph). The attributed list needs the truth, so it
+bounds what a caller's test can do; the full one is what it does.
 
 **The test.** Each statement is one :func:`chc.independence.gcm_test` at degree 2, its rows a
 unit's adjacent periods, its clusters the units: the units of these worlds are independent draws,
@@ -129,14 +125,13 @@ def declared(edges: Iterable[tuple[str, str]], states: Sequence[str] = STATES) -
     return [*triples, *((state, state, 1) for state in states)]
 
 
-def generator(world: World, cross: tuple[str, str] = ("wait", "supply")) -> list[Triple]:
-    """The world's graph as :func:`causaldyn_bench.graph_errors.draw` makes it, read edge by edge.
-    ``cross`` is the base's edge between the states, ``STEP``'s off-diagonal; the other way round,
-    it is the base Track Q's graphs declare."""
+def generator(world: World) -> list[Triple]:
+    """The world's graph as :func:`causaldyn_bench.graph_errors.draw` makes it, read edge by
+    edge."""
     edges: list[Triple] = [
         ("supply", "supply", 1),
         ("wait", "wait", 1),
-        (*cross, 1),
+        ("wait", "supply", 1),
         ("incentive", "wait", 1),
         ("demand", "supply", 1),
     ]
@@ -204,41 +199,23 @@ def broken(graph: CausalGraph, statement: Statement) -> bool:
 @dataclass(frozen=True)
 class Lists:
     """One world's lists: the generator's (the null), Track Q's true graph's, the wrong graph's,
-    and the wrong graph's statements the world breaks, attributed to its error or to the base;
-    and Track Q's two graphs again with the base's edge between the states turned the way the
-    generator has it."""
+    and the wrong graph's statements the world breaks."""
 
     null: list[Statement]
     oracle: list[Statement]
     wrong: list[Statement]
     attributed: list[Statement]
-    base_only: list[Statement]
-    oracle_fixed: list[Statement]
-    wrong_fixed: list[Statement]
-
-
-def fixed(edges: Iterable[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Track Q's edges with the base's ``supply -> wait`` turned to the generator's
-    ``wait -> supply``."""
-    return [("wait", "supply") if edge == ("supply", "wait") else edge for edge in edges]
 
 
 def lists(world: World, lags: int = LAGS) -> Lists:
     latent = (*(("h",) if world.mediator else ()), *(("v",) if _latent_collider(world) else ()))
     truth = unroll(generator(world), latent, lags)
-    shared_base = unroll(generator(world, cross=("supply", "wait")), latent, lags)
     wrong = statements(unroll(declared(world.wrong_edges), lags=lags))
-    broken_by_world = [s for s in wrong if broken(truth, s)]
     return Lists(
         null=statements(truth),
         oracle=statements(unroll(declared(world.true_edges), latent=world.true_latent, lags=lags)),
         wrong=wrong,
-        attributed=[s for s in broken_by_world if broken(shared_base, s)],
-        base_only=[s for s in broken_by_world if not broken(shared_base, s)],
-        oracle_fixed=statements(
-            unroll(declared(fixed(world.true_edges)), latent=world.true_latent, lags=lags)
-        ),
-        wrong_fixed=statements(unroll(declared(fixed(world.wrong_edges)), lags=lags)),
+        attributed=[s for s in wrong if broken(truth, s)],
     )
 
 
@@ -380,7 +357,7 @@ def holm(p_values: Sequence[float]) -> Verdict:
     return Verdict(m, rejected, ordered[0] if ordered else None)
 
 
-LIST_NAMES = ("null", "oracle", "wrong", "attributed", "base_only", "oracle_fixed", "wrong_fixed")
+LIST_NAMES = ("null", "oracle", "wrong", "attributed")
 
 
 @dataclass(frozen=True)
@@ -454,12 +431,10 @@ class WorldReading:
     lists: dict[str, int]  # each list's length
     stopped: dict[str, Rate]  # each list's rejection rate over the panels
     attributed: dict[str, float]  # the attributed statements' rejection rates
-    base_only: dict[str, float]
     # the null list's statements, each alone: the share of panels where its p is at most ALPHA,
     # which a calibrated test holds near ALPHA
     calibration: dict[str, float]
     gate: Stop | None  # the full list's test as version 3's stop, the analyst's graph's own list
-    gate_fixed: Stop | None  # the same, the two graphs' base edge turned as the generator has it
     seconds: float
 
 
@@ -512,24 +487,21 @@ def run_world(
     started = time.perf_counter()
     results = list(pool.map(partial(replicate, seed=seed), [(name, i) for i in range(replicates)]))
     found = lists(WORLDS[name])
-    gates: list[Stop | None] = [None, None]
+    gate = None
     if record is not None and seed == record["seed"] and replicates == record["replicates"]:
-        for which, suffix in enumerate(("", "_fixed")):
-            flags = {arm: [r[arm + suffix].verdict.stopped for r in results] for arm in ARMS}
-            gates[which] = gate_reading(record, name, flags)
+        flags = {arm: [r[arm].verdict.stopped for r in results] for arm in ARMS}
+        gate = gate_reading(record, name, flags)
     reading = WorldReading(
         name=name,
         error=WORLDS[name].error,
         lists={list_name: len(getattr(found, list_name)) for list_name in LIST_NAMES},
         stopped={list_name: stopped_rate(results, list_name) for list_name in LIST_NAMES},
         attributed=statement_rates(results, "attributed"),
-        base_only=statement_rates(results, "base_only"),
         calibration={
             text: float(np.mean([r["null"].p[text] <= ALPHA for r in results]))
             for text in results[0]["null"].p
         },
-        gate=gates[0],
-        gate_fixed=gates[1],
+        gate=gate,
         seconds=time.perf_counter() - started,
     )
     return reading, results
@@ -560,14 +532,12 @@ class Verdicts:
     full: tuple[str, ...]  # the worlds the wrong graph's full list stops
     beyond: tuple[str, ...]  # attributed, and neither earlier stop's
     # where the full list's rejection, read as version 3's stop, removes failures more often than
-    # it refuses sound claims at 5% (one-sided Fisher), Track Q's criterion for the two above; with
-    # Track Q's graphs, and with their base edge turned as the generator has it
+    # it refuses sound claims at 5% (one-sided Fisher), Track Q's criterion for the two above
     lowered: tuple[str, ...]
-    lowered_fixed: tuple[str, ...]
     size: Size
     passed: bool  # the plan's reading: a world is stopped where the attributed list rejects
     # Track Q's reading: a world is stopped where the full list, read as the stop, beats a random
-    # one, with either base edge
+    # one
     passed_as_stop: bool
 
 
@@ -581,6 +551,11 @@ def verdicts(readings: Sequence[WorldReading], results_dir: Path) -> Verdicts:
     ]
     attributed = tuple(r.name for r in errors if stops(r.stopped["attributed"]))
     beyond = tuple(name for name in attributed if name not in (*logger, *dither))
+    lowered = tuple(
+        r.name
+        for r in readings
+        if r.gate is not None and r.gate.p_value is not None and r.gate.p_value <= 0.05
+    )
     measured = size(readings)
     return Verdicts(
         logger_check=logger,
@@ -588,25 +563,11 @@ def verdicts(readings: Sequence[WorldReading], results_dir: Path) -> Verdicts:
         attributed=attributed,
         full=tuple(r.name for r in errors if stops(r.stopped["wrong"])),
         beyond=beyond,
-        lowered=_lowered(readings, "gate"),
-        lowered_fixed=_lowered(readings, "gate_fixed"),
+        lowered=lowered,
         size=measured,
         passed=bool(beyond) and measured.within,
-        passed_as_stop=bool(
-            (set(_lowered(readings, "gate")) | set(_lowered(readings, "gate_fixed")))
-            - {*logger, *dither}
-        )
-        and measured.within,
+        passed_as_stop=bool(set(lowered) - {*logger, *dither}) and measured.within,
     )
-
-
-def _lowered(readings: Sequence[WorldReading], field: str) -> tuple[str, ...]:
-    found = []
-    for r in readings:
-        stop: Stop | None = getattr(r, field)
-        if stop is not None and stop.p_value is not None and stop.p_value <= 0.05:
-            found.append(r.name)
-    return tuple(found)
 
 
 # ------------------------------------------------------------------------------------ the record
@@ -690,54 +651,32 @@ def _markdown(
             else ""
         )
         + "Read as Track Q's stop, the full list removes failures beyond chance in "
-        f"{', '.join(found.lowered) or 'no world'} with Track Q's graphs, whose shared base "
-        "edge runs against the generator's and fails on every panel, and in "
-        f"{', '.join(found.lowered_fixed) or 'no world'} with that edge turned the "
-        "generator's way (the table below).",
+        f"{', '.join(found.lowered) or 'no world'} (the table's last column).",
         "",
         "## By world",
         "",
-        "Statements per list: attributed (the wrong graph's that the world breaks, less the "
-        "base's), the base's alone, the wrong graph's full list, Track Q's true graph's, the "
-        "world's own graph's. Rates are each list's on the same panels. The gate column is "
-        "version 3's stop table (failed, removed / sound, refused / one-sided Fisher p) with the "
-        "full list's rejection as the stop, the true graph's list on the true graph's plans and "
-        "the wrong graph's on the wrong one's.",
+        "Statements per list: attributed (the wrong graph's that the world breaks), the wrong "
+        "graph's full list, Track Q's true graph's, the world's own graph's. Rates are each "
+        "list's on the same panels. The gate column is version 3's stop table (failed, removed / "
+        "sound, refused / one-sided Fisher p) with the full list's rejection as the stop, the "
+        "true graph's list on the true graph's plans and the wrong graph's on the wrong one's.",
         "",
-        "| world | statements | attributed | base only | wrong, full | Track Q true, full | "
+        "| world | statements | attributed | wrong, full | Track Q true, full | "
         "own graph (null) | full list as the stop |",
-        "|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in readings:
-        counts = "/".join(
-            str(r.lists[k]) for k in ("attributed", "base_only", "wrong", "oracle", "null")
-        )
+        counts = "/".join(str(r.lists[k]) for k in ("attributed", "wrong", "oracle", "null"))
         lines.append(
             f"| {r.name} | {counts} | {_share(r.stopped['attributed'])} | "
-            f"{_share(r.stopped['base_only'])} | {_share(r.stopped['wrong'])} | "
+            f"{_share(r.stopped['wrong'])} | "
             f"{_share(r.stopped['oracle'])} | {_share(r.stopped['null'])} | {_p(r.gate)} |"
-        )
-    lines += [
-        "",
-        "## Read as Track Q's stop, the base edge turned",
-        "",
-        "Track Q's two graphs with `supply -> wait` turned to the generator's `wait -> supply`: "
-        "each full list's rate, and version 3's stop table with its rejection as the stop.",
-        "",
-        "| world | Track Q true, turned | wrong, turned | full list as the stop |",
-        "|---|---|---|---|",
-    ]
-    for r in readings:
-        lines.append(
-            f"| {r.name} | {_share(r.stopped['oracle_fixed'])} | "
-            f"{_share(r.stopped['wrong_fixed'])} | {_p(r.gate_fixed)} |"
         )
     lines += ["", "## The attributed statements", ""]
     for r in readings:
         if not r.attributed:
             lines.append(
-                f"* **{r.name}**: none; the wrong graph asserts nothing this world breaks "
-                "beyond the base."
+                f"* **{r.name}**: none; the wrong graph asserts nothing this world breaks."
             )
             continue
         top = sorted(r.attributed.items(), key=lambda item: -item[1])
