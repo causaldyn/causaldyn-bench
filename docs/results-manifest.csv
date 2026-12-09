@@ -110,8 +110,10 @@ results/pymc_marketing_form.json,current,,uv run python scripts/pymc_marketing_f
 results/pymc_marketing_pilot.json,current,,just pymc-marketing-pilot,3c5ea4f,1.2.0,float64,unknown,chc by the record's scored_under
 results/pymc_marketing_pilot.md,current,,just pymc-marketing-pilot,3c5ea4f,1.2.0,float64,unknown,chc by the record's scored_under
 results/robyn_form.json,current,,uv run python scripts/robyn_form.py --library LIB,a7c5c69,unknown,float64,unknown,"Robyn 3.12.1 in R, whose numbers are doubles"
-results/schedule_gain_pilot.json,current,,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",2455953,1.6.0,float64,unknown,
-results/schedule_gain_pilot.md,current,,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",2455953,1.6.0,float64,unknown,
+results/schedule_gain_pilot.json,current,,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",fd706b0,1.6.0,float64,unknown,regenerated on the oracle fixed at a1bb952; the file before it is results/schedule_gain_pilot_superseded.json
+results/schedule_gain_pilot.md,current,,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",fd706b0,1.6.0,float64,unknown,regenerated on the oracle fixed at a1bb952; the file before it is results/schedule_gain_pilot_superseded.json
+results/schedule_gain_pilot_superseded.json,superseded,results/schedule_gain_pilot.json,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",2455953,1.6.0,float64,unknown,the file before the oracle fix of a1bb952, kept unchanged beside its successor at 87e500e
+results/schedule_gain_pilot_superseded.md,superseded,results/schedule_gain_pilot.md,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",2455953,1.6.0,float64,unknown,the file before the oracle fix of a1bb952, kept unchanged beside its successor at 87e500e
 results/scorecard_reproduce.json,current,,scripts/reproduce.sh --record,54f029d,0.23.0,float64,x86-64 without AVX-512,the machine class its digests hold
 results/track_h_markets.json,superseded,results/track_h_markets_v2.json,just track-h,b26e501,0.21.0,float32,unknown,version 1; chc by README.md
 results/track_h_markets.md,superseded,results/track_h_markets_v2.md,just track-h,b26e501,0.21.0,float32,unknown,version 1; chc by README.md
