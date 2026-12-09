@@ -515,10 +515,15 @@ def load_records(
 
 
 def summarise(
-    records: Sequence[dict[str, Any]], design: Design, previous: Path = Path(PREVIOUS)
+    records: Sequence[dict[str, Any]],
+    design: Design,
+    previous: Path = Path(PREVIOUS),
+    *,
+    x64: bool,
 ) -> list[Scored]:
     """Each arm's mean over its track's seeds, its interval and its paired difference from the
     track's baseline, all under one resample of seeds per track, as ``design`` reads them.
+    ``x64`` is the precision the runs scored in, as their files record it, not this process's.
 
     Raises:
         ValueError: an arm was not run at exactly its track's seeds, a seed repeats, a baseline
@@ -528,7 +533,7 @@ def summarise(
     """
     old = {(r["track"], r["method"]): r["value"] for r in json.loads(previous.read_text())}
     arms: dict[tuple[str, str], list[dict[str, Any]]] = {}
-    rounding = 0.0 if _versions()["x64"] else FLOAT32_ROUNDING
+    rounding = 0.0 if x64 else FLOAT32_ROUNDING
     for r in records:
         check_regret(r["track"], r["method"], r["metric"], r["value"], rounding)
         arms.setdefault((r["track"], r["method"]), []).append(r)
@@ -753,7 +758,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(write_once(design, args.runs))
     else:
         records = load_records(design, args.runs, args.previous)
-        scored = summarise(records, design, args.previous)
+        scored = summarise(records, design, args.previous, x64=_versions()["x64"])
         print(save_frozen(scored, design, args.out))
         for flip in rank_flips(scored):
             print(f"rank flip since seed 0 -- {flip}")
