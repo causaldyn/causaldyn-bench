@@ -1,0 +1,182 @@
+path,status,successor,command,bench_commit,chc,precision,machine,note
+results/boptest.md,frozen,,"by hand, from causaldyn_bench.boptest_chc.compare_controllers",95bbdc7,unknown,unknown,unknown,live BOPTEST service; its numbers are results/boptest_compare.json's
+results/boptest_capped/journal.jsonl,frozen,,just paper-3-live,ac2705d,0.5.1,float64,unknown,"live BOPTEST service; pre-registered at 15d1d59; chc bc08eb9, by ac2705d's message"
+results/boptest_capped/posthoc.json,frozen,,just paper-3-live-posthoc,86b0a6e,unknown,float64,unknown,"live BOPTEST service; post hoc, not pre-registered"
+results/boptest_capped/posthoc.md,frozen,,just paper-3-live-posthoc,86b0a6e,unknown,float64,unknown,"live BOPTEST service; post hoc, not pre-registered"
+results/boptest_capped/results.json,frozen,,just paper-3-live,ac2705d,0.5.1,float64,unknown,"live BOPTEST service; pre-registered at 15d1d59; chc bc08eb9, by ac2705d's message"
+results/boptest_capped/results.md,frozen,,just paper-3-live,ac2705d,0.5.1,float64,unknown,"live BOPTEST service; pre-registered at 15d1d59; chc bc08eb9, by ac2705d's message"
+results/boptest_causal.md,frozen,,"by hand, from causaldyn_bench.boptest_causal.run_case and run_certificate_ablation",df046c6,unknown,float64,unknown,"live BOPTEST service; chc releases before 0.20, by its report"
+results/boptest_compare.json,frozen,,causaldyn_bench.boptest_chc.compare_controllers,95bbdc7,unknown,unknown,unknown,live BOPTEST service
+results/boptest_prescribe/journal.jsonl,frozen,,just boptest-prescribe-live,46bb2f9,0.5.1,float64,unknown,live BOPTEST service; pre-registered at 0db8e26
+results/boptest_prescribe/results.json,frozen,,just boptest-prescribe-live,46bb2f9,0.5.1,float64,unknown,live BOPTEST service; pre-registered at 0db8e26
+results/boptest_prescribe/results.md,frozen,,just boptest-prescribe-live,63b8036,0.5.1,float64,unknown,live BOPTEST service; pre-registered at 0db8e26; rendered again from the same journal at 63b8036
+results/boptest_rerun/journals/replicate-0.jsonl,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/journals/replicate-1.jsonl,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/journals/replicate-2.jsonl,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/journals/replicate-3.jsonl,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/journals/replicate-4.jsonl,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/journals/replicate-5.jsonl,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/results.json,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_rerun/results.md,frozen,,just boptest-rerun-live,8188968,0.8.0,float64,unknown,live BOPTEST service; pre-registered at f0cddae; chc f3f9eae
+results/boptest_trajectory.json,frozen,,causaldyn_bench.boptest_chc.trace_episode,dba5b8b,unknown,unknown,unknown,live BOPTEST service
+results/certificates_adversarial.json,frozen,,"just certificates-adversarial-report, after just certificates-adversarial ope, drift and safety",b21b910,1.6.0,float64,unknown,searched against the frozen design results/certificates_adversarial_design.json; chc by its report
+results/certificates_adversarial.md,frozen,,"just certificates-adversarial-report, after just certificates-adversarial ope, drift and safety",b21b910,1.6.0,float64,unknown,searched against the frozen design results/certificates_adversarial_design.json; chc by its report
+results/certificates_adversarial_design.json,frozen,,uv run python -m causaldyn_bench.certificate_search design,1c23cfe,none,none,none,"the search's design, frozen before the search"
+results/dither_persistence.md,current,,just dither-persistence-report,ea7990a,1.3.1,float64,unknown,reads the eight runs under results/dither_persistence/
+results/dither_persistence/base--power-mediator+power-collider-latent+power-confounder-AR.json,current,,just dither-persistence base --settings power-mediator power-collider-latent power-confounder-AR,ea7990a,1.3.1,float64,unknown,chc 6ceb884
+results/dither_persistence/base--size-0.5+size-0.95.json,current,,just dither-persistence base --settings size-0.5 size-0.95,ea7990a,1.3.1,float64,unknown,chc 6ceb884
+results/dither_persistence/base--size-0.8.json,current,,just dither-persistence base --settings size-0.8,ea7990a,1.3.1,float64,unknown,chc 6ceb884
+results/dither_persistence/base--size-0.json,current,,just dither-persistence base --settings size-0,ea7990a,1.3.1,float64,unknown,chc 6ceb884
+results/dither_persistence/fixed--power-mediator+power-collider-latent+power-confounder-AR.json,current,,just dither-persistence fixed --settings power-mediator power-collider-latent power-confounder-AR,ea7990a,1.3.1,float64,unknown,"chc 0cc1407, unreleased"
+results/dither_persistence/fixed--size-0.5+size-0.95.json,current,,just dither-persistence fixed --settings size-0.5 size-0.95,ea7990a,1.3.1,float64,unknown,"chc 0cc1407, unreleased"
+results/dither_persistence/fixed--size-0.8.json,current,,just dither-persistence fixed --settings size-0.8,ea7990a,1.3.1,float64,unknown,"chc 0cc1407, unreleased"
+results/dither_persistence/fixed--size-0.json,current,,just dither-persistence fixed --settings size-0,ea7990a,1.3.1,float64,unknown,"chc 0cc1407, unreleased"
+results/leaderboard.json,current,,just leaderboard-render,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze; Track E's latencies and the seed0 column are results/leaderboard_seed0.json's
+results/leaderboard.md,current,,just leaderboard-render,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze; Track E's latencies and the seed0 column are results/leaderboard_seed0.json's
+results/leaderboard_runs/once.json,current,,just leaderboard-once,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-1.json,current,,just leaderboard-seed 1,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-10.json,current,,just leaderboard-seed 10,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-11.json,current,,just leaderboard-seed 11,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-12.json,current,,just leaderboard-seed 12,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-13.json,current,,just leaderboard-seed 13,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-14.json,current,,just leaderboard-seed 14,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-15.json,current,,just leaderboard-seed 15,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-16.json,current,,just leaderboard-seed 16,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-17.json,current,,just leaderboard-seed 17,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-18.json,current,,just leaderboard-seed 18,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-19.json,current,,just leaderboard-seed 19,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-2.json,current,,just leaderboard-seed 2,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-20.json,current,,just leaderboard-seed 20,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-3.json,current,,just leaderboard-seed 3,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-4.json,current,,just leaderboard-seed 4,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-5.json,current,,just leaderboard-seed 5,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-6.json,current,,just leaderboard-seed 6,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-7.json,current,,just leaderboard-seed 7,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-8.json,current,,just leaderboard-seed 8,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_runs/seed-9.json,current,,just leaderboard-seed 9,d223dbc,1.6.0,float32,unknown,on the seeds results/leaderboard_seeds.json froze
+results/leaderboard_seed0.json,superseded,results/leaderboard.json,uv run python -m causaldyn_bench --save,3375f15,0.23.0,float32,unknown,"the seed-0 snapshot, kept under this name at c8cdb09; Track H's two equilibrium-CHC rows were run again on 1.5.0 at 9481fe2, and Track E's latencies date from 2026-08-31 to 09-14"
+results/leaderboard_seeds.json,frozen,,by hand,d316eab,none,none,none,"the board's seeds, baselines and reader; signed tag leaderboard-seeds-v1"
+results/meridian_form.json,current,,uv run python scripts/meridian_form.py,270978f,unknown,float64,unknown,Meridian in scripts/meridian_arm.txt's environment
+results/mmm_framework_fits/adstock_misspec.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/breakout_collinear.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/breakout_heterogeneous.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/breakout_homogeneous.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/clean.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/confounding_controlled.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/dense_controls.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/economic_health.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/geo.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,57ef1ec,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/geo_clean.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/geo_heterogeneous.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/heavy_tailed_noise.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/mixed_data_errors.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/multicollinearity.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/national.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,57ef1ec,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/negative_effect.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/promo_and_media.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/promo_endogenous.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/reach_frequency.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/realistic.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/reverse_causality.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/saturation_misspec.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/seasonality_misspec.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/spend_outliers.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/synergy.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/time_varying_beta.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/trend_break.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_fits/unobserved_confounding.json,current,,scripts/mmm_framework_arm.py in scripts/mmm_framework_arm.txt's environment,d32e7d1,none,unknown,unknown,"mmm-framework 1.5.0's own fit, outside the bench's environment"
+results/mmm_framework_markets.json,current,,JAX_ENABLE_X64=1 uv run python -m causaldyn_bench.scorecard.mmm_framework --markets,d32e7d1,unknown,float64,unknown,reads results/mmm_framework_fits/
+results/mmm_framework_markets.md,current,,JAX_ENABLE_X64=1 uv run python -m causaldyn_bench.scorecard.mmm_framework --markets,d32e7d1,unknown,float64,unknown,reads results/mmm_framework_fits/
+results/mmm_framework_pilot.json,current,,JAX_ENABLE_X64=1 uv run python -m causaldyn_bench.scorecard.mmm_framework,57ef1ec,unknown,float64,unknown,reads results/mmm_framework_fits/
+results/mmm_framework_pilot.md,current,,JAX_ENABLE_X64=1 uv run python -m causaldyn_bench.scorecard.mmm_framework,57ef1ec,unknown,float64,unknown,reads results/mmm_framework_fits/
+results/paper1/tables.json,current,,just paper-1,a1e2c7a,0.20.1,float64,unknown,chc by a1e2c7a's message; the module reads a double-precision floor
+results/paper1/tables.md,current,,just paper-1,a1e2c7a,0.20.1,float64,unknown,chc by a1e2c7a's message; the module reads a double-precision floor
+results/paper2-x64/tables.json,current,,just paper-2-x64,9b1b268,unknown,float64,unknown,
+results/paper2-x64/tables.md,current,,just paper-2-x64,9b1b268,unknown,float64,unknown,
+results/paper2/tables.json,current,,just paper-2,9b1b268,unknown,float32,unknown,the recipe sets no JAX_ENABLE_X64
+results/paper2/tables.md,current,,just paper-2,9b1b268,unknown,float32,unknown,the recipe sets no JAX_ENABLE_X64
+results/paper3/tables.json,current,,just paper-3,6ffb3e0,unknown,unknown,unknown,
+results/paper3/tables.md,current,,just paper-3,6ffb3e0,unknown,unknown,unknown,
+results/paper4/tables.json,current,,just paper-4,054f41b,unknown,float32,unknown,the recipe sets no JAX_ENABLE_X64
+results/paper4/tables.md,current,,just paper-4,054f41b,unknown,float32,unknown,the recipe sets no JAX_ENABLE_X64
+results/pendulum_causal.md,current,,"by hand, from causaldyn_bench.pendulum_causal.run_case",b9a3671,unknown,float64,unknown,Gymnasium 1.3.0
+results/precision.json,current,,just precision,6e23c27,1.6.0,both,unknown,float32 against x64 on pinned draws; x64 is the reference
+results/precision.md,current,,just precision,6e23c27,1.6.0,both,unknown,float32 against x64 on pinned draws; x64 is the reference
+results/precision_runs/float32.json,current,,just precision,6e23c27,1.6.0,float32,unknown,
+results/precision_runs/x64.json,current,,just precision,6e23c27,1.6.0,float64,unknown,
+results/preregistration_m3_github_activity.json,frozen,,by hand: the GitHub API request its source names,f80a0e8,none,none,none,exported 2026-12-05
+results/preregistration_tags.md,frozen,,"by hand: git tag -v, git ls-remote and sha256sum -c against mixdyn",f80a0e8,none,none,none,checked 2026-12-04
+results/pymc_marketing_form.json,current,,uv run python scripts/pymc_marketing_form.py,e1461bd,unknown,float64,unknown,PyMC-Marketing in scripts/pymc_marketing_arm.txt's environment
+results/pymc_marketing_pilot.json,current,,just pymc-marketing-pilot,3c5ea4f,1.2.0,float64,unknown,chc by the record's scored_under
+results/pymc_marketing_pilot.md,current,,just pymc-marketing-pilot,3c5ea4f,1.2.0,float64,unknown,chc by the record's scored_under
+results/robyn_form.json,current,,uv run python scripts/robyn_form.py --library LIB,a7c5c69,unknown,float64,unknown,"Robyn 3.12.1 in R, whose numbers are doubles"
+results/schedule_gain_pilot.json,current,,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",2455953,1.6.0,float64,unknown,
+results/schedule_gain_pilot.md,current,,"just schedule-gain-pilot M3, M3 the scores.jsonl the record's m3 names",2455953,1.6.0,float64,unknown,
+results/scorecard_reproduce.json,current,,scripts/reproduce.sh --record,54f029d,0.23.0,float64,x86-64 without AVX-512,the machine class its digests hold
+results/track_h_markets.json,superseded,results/track_h_markets_v2.json,just track-h,b26e501,0.21.0,float32,unknown,version 1; chc by README.md
+results/track_h_markets.md,superseded,results/track_h_markets_v2.md,just track-h,b26e501,0.21.0,float32,unknown,version 1; chc by README.md
+results/track_h_markets_v2.json,superseded,results/track_h_markets_v3.json,just track-h,cd6c58c,0.22.0,float32,unknown,version 2
+results/track_h_markets_v2.md,superseded,results/track_h_markets_v3.md,just track-h,cd6c58c,0.22.0,float32,unknown,version 2
+results/track_h_markets_v2_x64.json,superseded,results/track_h_markets_v3_x64.json,just track-h,cd6c58c,0.22.0,float64,unknown,version 2
+results/track_h_markets_v2_x64.md,superseded,results/track_h_markets_v3_x64.md,just track-h,cd6c58c,0.22.0,float64,unknown,version 2
+results/track_h_markets_v3.json,superseded,results/track_h_markets_v4.json,just track-h,96e696c,0.23.0,float32,unknown,version 3
+results/track_h_markets_v3.md,superseded,results/track_h_markets_v4.md,just track-h,96e696c,0.23.0,float32,unknown,version 3
+results/track_h_markets_v3_x64.json,superseded,results/track_h_markets_v4_x64.json,just track-h,96e696c,0.23.0,float64,unknown,version 3
+results/track_h_markets_v3_x64.md,superseded,results/track_h_markets_v4_x64.md,just track-h,96e696c,0.23.0,float64,unknown,version 3
+results/track_h_markets_v4.json,current,,just track-h,9481fe2,1.5.0,float32,x86-64 without AVX-512,version 4; machine class by README.md and tests/test_marketplace.py
+results/track_h_markets_v4.md,current,,just track-h,9481fe2,1.5.0,float32,x86-64 without AVX-512,version 4; machine class by README.md and tests/test_marketplace.py
+results/track_h_markets_v4_x64.json,current,,just track-h,9481fe2,1.5.0,float64,x86-64 without AVX-512,version 4; machine class by README.md and tests/test_marketplace.py
+results/track_h_markets_v4_x64.md,current,,just track-h,9481fe2,1.5.0,float64,x86-64 without AVX-512,version 4; machine class by README.md and tests/test_marketplace.py
+results/track_h_markets_x64.json,superseded,results/track_h_markets_v2_x64.json,just track-h,b26e501,0.21.0,float64,unknown,version 1; chc by README.md
+results/track_h_markets_x64.md,superseded,results/track_h_markets_v2_x64.md,just track-h,b26e501,0.21.0,float64,unknown,version 1; chc by README.md
+results/track_l.json,current,,just track-l,4668483,0.19.0,float64,unknown,chc by 4668483's message
+results/track_l.md,current,,just track-l,4668483,0.19.0,float64,unknown,chc by 4668483's message
+results/track_l_certificates.json,current,,just track-l-certificates,b8d2cd1,unknown,float64,unknown,
+results/track_l_certificates.md,current,,just track-l-certificates,b8d2cd1,unknown,float64,unknown,
+results/track_l_dcbo.json,current,,scripts/dcbo_reference.py in the isolated environment its docstring sets up,504976b,none,float64,unknown,"DCBO at 85a9bdf on numpy 1.26.4, no JAX"
+results/track_l_failure.json,current,,just track-l-failure,20f376f,1.6.0,float64,unknown,
+results/track_l_failure.md,current,,just track-l-failure,20f376f,1.6.0,float64,unknown,
+results/track_m2_budgets.json,frozen,,just track-m2-budgets,62f9158,0.9.0,float64,x86-64 without AVX-512,"pre-registered at bf0dbaf; scored at bf0dbaf on chc f63db57, by 62f9158's message; machine class of the exports, by README.md"
+results/track_m2_budgets.md,frozen,,just track-m2-budgets,60a89fb,0.9.0,float64,x86-64 without AVX-512,"pre-registered at bf0dbaf; uv run python -m causaldyn_bench.scorecard.variance appended a post-hoc section at 60a89fb; machine class of the exports, by README.md"
+results/track_m2_budgets_pilot.json,frozen,,just track-m2-budgets-pilot,bf0dbaf,unknown,float64,x86-64 without AVX-512,"the pilot committed with the pre-registration; machine class of the exports, by README.md"
+results/track_m2_budgets_pilot.md,frozen,,just track-m2-budgets-pilot,df5fae8,unknown,float64,x86-64 without AVX-512,"the pilot committed with the pre-registration; uv run python -m causaldyn_bench.scorecard.variance appended a post-hoc section at df5fae8; machine class of the exports, by README.md"
+results/track_m2_budgets_pilot_pymc130.json,current,,unknown,77c402a,unknown,float64,x86-64 without AVX-512,"the budgets pilot's worlds fitted by PyMC-Marketing 1.3.0; no gate reads it; machine class of the exports, by README.md"
+results/track_m2_budgets_pilot_pymc130.md,current,,unknown,df5fae8,unknown,float64,x86-64 without AVX-512,"no gate reads it; uv run python -m causaldyn_bench.scorecard.variance appended a post-hoc section at df5fae8; machine class of the exports, by README.md"
+results/track_m2_check.json,frozen,,just track-m2-check,d5ca02c,0.9.0,float64,unknown,"pre-registered at e8b205f; scored at e8b205f on chc 5cba894, by d5ca02c's message"
+results/track_m2_check.md,frozen,,just track-m2-check,d5ca02c,0.9.0,float64,unknown,"pre-registered at e8b205f; scored at e8b205f on chc 5cba894, by d5ca02c's message"
+results/track_m2_check_pilot.json,frozen,,just track-m2-check-pilot,e8b205f,unknown,float64,unknown,the pilot committed with the pre-registration
+results/track_m2_check_pilot.md,frozen,,just track-m2-check-pilot,e8b205f,unknown,float64,unknown,the pilot committed with the pre-registration
+results/track_m2_external.json,frozen,,just track-m2-external,a901184,unknown,float64,x86-64 without AVX-512,"pre-registered at e747207; machine class of the exports, by README.md"
+results/track_m2_external.md,frozen,,just track-m2-external,a901184,unknown,float64,x86-64 without AVX-512,"pre-registered at e747207; machine class of the exports, by README.md"
+results/track_m2_external_pilot_genre.json,frozen,,just track-m2-external-pilot genre,e747207,unknown,float64,x86-64 without AVX-512,"the pilot committed with the pre-registration; machine class of the exports, by README.md"
+results/track_m2_external_pilot_genre.md,frozen,,just track-m2-external-pilot genre,df5fae8,unknown,float64,x86-64 without AVX-512,"the pilot committed with the pre-registration; uv run python -m causaldyn_bench.scorecard.variance appended a post-hoc section at df5fae8; machine class of the exports, by README.md"
+results/track_m2_external_pilot_union.json,frozen,,just track-m2-external-pilot union,e747207,unknown,float64,x86-64 without AVX-512,"the pilot committed with the pre-registration; machine class of the exports, by README.md"
+results/track_m2_external_pilot_union.md,frozen,,just track-m2-external-pilot union,df5fae8,unknown,float64,x86-64 without AVX-512,"the pilot committed with the pre-registration; uv run python -m causaldyn_bench.scorecard.variance appended a post-hoc section at df5fae8; machine class of the exports, by README.md"
+results/track_m2_families.json,frozen,,just track-m2-families,b145d78,0.9.0,float64,unknown,"pre-registered at 7db49bf; run from 724d2c6 on chc 3496e38, by b145d78's message"
+results/track_m2_families.md,frozen,,just track-m2-families,b145d78,0.9.0,float64,unknown,"pre-registered at 7db49bf; run from 724d2c6 on chc 3496e38, by b145d78's message"
+results/track_m2_families_pilot.json,frozen,,just track-m2-families-pilot,7db49bf,unknown,float64,unknown,the pilot committed with the pre-registration
+results/track_m2_families_pilot.md,frozen,,just track-m2-families-pilot,7db49bf,unknown,float64,unknown,the pilot committed with the pre-registration
+results/track_m2_geo.json,frozen,,just track-m2-geo,6ee8a10,0.9.0,float64,unknown,"pre-registered at 20b9552; run at ffc9762 on chc 6073ce9, by 6ee8a10's message"
+results/track_m2_geo.md,frozen,,just track-m2-geo,6ee8a10,0.9.0,float64,unknown,"pre-registered at 20b9552; run at ffc9762 on chc 6073ce9, by 6ee8a10's message"
+results/track_m2_geo_pilot.json,frozen,,just track-m2-geo-pilot,20b9552,unknown,float64,unknown,the pilot committed with the pre-registration
+results/track_m2_geo_pilot.md,frozen,,just track-m2-geo-pilot,20b9552,unknown,float64,unknown,the pilot committed with the pre-registration
+results/track_m2_lift.json,current,,just track-m2-lift,c06c984,unknown,float64,unknown,
+results/track_m2_lift.md,current,,just track-m2-lift,c06c984,unknown,float64,unknown,
+results/track_o.json,superseded,results/track_o_v2.json,just track-o,2cb2388,unknown,float64,unknown,"version 1, on the library's development tree of the day, by README.md; Gymnasium 1.3.0"
+results/track_o.md,superseded,results/track_o_v2.md,just track-o,2cb2388,unknown,float64,unknown,"version 1, on the library's development tree of the day, by README.md; Gymnasium 1.3.0"
+results/track_o_v2.json,current,,just track-o,ef412b5,0.23.0,float64,unknown,Gymnasium 1.4.0; its gate read again at ef412b5
+results/track_o_v2.md,current,,just track-o,ef412b5,0.23.0,float64,unknown,Gymnasium 1.4.0; its gate read again at ef412b5
+results/track_p.json,superseded,results/track_p_v2.json,just track-p,4dde71b,unknown,float64,unknown,"version 1, on the library's development tree of the day, by README.md; Gymnasium 1.3.0"
+results/track_p.md,superseded,results/track_p_v2.md,just track-p,4dde71b,unknown,float64,unknown,"version 1, on the library's development tree of the day, by README.md; Gymnasium 1.3.0"
+results/track_p_v2.json,current,,just track-p,aa63cb4,0.23.0,float64,unknown,Gymnasium 1.4.0
+results/track_p_v2.md,current,,just track-p,aa63cb4,0.23.0,float64,unknown,Gymnasium 1.4.0
+results/track_q.json,superseded,results/track_q_v2.json,just track-q,6a16c6a,0.8.0,float64,unknown,version 1; chc by its report
+results/track_q.md,superseded,results/track_q_v2.md,just track-q,6a16c6a,0.8.0,float64,unknown,version 1; chc by its report
+results/track_q_independences.json,current,,just track-q-independences,7e29b33,unknown,float64,unknown,"numpy and chc.independence, no JAX; reads results/track_q_v3.json"
+results/track_q_independences.md,current,,just track-q-independences,7e29b33,unknown,float64,unknown,"numpy and chc.independence, no JAX; reads results/track_q_v3.json"
+results/track_q_v2.json,frozen,,just track-q-v2 --preregistration e63ba74e4a5ca714f84cbf4f0bf263b2b3b5e8b6 --chc-commit d8d87cc,2b12c20,0.20.0,float64,unknown,pre-registered in results/track_q_v2_preregistration.md; chc d8d87cc
+results/track_q_v2.md,frozen,,just track-q-v2 --preregistration e63ba74e4a5ca714f84cbf4f0bf263b2b3b5e8b6 --chc-commit d8d87cc,2b12c20,0.20.0,float64,unknown,pre-registered in results/track_q_v2_preregistration.md; chc d8d87cc
+results/track_q_v2_preregistration.md,frozen,,by hand,e63ba74,none,none,none,
+results/track_q_v3.json,frozen,,just track-q-v3 --preregistration ebbc69d --chc-commit a7bb967,a5ac3e8,0.23.0,float64,unknown,pre-registered in results/track_q_v3_preregistration.md; chc a7bb967
+results/track_q_v3.md,frozen,,just track-q-v3 --preregistration ebbc69d --chc-commit a7bb967,a5ac3e8,0.23.0,float64,unknown,pre-registered in results/track_q_v3_preregistration.md; chc a7bb967
+results/track_q_v3_preregistration.md,frozen,,by hand,ebbc69d,none,none,none,

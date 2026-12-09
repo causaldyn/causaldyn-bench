@@ -1,5 +1,6 @@
 """Smoke tests for the five tracks (small budgets; full run_all is a deliberate heavier call)."""
 
+import numpy as np
 import pytest
 
 from causaldyn_bench.adaptive_cv import AdaptiveCVTask
@@ -23,8 +24,14 @@ def test_track_c_effect_ranks_causal_above_naive() -> None:
 
 def test_dynamics_tracks_run_on_a_small_budget() -> None:
     models = fit_dynamics_models(steps=50, n=400)
-    a_methods = {r.method for r in track_a_onestep(models)}
-    assert a_methods >= {"known-only", "hybrid-CHC", "dlm"}  # DLM baseline is always present
+    a_rows = {r.method: r for r in track_a_onestep(models)}
+    assert set(a_rows) >= {"known-only", "hybrid-CHC", "dlm"}  # DLM baseline is always present
+    # Track A scores on transitions the fit did not see, the fitted ones' score beside it.
+    fit, held_out = models["data"], models["held_out"]
+    assert fit["x"].shape == held_out["x"].shape and not np.allclose(fit["x"], held_out["x"])
+    for data, score in ((held_out, a_rows["dlm"].value), (fit, a_rows["dlm"].in_sample)):
+        pred = models["dlm"].predict(np.asarray(data["x"]), np.asarray(data["u"]))
+        assert score == float(np.sqrt(np.mean((pred - np.asarray(data["x_next"])) ** 2)))
     latencies = track_e_systems(models, steps=5)
     assert all(r.value > 0.0 for r in latencies)  # a positive solve time
 

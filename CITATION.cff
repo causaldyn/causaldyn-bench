@@ -26,8 +26,10 @@ abstract: >-
   evaluation and drift monitoring on Gymnasium plants, errors in the causal graph, and causal
   identification of the control channel on two external plants: a BOPTEST building emulator
   logged by a weather-compensated controller, and Gymnasium's Pendulum-v1, whose channel is known
-  exactly. Results are committed as tables. The leaderboard is one run at one seed, with no
-  interval on any row; several tracks' own reports give intervals over seeds or replicates.
+  exactly. Results are committed as tables. The leaderboard reads 20 seeds frozen and tagged
+  before the run (Track L its own ten) and gives each arm its mean with a 95% paired bootstrap
+  interval over seeds and its paired difference from the track's baseline; two single-instance
+  tracks print no interval. Several tracks' own reports give intervals over seeds or replicates.
 keywords:
   - benchmark
   - causal inference

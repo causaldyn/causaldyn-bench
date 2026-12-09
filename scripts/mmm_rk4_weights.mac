@@ -1,0 +1,40 @@
+/* Track M's audit is concave in the schedule: the coefficients of one RK4 step of the MMM plant,
+   the exact rationals tests/test_allocation.py holds causaldyn_bench.allocation's to.
+
+   Adstock a' = -theta a + u: each RK4 stage's adstock is ca_j a + cu_j u, and the step's
+   a_next = R a + S u. Sales s' = -decay (s - base) + F_j at stage j: the step is
+   s_next = rho s + sum_j w_j F_j + kappa decay base. Concavity needs every ca_j, cu_j, R, S and
+   w_j non-negative, which holds at theta dt in (0.25, 0.4, 0.7) and decay dt = 1/2. */
+
+ratprint: false$
+display2d: false$
+fails: 0$
+check(name, value) := if is(value) then print("PASS", name)
+    else (fails: fails + 1, print("FAIL", name))$
+
+/* a linear quantity as [coefficient on a, coefficient on u] */
+adstock(r, h) := block([k1, k2, k3, k4, s1, s2, s3, s4],
+    s1: [1, 0], k1: -r * s1 + [0, 1],
+    s2: s1 + h / 2 * k1, k2: -r * s2 + [0, 1],
+    s3: s1 + h / 2 * k2, k3: -r * s3 + [0, 1],
+    s4: s1 + h * k3, k4: -r * s4 + [0, 1],
+    [[s1, s2, s3, s4], s1 + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)])$
+
+/* sales as coefficients on [s, F1, F2, F3, F4, decay*base]; lambda = -decay */
+sales(l, h) := block([e, k1, k2, k3, k4],
+    e: makelist(makelist(if i = j then 1 else 0, j, 1, 6), i, 1, 6),
+    k1: l * e[1] + e[2] + e[6],
+    k2: l * (e[1] + h / 2 * k1) + e[3] + e[6],
+    k3: l * (e[1] + h / 2 * k2) + e[4] + e[6],
+    k4: l * (e[1] + h * k3) + e[5] + e[6],
+    e[1] + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4))$
+
+for r in [7/10, 2/5, 1/4] do block([got: adstock(r, 1)],
+    print("theta dt", r, "stages", got[1], "step", got[2]),
+    check(concat("non-negative at ", string(r)), every(lambda([c], c >= 0), flatten(got))))$
+
+one: sales(-1/2, 1)$
+print("sales step [rho, w1..w4, kappa]", one)$
+check("sales weights positive", every(lambda([c], c > 0), one))$
+
+if fails = 0 then print("ALL PASS") else print("FAILURES", fails)$

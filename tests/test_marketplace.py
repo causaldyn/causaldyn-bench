@@ -245,9 +245,8 @@ def test_the_ascents_end_where_the_committed_run_s_machine_class_ends_them(
     reports, other_kernels
 ) -> None:
     """On x86 without AVX-512 under the versions the runs were recorded under, equilibrium-CHC's
-    lift and regret read as committed too, and the leaderboard's Track H rows, measured in float32,
-    are market 0's regrets. Elsewhere the regrets' order and bounds hold (above), not their
-    digits."""
+    lift and regret read as committed too. Elsewhere the regrets' order and bounds hold (above),
+    not their digits."""
     x64 = _x64()
     committed = _committed(x64)
     for reason in (other_kernels, _other_versions(committed["chc"])):
@@ -256,18 +255,63 @@ def test_the_ascents_end_where_the_committed_run_s_machine_class_ends_them(
     markets = {m["seed"]: m["report"] for m in committed["markets"]}
     for seed in SEEDS:
         assert reports[seed] == pytest.approx(markets[seed], rel=0.0, abs=TO_THE_QUOTED_DIGIT)
-    if not x64:
-        rows = json.loads((ROOT / "results" / "leaderboard.json").read_text())
-        board = {r["method"]: r["value"] for r in rows if r["track"] == "H-marketplace"}
-        regrets = {name: reports[0][f"{key}_regret"] for name, key in PLANNERS.items()}
-        assert board == pytest.approx(regrets, rel=0.0, abs=TO_THE_QUOTED_DIGIT)
+
+
+def test_the_leaderboard_s_markets_read_as_its_own_release_scores_them(
+    reports, other_kernels
+) -> None:
+    """The leaderboard's Track H rows are its frozen seeds' markets, in float32, on the library
+    release its runs record: where this process runs that release on that machine class, each seed
+    both score reads the same regrets, and each row is the mean of its seeds."""
+    run = json.loads((ROOT / "results" / "leaderboard_runs" / "seed-1.json").read_text())
+    running = importlib.metadata.version("causal-hybrid-control")
+    for reason in (
+        other_kernels,
+        "x64 here; the board ran in float32" if _x64() else None,
+        None if running == run["chc"] else f"{running} is not the board's {run['chc']}",
+    ):
+        if reason is not None:
+            pytest.skip(reason)
+    rows = json.loads((ROOT / "results" / "leaderboard.json").read_text())
+    board = [r for r in rows if r["track"] == TRACK]
+    assert {r["method"] for r in board} == set(PLANNERS)
+    for row in board:
+        assert row["value"] == pytest.approx(np.mean(row["values"]), rel=1e-12)
+        for seed, value in zip(row["seeds"], row["values"], strict=True):
+            if seed in reports:
+                regret = reports[seed][f"{PLANNERS[row['method']]}_regret"]
+                assert value == pytest.approx(regret, rel=0.0, abs=TO_THE_QUOTED_DIGIT)
+
+
+def test_the_note_places_the_frozen_seeds_among_the_runs_markets() -> None:
+    note = leaderboard_note(ROOT / "results", range(1, 21))
+    assert note is not None
+    assert note.startswith("The markets are `SharedStateMarket(seed=s)` at the leaderboard's 20 ")
+    assert "20 of the 30 that `results/track_h_markets_v4.md` scores" in note
+    with pytest.raises(ValueError, match=r"seeds \[99\] are not among"):
+        leaderboard_note(ROOT / "results", (99,))
 
 
 def test_the_leaderboard_prints_the_note_its_runs_read() -> None:
-    """``--save`` writes the leaderboard's paragraph under Track H from the committed runs, so the
-    committed leaderboard carries the note they read, under the track's table."""
-    note = leaderboard_note(ROOT / "results")
+    """``render`` writes the leaderboard's paragraph under Track H from the committed runs, at the
+    frozen seeds, so the committed leaderboard carries the note they read, under the track's
+    table."""
+    seeds = json.loads((ROOT / "results" / "leaderboard_seeds.json").read_text())["seeds"]
+    note = leaderboard_note(ROOT / "results", seeds)
     assert note is not None
     board = (ROOT / "results" / "leaderboard.md").read_text()
     section = board.split(f"## {TRACK}", 1)[1].split("\n## ", 1)[0]
     assert note in section
+
+
+def test_the_note_names_the_version_the_runs_recorded(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The rows were scored by the per-seed runs, so the note names their recorded version, not
+    the one installed where it is rendered: CI installs causal-hybrid-control from its main."""
+    seeds = json.loads((ROOT / "results" / "leaderboard_seeds.json").read_text())["seeds"]
+    recorded = json.loads((ROOT / "results" / "leaderboard_runs" / "seed-1.json").read_text())[
+        "chc"
+    ]
+    monkeypatch.setattr(importlib.metadata, "version", lambda _name: "0.0.0")
+    note = leaderboard_note(ROOT / "results", seeds)
+    assert note is not None
+    assert f"the rows above rescore them on causal-hybrid-control {recorded}" in note

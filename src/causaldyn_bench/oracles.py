@@ -41,11 +41,12 @@ class Oracle:
 
 ORACLES: dict[str, Oracle] = {
     "A-onestep": Oracle(
-        "RMSE of the one-step map (x_t, u_t) -> x_(t+1), in-sample on the fitted transitions",
+        "RMSE of the one-step map (x_t, u_t) -> x_(t+1) on 2000 fresh transitions the fit did not "
+        "see, the in-sample RMSE beside it for one release",
         "exact",
         "the plant's own RK4 step",
         "bench",
-        1,
+        20,
         (
             (
                 "causaldyn_bench.tracks",
@@ -58,7 +59,7 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the plant's own rollout",
         "bench",
-        1,
+        20,
         (("causaldyn_bench.tracks", "truth = jax.vmap(lambda x0, u: rollout(plant, x0, u, DT))"),),
     ),
     "C-effect": Oracle(
@@ -66,26 +67,25 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the system's known `b_true`",
         "chc",
-        1,
+        20,
         (("causaldyn_bench.tracks", "b_true = system.b_true"),),
     ),
     "D-control": Oracle(
-        "closed-loop cost less the task oracle's, on pricing, inventory and support-shift",
-        "reference",
-        "pricing: the controllers' own one-step rule at the true effect, a heuristic reference "
-        "that two arms beat; inventory: the critical fractile of the true demand, scored on 5000 "
-        "common draws; support-shift: the planner's descent on the true plant, convex there",
+        "closed-loop cost less the task oracle's, on pricing (in expectation over noise paths), "
+        "inventory and support-shift",
+        "monte-carlo",
+        "pricing: the least expected cost of any policy that sees the state, the LQR policy's "
+        "Riccati value, checked in exact rationals; inventory: the critical fractile of the true "
+        "demand, scored on 5000 common draws; support-shift: the planner's descent on the true "
+        "plant, convex there",
         "chc",
-        1,
+        20,
         (
             (
-                "chc.research.benchmark",
-                "oracle_cost = self._closed_loop_cost(system, system.b_true",
+                "causaldyn_bench.pricing_oracle",
+                "def optimal_cost(task: PricingTask, system: ConfoundedLinearSystem) -> float:",
             ),
-            (
-                "chc.research.benchmark",
-                "is not the best policy: the rule ignores ``control_weight``",
-            ),
+            ("causaldyn_bench.tracks", "for name, regret in pricing_regrets(seed).items()"),
             (
                 "chc.research.benchmark",
                 "critical_ratio = self.stockout / (self.stockout + self.holding)",
@@ -95,39 +95,49 @@ ORACLES: dict[str, Oracle] = {
                 "its stationarity 8.4e-7 in float64, is the problem's minimum",
             ),
         ),
-        (("pricing", "reference"), ("inventory", "monte-carlo"), ("support-shift", "exact")),
+        (("pricing", "exact"), ("inventory", "monte-carlo"), ("support-shift", "exact")),
     ),
     "D-planner": Oracle(
         "realised cost on the true plant of each model-by-planner cell's plan, less the cheapest",
         "best-of-arms",
         "the cheapest cell's realised cost, so the best arm reads 0",
         "bench",
-        1,
+        20,
         (("causaldyn_bench.shooting", "best = min(realised.values())"),),
     ),
     "D-adaptive-cv": Oracle(
-        "weighted queue cost of each GPU split over the horizon, less the oracle plan's",
-        "self",
-        "the same MPC run for three times the steps, so CHC-MPC's reading holds by construction",
+        "weighted queue cost of each GPU split over the horizon, less the cheapest plan's",
+        "exact",
+        "the cheapest plan, the optimum of the mixed-integer programme that states the queue, "
+        "solved to a MIP gap of 0; its linear relaxation's bound printed beside",
         "bench",
         1,
-        (("causaldyn_bench.adaptive_cv", "self.plan_mpc(steps=mpc_steps * 3)"),),
+        (
+            (
+                "causaldyn_bench.adaptive_cv",
+                "oracle_cost = float(self._cost_of_open_loop(jnp.asarray(self.exact_plan()",
+            ),
+            ("causaldyn_bench.adaptive_cv", 'options={"mip_rel_gap": 0.0},'),
+        ),
     ),
     "D-interference": Oracle(
-        "completed rides of the oracle allocation less each arm's, under driver migration",
-        "self",
-        "the same bilevel ascent run for three times the steps, so equilibrium-CHC's reading "
-        "holds by construction",
+        "completed rides of the optimal allocation less each arm's, under driver migration",
+        "exact",
+        "the split that completes the most rides at equilibrium, found exactly with the vertex "
+        "that certifies it; the bench's own multi-start never passes it",
         "bench",
-        1,
-        (("causaldyn_bench.interference", "u_oracle = self.optimal_allocation(steps=steps * 3)"),),
+        20,
+        (
+            ("causaldyn_bench.interference", "u_oracle = jnp.asarray(self.oracle_allocation()"),
+            ("chc.games", "Exact where the objective is completed rides and the budget a lump"),
+        ),
     ),
     "H-marketplace": Oracle(
-        "completed rides of the optimal incentive split less each planner's, one market",
+        "completed rides of the optimal incentive split less each planner's, one market per seed",
         "exact",
         "the market's optimum at equilibrium, found exactly with the vertex that certifies it",
         "chc",
-        1,
+        20,
         (
             ("causaldyn_bench.marketplace", "oracle = market.value(market.oracle_allocation())"),
             ("chc.marketplace", "Paid as a lump sum it is exact"),
@@ -138,7 +148,7 @@ ORACLES: dict[str, Oracle] = {
         "none",
         "a cost level, not a regret: the track scores an assumed sensitivity",
         "chc",
-        1,
+        20,
         (("causaldyn_bench.sensitivity", 'METRIC = "worst-case closed-loop cost"'),),
     ),
     "F-structure": Oracle(
@@ -146,7 +156,7 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the VAR's known edge set",
         "bench",
-        1,
+        20,
         (("causaldyn_bench.structure", "_TRUE_EDGES = set(_COEF)"),),
     ),
     "F-payoff": Oracle(
@@ -154,7 +164,7 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the generator's effect, 1.0",
         "bench",
-        1,
+        20,
         (("causaldyn_bench.structure", "b_true = 1.0"),),
     ),
     "G-effect": Oracle(
@@ -162,7 +172,7 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the analytic response b a^(h-1)",
         "bench",
-        1,
+        20,
         (
             (
                 "causaldyn_bench.dynamic_effect",
@@ -175,7 +185,7 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the target itself, reached through the known kernel",
         "bench",
-        1,
+        20,
         (("causaldyn_bench.dynamic_effect", "achieved = _distributed_lag_state(_KERNEL, padded)"),),
     ),
     "K-delay": Oracle(
@@ -183,7 +193,7 @@ ORACLES: dict[str, Oracle] = {
         "exact",
         "the plant's delay, 1.0",
         "bench",
-        1,
+        20,
         (("causaldyn_bench.delay_identification", "_TAU_U = 1.0  # the incentive's delay"),),
     ),
     "K-payoff": Oracle(
@@ -192,35 +202,40 @@ ORACLES: dict[str, Oracle] = {
         "exact on a grid: the cheapest gain at the true delay on the 400-point grid every arm "
         "picks its gain from",
         "bench",
-        1,
+        20,
         (
             ("causaldyn_bench.delay_identification", 'gains["oracle"] = _best_gain(_TAU_U)'),
             ("causaldyn_bench.delay_identification", "grid = np.geomspace(0.05, 6.0, _GAIN_GRID)"),
         ),
     ),
     "N-fold-direct": Oracle(
-        "MSE of the direct coefficient relative to random-unit folds, 120 draws",
+        "MSE of the direct coefficient relative to random-unit folds, 120 draws per seed",
         "exact",
         "the generator's coefficient, 1.0",
         "chc",
-        120,
+        20,
         (("causaldyn_bench.fold_design", '_TRUE = {"direct": 1.0, "spillover": 0.6}'),),
     ),
     "N-fold-spillover": Oracle(
-        "MSE of the spillover coefficient relative to random-unit folds, 120 draws",
+        "MSE of the spillover coefficient relative to random-unit folds, 120 draws per seed",
         "exact",
         "the generator's coefficient, 0.6",
         "chc",
-        120,
+        20,
         (("causaldyn_bench.fold_design", '_TRUE = {"direct": 1.0, "spillover": 0.6}'),),
     ),
     "M-allocation": Oracle(
-        "lift over doing nothing at matched budget, audited on the true plant",
-        "none",
-        "a lift, not a regret: no optimum is computed",
+        "summed sales of the best schedule at the arm's own total spend less the arm's, audited "
+        "on the true plant",
+        "exact",
+        "the best schedule in the box at that spend, certified by its Frank-Wolfe gap: the "
+        "audited sales are concave in the schedule",
         "chc",
-        1,
-        (("causaldyn_bench.allocation", 'TrackResult("M-allocation", method, "lift"'),),
+        20,
+        (
+            ("causaldyn_bench.allocation", "def best_schedule(audit: MixAudit, total: float)"),
+            ("causaldyn_bench.allocation", 'TrackResult("M-allocation", method, "regret", regret)'),
+        ),
     ),
     **{
         f"L-dcbo-{scm}": Oracle(
@@ -330,18 +345,23 @@ def oracle_line(track: str) -> str:
     )
 
 
-def check_regret(track: str, method: str, metric: str, value: float) -> None:
+def check_regret(
+    track: str, method: str, metric: str, value: float, tolerance: float = 0.0
+) -> None:
     """Refuse a negative regret where the oracle bounds the scored sample itself: below an
     ``exact``, ``independent``, ``best-of-arms`` or ``self`` oracle the oracle or the score is
     broken. A ``reference`` may be beaten, and a ``monte-carlo`` oracle is optimal in expectation,
-    so an arm can beat it on the finite draws it is scored on.
+    so an arm can beat it on the finite draws it is scored on. ``tolerance`` is the rounding of
+    the two values the regret differences: an arm that reaches the oracle's plan can read a few
+    ulps below it.
 
     Raises:
-        ValueError: ``value`` is a negative regret against an oracle that bounds the sample.
+        ValueError: ``value`` is a negative regret, past ``tolerance``, against an oracle that
+            bounds the sample.
     """
     if (
         "regret" in metric
-        and value < 0.0
+        and value < -tolerance
         and oracle_of(track, method) not in ("reference", "monte-carlo")
     ):
         cls = oracle_of(track, method)
