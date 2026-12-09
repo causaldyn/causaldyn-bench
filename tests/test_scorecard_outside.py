@@ -18,7 +18,7 @@ from causaldyn_bench.lift_calibration import STARTS
 from causaldyn_bench.mmm_decision import PLANNED, Quarter
 from causaldyn_bench.scorecard.outside import OUTSIDE, SIDES, WIDENED, Replaced
 from causaldyn_bench.scorecard.track_m2 import TRACK_M2
-from causaldyn_bench.scorecard.truth import GAP, _gridded, cells, oracle, worth
+from causaldyn_bench.scorecard.truth import GAP, _gridded, cells, oracle, shadow_price, worth
 
 TANH = CURVES["tanh"]
 
@@ -224,3 +224,47 @@ def test_the_label_says_saturation_tests_the_widened_box_and_the_others_the_rang
     assert "so that environment tests the widened box, not a truth outside the range" in first
     assert all(name in first for name in SIDES)
     assert all(label.endswith(".") for label in OUTSIDE.labels)
+
+
+def test_the_price_is_the_smooth_cells_slope_and_lies_in_each_kinked_cells_slopes():
+    """On cliff world 320000 the best plan holds two cells on a kink of their cliff and one inside
+    its range; the price is that one's slope, inside the other two's slopes from either side, in
+    any order of the cells; with the smooth cell held at its bound, the middle of those slopes'
+    intersection; and a plan whose smooth cell's slope leaves it is refused."""
+    truth = OUTSIDE.truth(OUTSIDE.world("cliff", 320000))
+    quarter, best = truth.quarter, truth.best
+    kinked = [
+        c
+        for c, (cell, w) in enumerate(zip(truth.cells, best.weekly, strict=True))
+        if np.any(np.abs(cell.kinks(quarter.lower[c], quarter.upper[c]) - w) <= 1e-9 * w)
+    ]
+    assert kinked == [0, 2]
+    sides = [
+        (
+            truth.cells[c].slope(best.weekly[c] * (1 + 1e-8)),
+            truth.cells[c].slope(best.weekly[c] * (1 - 1e-8)),
+        )
+        for c in kinked
+    ]
+    smooth = truth.cells[1].slope(best.weekly[1]) / PLANNED
+    assert best.price == pytest.approx(smooth, rel=1e-12, abs=0.0)
+    assert all(right / PLANNED < best.price < left / PLANNED for right, left in sides)
+    order = [2, 0, 1]
+    permuted = dataclasses.replace(
+        quarter,
+        lower=quarter.lower[order],
+        upper=quarter.upper[order],
+        status_quo=quarter.status_quo[order],
+        history=quarter.history[:, order],
+    )
+    assert oracle([truth.cells[i] for i in order], permuted).price == best.price
+    pinned = quarter.lower.copy(), quarter.upper.copy()
+    pinned[0][1] = pinned[1][1] = best.weekly[1]
+    held = dataclasses.replace(quarter, lower=pinned[0], upper=pinned[1])
+    middle = (max(r for r, _ in sides) + min(left for _, left in sides)) / 2 / PLANNED
+    # each side read 1e-8 off the kink here, 2e-9 off by shadow_price: the slopes differ by that
+    assert shadow_price(truth.cells, held, best.weekly) == pytest.approx(middle, rel=1e-7, abs=0.0)
+    steep = best.weekly.copy()
+    steep[1] *= 0.5
+    with pytest.raises(RuntimeError, match="not a best plan"):
+        shadow_price(truth.cells, quarter, steep)
