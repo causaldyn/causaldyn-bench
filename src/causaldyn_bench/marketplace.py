@@ -450,9 +450,32 @@ def _markdown(result: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def leaderboard_note(results: Path = Path("results")) -> str | None:
-    """The leaderboard's paragraph under Track H: where its one market, seed 0 in float32, sits
-    among the committed runs' markets. ``None`` when a run is not there to read."""
+def _leaderboard_chc(results: Path, seeds: Sequence[int]) -> str | None:
+    """The causal-hybrid-control version the leaderboard's per-seed runs scored ``seeds`` on, as
+    their files record it; ``None`` when a seed's run is not there to read.
+
+    Raises:
+        ValueError: the runs record more than one version.
+    """
+    paths = [results / "leaderboard_runs" / f"seed-{seed}.json" for seed in seeds]
+    if not all(path.exists() for path in paths):
+        return None
+    versions = sorted({json.loads(path.read_text())["chc"] for path in paths})
+    if len(versions) != 1:
+        msg = f"the leaderboard's runs scored on causal-hybrid-control {versions}, not one version"
+        raise ValueError(msg)
+    return versions[0]
+
+
+def leaderboard_note(results: Path = Path("results"), seeds: Sequence[int] = (0,)) -> str | None:
+    """The leaderboard's paragraph under Track H: where its markets, ``seeds`` in float32, sit
+    among the committed runs' markets. ``None`` when a run is not there to read. The version the
+    rows rescore the markets on is the one the per-seed runs record, not the one installed.
+
+    Raises:
+        ValueError: a seed is not among the float32 run's markets, or the per-seed runs record
+            more than one causal-hybrid-control version.
+    """
     paths = [results / f"{NAMES[x64]}.json" for x64 in (False, True)]
     if not all(path.exists() for path in paths):
         return None
@@ -461,13 +484,33 @@ def leaderboard_note(results: Path = Path("results")) -> str | None:
     regrets = {
         key: [m["report"][f"{key}_regret"] for m in run["markets"]] for key in PLANNERS.values()
     }
-    seed0 = next(i for i, m in enumerate(run["markets"]) if m["seed"] == 0)
-    largest = all(regrets[key][seed0] == max(regrets[key]) for key in ("naive", "predictive"))
-    where = (
-        ", and the one of them on which both SUTVA planners leave their largest regret"
-        if largest
-        else ""
-    )
+    scored = [m["seed"] for m in run["markets"]]
+    missing = sorted(set(seeds) - set(scored))
+    if missing:
+        msg = f"seeds {missing} are not among the markets of results/{NAMES[False]}.json"
+        raise ValueError(msg)
+    if len(seeds) == 1:
+        one = scored.index(seeds[0])
+        largest = all(regrets[key][one] == max(regrets[key]) for key in ("naive", "predictive"))
+        where = (
+            ", and the one of them on which both SUTVA planners leave their largest regret"
+            if largest
+            else ""
+        )
+        markets = f"The market is `SharedStateMarket(seed={seeds[0]})`, one of the {n}"
+    else:
+        rescored = _leaderboard_chc(results, seeds)
+        if rescored is None:
+            return None
+        where = (
+            ". **Not fresh:** that report published these markets before the leaderboard's seeds "
+            f"were frozen, scored on causal-hybrid-control {run['chc']}; the rows above rescore "
+            f"them on causal-hybrid-control {rescored}"
+        )
+        markets = (
+            f"The markets are `SharedStateMarket(seed=s)` at the leaderboard's {len(seeds)} seeds, "
+            f"{len(seeds)} of the {n}"
+        )
 
     def on(counts: dict[str, int], key: str = "chc") -> str:
         least = counts[f"{key}_least_regret"]
@@ -485,7 +528,7 @@ def leaderboard_note(results: Path = Path("results")) -> str | None:
         for name, key in reversed(PLANNERS.items())
     )
     return (
-        f"The market is `SharedStateMarket(seed=0)`, one of the {n} that "
+        f"{markets} that "
         f"`results/{NAMES[False]}.md` scores in float32 (`just track-h`){where}. Over the {n}, "
         f"{both(run['counts'])}; the regrets run {spans}. On {run_x64['counts']['markets']} "
         f"markets drawn under `JAX_ENABLE_X64=1` (`results/{NAMES[True]}.md`) "

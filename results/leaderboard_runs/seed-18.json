@@ -1,0 +1,656 @@
+{
+  "seed": 18,
+  "seconds": 108.32836204399064,
+  "chc": "1.6.0",
+  "x64": false,
+  "rows": [
+    {
+      "seed": 18,
+      "track": "A-onestep",
+      "method": "known-only",
+      "metric": "rmse",
+      "value": 0.06810154315803361,
+      "lower_is_better": true,
+      "in_sample": 0.062245566321281906
+    },
+    {
+      "seed": 18,
+      "track": "A-onestep",
+      "method": "hybrid-CHC",
+      "metric": "rmse",
+      "value": 0.0018258176356581975,
+      "lower_is_better": true,
+      "in_sample": 0.00044039417670971347
+    },
+    {
+      "seed": 18,
+      "track": "A-onestep",
+      "method": "dlm",
+      "metric": "rmse",
+      "value": 0.04184330364938561,
+      "lower_is_better": true,
+      "in_sample": 0.03858404891833144
+    },
+    {
+      "seed": 18,
+      "track": "A-onestep",
+      "method": "tree-surrogate",
+      "metric": "rmse",
+      "value": 0.06598746745339217,
+      "lower_is_better": true,
+      "in_sample": 0.026926149180719873
+    },
+    {
+      "seed": 18,
+      "track": "B-rollout",
+      "method": "known-only",
+      "metric": "rmse",
+      "value": 0.25934889912605286,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "B-rollout",
+      "method": "hybrid-CHC",
+      "metric": "rmse",
+      "value": 0.004476318135857582,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "B-rollout",
+      "method": "dlm",
+      "metric": "rmse",
+      "value": 0.29153297789238847,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "B-rollout",
+      "method": "tree-surrogate",
+      "metric": "rmse",
+      "value": 0.10740409235021822,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "C-effect",
+      "method": "naive",
+      "metric": "ate_error",
+      "value": 1.197955697774887,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "C-effect",
+      "method": "backdoor-CHC",
+      "metric": "ate_error",
+      "value": 0.0011219978332519531,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "C-effect",
+      "method": "double-ml-CHC",
+      "metric": "ate_error",
+      "value": 0.001165628433227539,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "pricing/oracle",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "pricing/causal-CHC",
+      "metric": "regret",
+      "value": -0.0006699562072753906,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "pricing/predictive-omitted",
+      "metric": "regret",
+      "value": 13800.405248641968,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "pricing/predictive-all",
+      "metric": "regret",
+      "value": -0.0006718635559082031,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "inventory/oracle",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "inventory/causal-CHC",
+      "metric": "regret",
+      "value": 3.5881996154785156e-05,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "inventory/predictive-omitted",
+      "metric": "regret",
+      "value": 1.088970422744751,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "inventory/predictive-all",
+      "metric": "regret",
+      "value": 3.600120544433594e-05,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "support-shift/oracle",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "support-shift/pessimistic",
+      "metric": "regret",
+      "value": 2.3366012573242188,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-control",
+      "method": "support-shift/greedy",
+      "metric": "regret",
+      "value": 7.420591354370117,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-planner",
+      "method": "plant/gradient",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-planner",
+      "method": "plant/cem",
+      "metric": "regret",
+      "value": 5.7220458984375e-06,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-planner",
+      "method": "hybrid/cem",
+      "metric": "regret",
+      "value": 0.0009336471557617188,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-planner",
+      "method": "hybrid/gradient",
+      "metric": "regret",
+      "value": 0.0010166168212890625,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-planner",
+      "method": "known_only/gradient",
+      "metric": "regret",
+      "value": 1.7167577743530273,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-planner",
+      "method": "known_only/cem",
+      "metric": "regret",
+      "value": 1.7182950973510742,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-interference",
+      "method": "no-incentive",
+      "metric": "regret",
+      "value": 1.6784400939941406,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-interference",
+      "method": "naive-uplift",
+      "metric": "regret",
+      "value": 0.642848014831543,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "D-interference",
+      "method": "equilibrium-CHC",
+      "metric": "regret",
+      "value": 0.536919116973877,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "H-marketplace",
+      "method": "predictive-MOPO",
+      "metric": "regret",
+      "value": 2.2577590942382812,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "H-marketplace",
+      "method": "naive-causal",
+      "metric": "regret",
+      "value": 0.6748142242431641,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "H-marketplace",
+      "method": "equilibrium-CHC",
+      "metric": "regret",
+      "value": 0.07609272003173828,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "H-marketplace",
+      "method": "equilibrium-CHC expected",
+      "metric": "regret",
+      "value": 0.07609367370605469,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "I-sensitivity",
+      "method": "certainty-equivalence",
+      "metric": "worst-case closed-loop cost",
+      "value": 18.831768303892968,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "I-sensitivity",
+      "method": "robust-CHC (Gamma=1.3, under)",
+      "metric": "worst-case closed-loop cost",
+      "value": 14.634625827828787,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "I-sensitivity",
+      "method": "robust-CHC (Gamma=2.5)",
+      "metric": "worst-case closed-loop cost",
+      "value": 4.837563007765645,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "I-sensitivity",
+      "method": "robust-CHC (Gamma=6.0, over)",
+      "metric": "worst-case closed-loop cost",
+      "value": 6.683900347739873,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "F-structure",
+      "method": "naive-correlation",
+      "metric": "edge_f1",
+      "value": 0.3181818181818182,
+      "lower_is_better": false,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "F-structure",
+      "method": "chc-discovery",
+      "metric": "edge_f1",
+      "value": 0.9333333333333333,
+      "lower_is_better": false,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "F-payoff",
+      "method": "naive-unadjusted",
+      "metric": "ate_error",
+      "value": 1.2301544845104218,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "F-payoff",
+      "method": "chc-discovery-adjusted",
+      "metric": "ate_error",
+      "value": 0.0013020634651184082,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "G-effect",
+      "method": "naive-static",
+      "metric": "irf_error",
+      "value": 0.6,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "G-effect",
+      "method": "local-projections",
+      "metric": "irf_error",
+      "value": 0.01922048687934874,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "G-effect",
+      "method": "structured-toeplitz",
+      "metric": "irf_error",
+      "value": 0.023236289546269884,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "G-payoff",
+      "method": "one-step",
+      "metric": "track_error",
+      "value": 0.996069066408031,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "G-payoff",
+      "method": "chc-irf",
+      "metric": "track_error",
+      "value": 0.011995693822915654,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-delay",
+      "method": "cross-correlation",
+      "metric": "|tau_hat - tau|",
+      "value": 0.4,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-delay",
+      "method": "local-projection",
+      "metric": "|tau_hat - tau|",
+      "value": 0.4,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-delay",
+      "method": "adjusted-LP",
+      "metric": "|tau_hat - tau|",
+      "value": 0.10000000000000009,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-delay",
+      "method": "adjusted-LP-refined",
+      "metric": "|tau_hat - tau|",
+      "value": 0.030454454938809494,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-payoff",
+      "method": "cross-correlation",
+      "metric": "closed-loop regret",
+      "value": 0.6768387795036467,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-payoff",
+      "method": "local-projection",
+      "metric": "closed-loop regret",
+      "value": 0.6768387795036467,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-payoff",
+      "method": "adjusted-LP",
+      "metric": "closed-loop regret",
+      "value": 0.01620990351881113,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-payoff",
+      "method": "adjusted-LP-refined",
+      "metric": "closed-loop regret",
+      "value": 0.0014450446161307084,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-payoff",
+      "method": "delay-blind",
+      "metric": "closed-loop regret",
+      "value": 18953.50456987513,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "K-payoff",
+      "method": "oracle",
+      "metric": "closed-loop regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-direct",
+      "method": "random rows",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 0.8616233464908263,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-spillover",
+      "method": "random rows",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 0.8906939198575679,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-direct",
+      "method": "random units",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 1.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-spillover",
+      "method": "random units",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 1.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-direct",
+      "method": "contiguous folds",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 1.2561870435353313,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-spillover",
+      "method": "contiguous folds",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 1.089632113549573,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-direct",
+      "method": "neighbour exclusion",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 1.6631516494454621,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-spillover",
+      "method": "neighbour exclusion",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 1.2713587810734523,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-direct",
+      "method": "designed folds (chc)",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 0.8829458957856806,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "N-fold-spillover",
+      "method": "designed folds (chc)",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "value": 0.9481451349405486,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "M-allocation",
+      "method": "CHC-adjusted",
+      "metric": "lift",
+      "value": 49.21904373168945,
+      "lower_is_better": false,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "M-allocation",
+      "method": "myopic-greedy",
+      "metric": "lift",
+      "value": 48.52741622924805,
+      "lower_is_better": false,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "M-allocation",
+      "method": "equal-split",
+      "metric": "lift",
+      "value": 46.30942916870117,
+      "lower_is_better": false,
+      "in_sample": null
+    },
+    {
+      "seed": 18,
+      "track": "M-allocation",
+      "method": "naive-MMM",
+      "metric": "lift",
+      "value": 36.67631149291992,
+      "lower_is_better": false,
+      "in_sample": null
+    }
+  ]
+}

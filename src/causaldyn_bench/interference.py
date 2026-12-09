@@ -114,6 +114,7 @@ def interference_report(steps: int = 400) -> dict[str, float]:
     }
 
 
-def track_interference(steps: int = 400) -> list[TrackResult]:
-    """Track-D task: zone-incentive allocation under driver migration (naive vs equilibrium)."""
-    return ZoneIncentiveGame().run(steps=steps)
+def track_interference(steps: int = 400, seed: int = 0) -> list[TrackResult]:
+    """Track-D task: zone-incentive allocation under driver migration (naive vs equilibrium), on
+    the zones' demand and attractiveness drawn at ``seed``."""
+    return ZoneIncentiveGame(seed=seed).run(steps=steps)

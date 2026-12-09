@@ -164,6 +164,21 @@ track-h:
     uv run python -u -m causaldyn_bench.marketplace --out results
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.marketplace --out results
 
+# The frozen-seed leaderboard -> results/leaderboard.{md,json}. Each seed of
+# results/leaderboard_seeds.json runs in a process of its own into
+# results/leaderboard_runs/seed-<s>.json, so a killed run loses one seed; `leaderboard-once` runs
+# Track L on its own ten seeds and the adaptive-CV task, which draws nothing; `leaderboard-render`
+# reads them all and Track E's latencies from results/leaderboard_seed0.json. Float32, the
+# precision the snapshot has always run at; the `trees` extra, or Track B's baseline is missing.
+leaderboard-seed seed:
+    uv run python -u -m causaldyn_bench.leaderboard seed {{seed}}
+
+leaderboard-once:
+    uv run python -u -m causaldyn_bench.leaderboard once
+
+leaderboard-render:
+    uv run python -u -m causaldyn_bench.leaderboard render
+
 # Track L against DCBO -> results/track_l.{md,json}. Minutes: sixty prescribe fits and the scoring.
 # At 64-bit, because the fit is load-bearing. The DCBO arms are read from results/track_l_dcbo.json,
 # which scripts/dcbo_reference.py writes in an isolated environment (its docstring has the setup),

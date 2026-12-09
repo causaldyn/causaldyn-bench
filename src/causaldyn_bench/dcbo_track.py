@@ -292,20 +292,36 @@ def run_arms(
     return {arm: tuple(series) for arm, series in runs.items()}
 
 
-def track_dcbo(seeds: Sequence[int] = SEEDS, reference: Path = REFERENCE) -> list[TrackResult]:
-    """Mean total regret over ``seeds`` for each method, one board per SCM.
+def track_dcbo_by_seed(
+    seeds: Sequence[int] = SEEDS, reference: Path = REFERENCE
+) -> list[tuple[int, TrackResult]]:
+    """Each method's total regret at each of ``seeds``, one board per SCM, with its seed.
 
     At whatever precision the process runs. The committed report is 64-bit (``just track-l``), and
     the CHC fit moves with the precision, so a float32 row need not match it.
     """
     loaded = load_reference(reference)
-    out: list[TrackResult] = []
+    out: list[tuple[int, TrackResult]] = []
     for scm in SCMS:
         runs = run_arms(scm, seeds, loaded)
         for arm in (*METHODS, CHC):
-            total = float(np.mean([sum(r.regret) for r in runs[arm]]))
-            out.append(TrackResult(f"L-dcbo-{scm.name}", arm, "regret", total))
+            out += [
+                (seed, TrackResult(f"L-dcbo-{scm.name}", arm, "regret", float(sum(run.regret))))
+                for seed, run in zip(seeds, runs[arm], strict=True)
+            ]
     return out
+
+
+def track_dcbo(seeds: Sequence[int] = SEEDS, reference: Path = REFERENCE) -> list[TrackResult]:
+    """Mean total regret over ``seeds`` for each method, one board per SCM
+    (:func:`track_dcbo_by_seed`)."""
+    totals: dict[tuple[str, str], list[float]] = {}
+    for _, r in track_dcbo_by_seed(seeds, reference):
+        totals.setdefault((r.track, r.method), []).append(r.value)
+    return [
+        TrackResult(track, method, "regret", float(np.mean(values)))
+        for (track, method), values in totals.items()
+    ]
 
 
 def leaderboard_notes(results: Path = Path("results")) -> dict[str, str]:

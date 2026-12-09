@@ -31,6 +31,11 @@ from causaldyn_bench.baselines import LinearFitDynamics
 
 DT = 0.05
 
+# Scoring draws whose API takes an integer seed read stream ``EVAL_STREAM + seed``: the obvious
+# ``seed + 1`` is the next seed's fitting stream, which would tie one seed's score to the next
+# seed's fit and break the independence a bootstrap over seeds assumes.
+EVAL_STREAM = 1_000_000
+
 
 @dataclass(frozen=True)
 class TrackResult:
@@ -41,6 +46,7 @@ class TrackResult:
     metric: str
     value: float
     lower_is_better: bool = True
+    in_sample: float | None = None  # Track A only: the same score on the fitted transitions
 
 
 class _Cubic(eqx.Module):
@@ -52,15 +58,25 @@ class _Cubic(eqx.Module):
         return jnp.array([0.0, -self.beta * x[0] ** 3])
 
 
-def fit_dynamics_models(seed: int = 0, steps: int = 1500, n: int = 2000) -> dict[str, Any]:
-    """Fit the shared dynamics competitors once (Tracks A/B/E reuse them)."""
-    known = DampedOscillator(omega=1.0, zeta=0.1)
-    plant = HybridDynamics(known=known, residual=_Cubic(beta=0.5))
-    k_x, k_u = jax.random.split(jax.random.key(seed))
+def _transitions(plant: HybridDynamics, key: jax.Array, n: int) -> dict[str, jax.Array]:
+    """``n`` one-step transitions of ``plant`` from standard-normal states and actions of scale
+    0.5, drawn from ``key``."""
+    k_x, k_u = jax.random.split(key)
     xs = jax.random.normal(k_x, (n, 2))
     us = 0.5 * jax.random.normal(k_u, (n, 1))
     x_next = jax.vmap(lambda x, u: rk4_step(plant, 0.0, x, u, DT))(xs, us)
-    data = {"x": xs, "u": us, "x_next": x_next}
+    return {"x": xs, "u": us, "x_next": x_next}
+
+
+def fit_dynamics_models(seed: int = 0, steps: int = 1500, n: int = 2000) -> dict[str, Any]:
+    """Fit the shared dynamics competitors once (Tracks A/B/E reuse them), and draw ``n`` fresh
+    transitions of the same law from ``fold_in(key(seed), 1)``, a stream the fit does not read,
+    for Track A's held-out score."""
+    known = DampedOscillator(omega=1.0, zeta=0.1)
+    plant = HybridDynamics(known=known, residual=_Cubic(beta=0.5))
+    data = _transitions(plant, jax.random.key(seed), n)
+    held_out = _transitions(plant, jax.random.fold_in(jax.random.key(seed), 1), n)
+    xs, us, x_next = data["x"], data["u"], data["x_next"]
 
     known_only = HybridDynamics(known=known, residual=ZeroResidual(2))
     hybrid, _ = fit_residual(
@@ -84,45 +100,48 @@ def fit_dynamics_models(seed: int = 0, steps: int = 1500, n: int = 2000) -> dict
         "dlm": dlm,
         "tree": tree,
         "data": data,
+        "held_out": held_out,
     }
 
 
 def track_a_onestep(models: dict[str, Any]) -> list[TrackResult]:
-    """A: one-step prediction RMSE, in-sample: every fitted model is scored on the transitions
-    :func:`fit_dynamics_models` fitted it to, so the score reads fit, not prediction on new
-    states."""
-    in_sample = models["data"]
-    xs, us, x_next = in_sample["x"], in_sample["u"], in_sample["x_next"]
-    out = [
-        TrackResult(
-            "A-onestep",
-            "known-only",
-            "rmse",
-            float(one_step_mse(models["known_only"], xs, us, x_next, DT)) ** 0.5,
-        ),
-        TrackResult(
-            "A-onestep",
-            "hybrid-CHC",
-            "rmse",
-            float(one_step_mse(models["hybrid"], xs, us, x_next, DT)) ** 0.5,
-        ),
-    ]
-    dlm_pred = models["dlm"].predict(np.asarray(xs), np.asarray(us))
-    dlm_rmse = float(np.sqrt(np.mean((dlm_pred - np.asarray(x_next)) ** 2)))
-    out.append(TrackResult("A-onestep", "dlm", "rmse", dlm_rmse))
+    """A: one-step prediction RMSE on the held-out transitions of :func:`fit_dynamics_models`,
+    which no model was fitted to, with the in-sample RMSE on the fitted transitions beside it: the
+    track scored fit alone until the held-out score replaced it, and both are printed for a
+    release."""
+
+    def rmse(name: str, data: dict[str, jax.Array]) -> float:
+        xs, us, x_next = data["x"], data["u"], data["x_next"]
+        if name in ("known_only", "hybrid"):
+            return float(one_step_mse(models[name], xs, us, x_next, DT)) ** 0.5
+        pred = models[name].predict(np.asarray(xs), np.asarray(us))
+        return float(np.sqrt(np.mean((pred - np.asarray(x_next)) ** 2)))
+
+    names = {"known_only": "known-only", "hybrid": "hybrid-CHC", "dlm": "dlm"}
     if models["tree"] is not None:
-        pred = models["tree"].predict(np.asarray(xs), np.asarray(us))
-        rmse = float(np.sqrt(np.mean((pred - np.asarray(x_next)) ** 2)))
-        out.append(TrackResult("A-onestep", "tree-surrogate", "rmse", rmse))
-    return out
+        names["tree"] = "tree-surrogate"
+    return [
+        TrackResult(
+            "A-onestep",
+            method,
+            "rmse",
+            rmse(name, models["held_out"]),
+            in_sample=rmse(name, models["data"]),
+        )
+        for name, method in names.items()
+    ]
 
 
 def track_b_rollout(
-    models: dict[str, Any], seed: int = 1, horizon: int = 40, n_eval: int = 40
+    models: dict[str, Any], seed: int = 0, horizon: int = 40, n_eval: int = 40
 ) -> list[TrackResult]:
-    """B: long-horizon rollout RMSE. Known physics anchors the hybrid over the horizon."""
+    """B: long-horizon rollout RMSE. Known physics anchors the hybrid over the horizon.
+
+    The starts and action sequences are drawn from ``fold_in(key(seed), 2)``, a stream neither
+    the fit of ``seed`` nor Track A's held-out draw reads.
+    """
     plant = models["plant"]
-    k0, k1 = jax.random.split(jax.random.key(seed))
+    k0, k1 = jax.random.split(jax.random.fold_in(jax.random.key(seed), 2))
     x0s = 0.8 * jax.random.normal(k0, (n_eval, 2))
     u_seq = 0.3 * jax.random.normal(k1, (n_eval, horizon, 1))
     truth = jax.vmap(lambda x0, u: rollout(plant, x0, u, DT))(x0s, u_seq)
@@ -184,17 +203,22 @@ def track_c_effect(seed: int = 0, n: int = 20_000) -> list[TrackResult]:
     ]
 
 
-def track_d_control() -> list[TrackResult]:
-    """D: closed-loop regret vs oracle across the CHC benchmark tasks. The decision track."""
-    out = []
-    for task_name, task in (
-        ("pricing", PricingTask()),
-        ("inventory", InventoryTask()),
-        ("support-shift", SupportShiftTask()),
-    ):
-        for r in task.run():
-            out.append(TrackResult("D-control", f"{task_name}/{r.controller}", "regret", r.regret))
-    return out
+def track_d_control(seed: int = 0) -> list[TrackResult]:
+    """D: closed-loop regret vs oracle across the CHC benchmark tasks. The decision track.
+
+    Each task fits on the log drawn at ``seed``; pricing and inventory score on the draw at
+    ``EVAL_STREAM + seed``.
+    """
+    results = {
+        "pricing": PricingTask().run(seed_data=seed, seed_eval=EVAL_STREAM + seed),
+        "inventory": InventoryTask().run(seed_data=seed, seed_eval=EVAL_STREAM + seed),
+        "support-shift": SupportShiftTask().run(seed_data=seed),
+    }
+    return [
+        TrackResult("D-control", f"{task_name}/{r.controller}", "regret", r.regret)
+        for task_name, runs in results.items()
+        for r in runs
+    ]
 
 
 def track_e_systems(

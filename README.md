@@ -14,7 +14,7 @@ closed-loop decision. Built on
 
 | track | question | metric | expected winner |
 |---|---|---|---|
-| **A** one-step | `x_t, u_t → x_{t+1}` | in-sample RMSE | *none stated* — the score reads fit on the transitions each model was fitted to (below) |
+| **A** one-step | `x_t, u_t → x_{t+1}` | RMSE on fresh transitions, in-sample beside it for this release | *none stated* — held out, the DLM beats the tree that led in-sample (below) |
 | **B** rollout | `x_t, u_{t:t+H} → x_{t+1:t+H}` | rollout RMSE | hybrid (physics anchors the horizon) |
 | **C** counterfactual | `x_{t+1}(do(u))` under confounding | \|effect − truth\| | causal / Double ML |
 | **D** control | `u_t = π(x_t)` under constraints | regret vs oracle | causal hybrid controller |
@@ -74,8 +74,9 @@ float32 market 18 its ascent stopped short on the equilibrium it fitted (9.83 ag
 fit reads at the oracle's allocation) and won 0.735 of the lift, below the naive-causal plan's
 0.805; it now wins 0.978 there, as the expected planner does. The expected planner's plans moved by
 at most 2e-4 rides, since the library's 1.3.0 reads the drivers' Jacobians at the best response's
-shares. The leaderboard's market reads 0.1020 and 0.1029 for the two, where version 3 read 0.1015
-and 0.1031. Version 3 is reproducible from this repository at `f386767` with the library at
+shares. The leaderboard's seed-0 market read 0.1020 and 0.1029 for the two, where version 3 read 0.1015
+and 0.1031; the frozen leaderboard rescores seeds 1-20 of these markets, which are therefore not
+fresh, on causal-hybrid-control 1.6.0 (`results/leaderboard.md`). Version 3 is reproducible from this repository at `f386767` with the library at
 `v0.23.0` beside it. Version 2, `results/track_h_markets_v2.md` and
 `results/track_h_markets_v2_x64.md`, scored the three other planners on causal-hybrid-control 0.22.0;
 every reading it shares with version 3 is identical. It is reproducible from this repository at
@@ -265,14 +266,16 @@ blocks) and **+66%** (Emmenegger-style neighbour exclusion). One number explains
 fraction of edges left inside a fold: `0.50` designed, `0.46` random units, `0.83` contiguous.
 
 <!-- record:track-n -->
-The leaderboard (`results/leaderboard.md`, 120 draws at `g = 2`, no interval) ranks `random rows`
-first on both coefficients, `0.8396` direct and `0.9232` spillover, and puts the designed split at
-`0.8832` and `1.0034` against random units' `1.0000`.
+The leaderboard (`results/leaderboard.md`, 120 draws per seed at `g = 2`, 20 frozen seeds) ranks
+`random rows` first on both coefficients, `0.8800 [0.8395, 0.9207]` direct and
+`0.9330 [0.9147, 0.9505]` spillover, and puts the designed split at `0.9295 [0.8849, 0.9767]` and
+`0.9895 [0.9655, 1.0141]` against random units' `1.0000`. Designed less random units, seed by seed:
+`−0.0705 [−0.1151, −0.0233]` direct, ahead, and `−0.0105 [−0.0345, 0.0141]` spillover, a tie.
 <!-- /record:track-n -->
 
-Those rows are a tie, not an ordering. The module says so of its own board: 120 draws "does NOT
-resolve designed against random units", and "those two rows should be read as the tie the module
-docstring reports, not as an ordering" (`causaldyn_bench.fold_design.track_fold_design`). Nor is
+At one seed those rows were a tie, as the module says of its own 120 draws: they do "NOT resolve
+designed against random units" (`causaldyn_bench.fold_design.track_fold_design`). Twenty seeds
+resolve the direct coefficient for the designed split and leave spillover a tie. Nor is
 fold design worth doing everywhere: of the three topologies the law forecasts, on two the module's
 honest answer is "it is not" (`causaldyn_bench.fold_design`).
 
@@ -419,7 +422,8 @@ on the *confounder's* lag: the estimate is wrong about **when**, not about how m
 The three tiers are the result. Ignoring the delay diverges (regret `18953`, gain `3.10` = 1.97× past
 `π/2`); estimating it *badly* still stabilises and pays `0.68`, because the stabilising set in delay
 space is a **half-line** — under-estimating survives down to `2/(πe) = 0.234`, and `0.6/1.0` is well
-inside it; adjusting reaches `0.016`, and sub-grid refinement `0.0067`. Note the two ratios: a 4×
+inside it; adjusting reaches `0.016`, and sub-grid refinement `0.0067` at seed 0 (`0.0031` over
+the leaderboard's 20 frozen seeds). Note the two ratios at seed 0: a 4×
 smaller delay error buys a **42×** smaller regret. Cross-correlation and an *unadjusted* local
 projection are carried as separate rows and score identically — they are the same argmax, so the
 board's gap is adjustment, not the estimator family. This track is not allowed to flatter CHC by
@@ -444,40 +448,45 @@ known, bursty arrivals and heterogeneous priorities. A priority-blind, load-prop
 crowds out critical streams; the constrained CHC-MPC plans over the known dynamics.
 
 <!-- record:adaptive-cv -->
-On the snapshot CHC-MPC's regret is `0.0000`, myopic's `166.0176` and uniform's `330.3924`.
-CHC-MPC's reading holds by construction: its oracle is the same MPC run for three times the steps
-(`causaldyn_bench.adaptive_cv`), so it says the longer run found no better plan, not that CHC-MPC
-matches an independent optimum.
+On the board, a single instance because the task draws nothing, CHC-MPC's regret is `0.0000`,
+myopic's `166.0176` and uniform's `330.3924`. CHC-MPC's reading holds by construction: its oracle is
+the same MPC run for three times the steps (`causaldyn_bench.adaptive_cv`), so it says the longer
+run found no better plan, not that CHC-MPC matches an independent optimum.
 <!-- /record:adaptive-cv -->
 
 **Track D-planner** (`causaldyn_bench.shooting`) exists to let CHC lose. Cross-entropy-method
 planning needs no adjoint, no Jacobian and no differentiable model — only rollout evaluations —
 so crossing it with the gradient planner over three models (true plant / learned hybrid /
 physics-only) separates what the library's adjoint machinery is worth from what *learning the
-residual* is worth. It is not close, and not in the flattering direction for the adjoint: regret
-on the true plant is `plant/gradient` 0, `plant/cem` 0.0021, `hybrid/gradient` 0.0029,
-`hybrid/cem` 0.0038, against `known_only/*` at **1.72**. The model axis is ~800× the planner
-axis, and the sampling planner with full knowledge of the plant is within 0.001 of the gradient
-planner on a learned model (on the snapshot before 2026-10-27 it was the worse of the two, 0.0019
-against 0.0016). The defensible claim is therefore about identification and the learned residual,
-not about the solver.
+residual* is worth. It is not close, and not in the flattering direction for the adjoint: mean
+regret on the true plant over the leaderboard's 20 frozen seeds is `plant/gradient` 0,
+`hybrid/gradient` 0.0013, `plant/cem` 0.0018, `hybrid/cem` 0.0031, against `known_only/*` at
+**1.72**. The model axis is ~950× the planner axis, and the sampling planner with full knowledge
+of the plant is worse than the gradient planner on a learned model, by 0.0005 (at seed 0 it was
+the better of the two, 0.0021 against 0.0029). The defensible claim is therefore about
+identification and the learned residual, not about the solver.
 
 Design rule: to be honest about the win, **never** claim "best model" — claim the decision under a stated
 budget. The value is Tracks B–D.
 
 <!-- record:track-a -->
-Track A is scored in-sample: every fitted model's one-step RMSE is read on the transitions it was
-fitted to (`causaldyn_bench.tracks.track_a_onestep`), so it reads fit, not prediction on new states.
-On the committed snapshot, lowest first: hybrid-CHC `0.0021`, tree-surrogate `0.0335`, dlm `0.0447`,
-known-only `0.0701`. No winner is claimed for it.
+Track A is scored on 2000 fresh transitions per seed that no model was fitted to
+(`causaldyn_bench.tracks.track_a_onestep`); the in-sample score it replaced, which read fit, is
+printed beside it for this release. Over the 20 frozen seeds, held-out RMSE, lowest first:
+hybrid-CHC `0.0036 [0.0024, 0.0050]` (in-sample `0.0008`), dlm `0.0417 [0.0407, 0.0426]` (in-sample
+`0.0417`), tree-surrogate `0.0580 [0.0558, 0.0601]` (in-sample `0.0312`), known-only
+`0.0668 [0.0656, 0.0680]` (in-sample `0.0666`). In-sample the tree read second; held out it falls
+behind the DLM, which is the track's baseline. No winner was stated for it in advance.
 <!-- /record:track-a -->
 
 ## Run
 
 ```bash
 uv sync --extra trees --extra gym        # tree baselines for A/B, Gymnasium for Tracks J, O and P
-uv run python -m causaldyn_bench         # print the leaderboard
-uv run python -m causaldyn_bench --save  # also write results/leaderboard.{md,json}
+uv run python -m causaldyn_bench         # print the leaderboard of one run at seed 0
+just leaderboard-seed 1                  # one frozen seed -> results/leaderboard_runs/seed-1.json
+just leaderboard-once                    # Track L on its own seeds and the single instances
+just leaderboard-render                  # the frozen-seed board -> results/leaderboard.{md,json}
 uv run pytest                            # smoke tests
 just check                               # the ladder ci.yml runs: format, lint, tests
 just track-h                             # Track H over 30 markets -> results/track_h_markets_v4{,_x64}.{md,json}
@@ -747,25 +756,62 @@ On Tracks A/B the dynamics competitors are **known-only** (true physics), **dlm*
 state-space), **tree-surrogate** (LightGBM), and **hybrid-CHC** (physics + learned residual).
 
 <!-- record:snapshot -->
-A committed snapshot lives in [`results/leaderboard.md`](results/leaderboard.md), one run of
-`run_all` at its seed 0, with no interval on any row: hybrid wins B-rollout ~15× over the tree and
-~11× over the DLM; causal wins C ~820× over naive; on D's pricing task causal-CHC and predictive-all
-both beat the oracle, a heuristic reference, by `0.0025`, while predictive-omitted blows up
-(`13735.4927`); and CHC-MPC's `0.0000` on the adaptive-CV task holds by construction, its oracle
-being the same MPC run for three times the steps (myopic loses, `166.0176`).
+The committed board, [`results/leaderboard.md`](results/leaderboard.md), runs every seeded track at
+the 20 seeds frozen in `results/leaderboard_seeds.json` (SHA-256
+`ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d`, signed tag
+`leaderboard-seeds-v1`, pushed before the first frozen seed ran), and prints each arm's mean with a
+95% paired bootstrap interval over seeds and its paired difference from the track's baseline. Hybrid
+wins B-rollout, `0.0112 [0.0068, 0.0169]` against the tree's `0.1940 [0.1416, 0.2588]`, the
+strongest other arm, a paired difference of `−0.1829 [−0.2473, −0.1317]`; causal wins C,
+`0.0012 [0.0009, 0.0015]` against naive's `1.1985 [1.1972, 1.1996]`. On D's pricing task causal-CHC
+and predictive-all read `−0.0006 [−0.0014, 0.0003]` and `−0.0006 [−0.0014, 0.0003]` against the
+oracle, a heuristic reference: both intervals hold zero, so the seed-0 snapshot's reading of both
+below the reference was one draw. Predictive-omitted blows up
+(`13792.7017 [13774.4135, 13811.2142]`), and CHC-MPC's `0.0000` on the adaptive-CV task, a single
+instance, holds by construction, its oracle being the same MPC run for three times the steps (myopic
+loses, `166.0176`).
 <!-- /record:snapshot -->
 
-Its rows were regenerated on 2026-10-27 with the `trees` extra, on causal-hybrid-control 0.23.0,
-except Track E's latency rows, which keep their 2026-08-31 to 2026-09-14 recording: the machine was
-under load and not fit to time on. Track L's rows, which `run_all` runs too, are in it now; its own
-report is [`results/track_l.md`](results/track_l.md). The snapshot runs at float32, JAX's default,
-and the report fits CHC at float64; the CHC fit moves with the precision, so the two CHC rows on
-`stat` differ, and a line under each Track L table names both. Under each track's heading the
-snapshot states the pre-registration its numbers were read under: the file, its SHA-256 as the file
-stood when the page was written, the commit that froze it and its signed tag, where one was pushed
-(`causaldyn_bench.leaderboard.PREREGISTRATIONS`), and `leaderboard.json` holds the same in each
-row's `preregistration`. No track on it was pre-registered, so each reads
-`not pre-registered (exploratory)` and holds `null`.
+<!-- record:rank-flips -->
+Between the seed-0 snapshot and the mean over the 20 frozen seeds the order of two arms flips 6
+times: A-onestep, `dlm` now ahead of `tree-surrogate` (seed 0 `0.0447` against `0.0335`, mean
+`0.0417` against `0.0580`, tree-surrogate less dlm `+0.0163 [0.0140, 0.0185]`); B-rollout,
+`tree-surrogate` now ahead of `dlm` (seed 0 `0.4652` against `0.3563`, mean `0.1940` against
+`0.2999`, dlm less tree-surrogate `+0.1059 [0.0490, 0.1512]`); D-control, `pricing/causal-CHC` now
+ahead of `pricing/predictive-all` (seed 0 `−0.0025` against `−0.0025`, mean `−0.0006` against
+`−0.0006`, pricing/causal-CHC less pricing/predictive-all `−0.0000 [−0.0000, 0.0000]`);
+H-marketplace, `naive-causal` now ahead of `predictive-MOPO` (seed 0 `3.4957` against `3.2436`, mean
+`1.4503` against `1.9283`, predictive-MOPO less naive-causal `+0.4780 [0.1956, 0.7640]`);
+H-marketplace, `equilibrium-CHC expected` now ahead of `equilibrium-CHC` (seed 0 `0.1029` against
+`0.1020`, mean `0.0346` against `0.0974`); N-fold-spillover, `designed folds (chc)` now ahead of
+`random units` (seed 0 `1.0034` against `1.0000`, mean `0.9895` against `1.0000`, designed folds
+(chc) less random units `−0.0105 [−0.0345, 0.0141]`). Track A's seed 0 is in-sample, its mean held
+out. A pair equal to four decimals, or whose paired difference holds zero, is a tie, not an
+ordering.
+<!-- /record:rank-flips -->
+
+Each seed ran in a process of its own on causal-hybrid-control 1.6.0, float32, with the `trees`
+extra; `results/leaderboard_runs/` holds every seed's rows, and `leaderboard.json` each arm's
+per-seed values beside its mean. Track A is scored held out, its in-sample score beside it for
+this release. Track N's seed `s` reads draws `120 s` to `120 s + 119`. Track L keeps its own ten
+seeds (its report is [`results/track_l.md`](results/track_l.md)); the board fits CHC at float32
+and the report at float64, so the two CHC rows on `stat` differ, and a line under each Track L
+table names both. Track H's markets at seeds 1-20 were published in
+`results/track_h_markets_v4.md` before the freeze: they are not fresh, and the note under its table
+says so. D-adaptive-cv draws nothing and runs once; Track E keeps its 2026-08-31 to 2026-09-14
+latencies, recorded under load, and is not re-timed until a quiet machine. Both print as a single
+instance, no interval. The previous snapshot, one run at seed 0 on causal-hybrid-control 0.23.0,
+is kept as `results/leaderboard_seed0.json` and printed beside each arm for this release; between
+it and the frozen run the library moved, which alone moves the hybrid's fit (Track A in-sample
+at seed 0: `0.0021` then, `0.0005` now on the same transitions). A float32 regret may read a few ulps below an oracle that bounds it
+(the expected planner on Track H's exact oracle, `−1.9e−6`); the board's check allows `1e−5`
+(`causaldyn_bench.leaderboard.FLOAT32_ROUNDING`).
+
+Under each track's heading the board states the pre-registration its numbers were read under: the
+seed file, its SHA-256 as the file stood when the page was written, the commit that froze it and
+its signed tag (`causaldyn_bench.leaderboard.PREREGISTRATIONS`), and `leaderboard.json` holds the
+same in each row's `preregistration`. Every track read from the frozen runs is registered; Track
+E's old latencies are not, and read `not pre-registered (exploratory)`.
 
 Below that line each track states the class of the oracle it is scored against, who wrote its data
 generator and how many seeds its number averages (`causaldyn_bench.oracles.ORACLES`), and each row

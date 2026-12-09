@@ -173,8 +173,10 @@ def arm_errors(
     exclude: bool,
     clusters: int,
     seeds: int,
+    start: int = 0,
 ) -> dict[str, np.ndarray] | None:
-    """Signed errors of both coefficients over ``seeds`` draws, or None if the arm cannot run.
+    """Signed errors of both coefficients over ``seeds`` draws from ``start`` on, or None if the
+    arm cannot run.
 
     Draw ``i`` is ``jax.random.key(i)`` for every arm, so the returned errors are PAIRED across
     arms: the same panel is estimated under each split. That is what lets a ratio of mean squared
@@ -192,7 +194,7 @@ def arm_errors(
         disturbance_scale=_DISTURBANCE,
     )
     out: dict[str, list[float]] = {name: [] for name in _TRUE}
-    for seed in range(seeds):
+    for seed in range(start, start + seeds):
         data = panel.sample(jax.random.key(seed))
         groups = None if fold is None else fold[np.asarray(data["unit"])]
         try:
@@ -206,8 +208,9 @@ def arm_errors(
     return {name: np.asarray(values) for name, values in out.items()}
 
 
-def track_fold_design(clusters: int = 2, seeds: int = 120) -> list[TrackResult]:
-    """Score the four fold schemes on the cycle, in the small-cluster regime where design bites.
+def track_fold_design(clusters: int = 2, seeds: int = 120, start: int = 0) -> list[TrackResult]:
+    """Score the four fold schemes on the cycle, in the small-cluster regime where design bites,
+    over the ``seeds`` draws from ``start`` on.
 
     The baseline is the graph-blind split that keeps each unit intact -- ``random units`` -- rather
     than the row permutation ``estimate_network_effects`` defaults to, because a row permutation
@@ -237,7 +240,7 @@ def track_fold_design(clusters: int = 2, seeds: int = 120) -> list[TrackResult]:
     }
     layouts = {"rows": None, "units": np.arange(_M), "blocks": blocks, "designed": designed}
     errors = {
-        name: arm_errors(graph, layouts[layout], exclude, clusters, seeds)
+        name: arm_errors(graph, layouts[layout], exclude, clusters, seeds, start)
         for name, (layout, exclude) in arms.items()
     }
     baseline = errors["random units"]

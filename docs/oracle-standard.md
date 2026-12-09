@@ -48,28 +48,28 @@ the line number.
 
 | Track | Estimand | Oracle | Generator | Seeds | Code that builds the oracle |
 |---|---|---|---|---|---|
-| `A-onestep` | one-step RMSE, in-sample | `exact`: the plant's RK4 step | `bench` | 1 | `src/causaldyn_bench/tracks.py:62` |
-| `B-rollout` | 40-step rollout RMSE | `exact`: the plant's rollout | `bench` | 1 | `src/causaldyn_bench/tracks.py:125` |
-| `C-effect` | effect error under a logged confounder | `exact`: `b_true` | `chc` | 1 | `src/causaldyn_bench/tracks.py:157` |
-| `D-control` | closed-loop cost less the oracle's | `reference` (pricing), `monte-carlo` (inventory), `exact` (support-shift) | `chc` | 1 | `chc/src/chc/research/benchmark.py:97-104`, `:183`; `:204-207`, `:224-225`; `:300-307` |
-| `D-planner` | realised cost less the cheapest cell's | `best-of-arms` | `bench` | 1 | `src/causaldyn_bench/shooting.py:104` |
+| `A-onestep` | one-step RMSE, held-out (in-sample beside) | `exact`: the plant's RK4 step | `bench` | 20 | `src/causaldyn_bench/tracks.py:67` |
+| `B-rollout` | 40-step rollout RMSE | `exact`: the plant's rollout | `bench` | 20 | `src/causaldyn_bench/tracks.py:147` |
+| `C-effect` | effect error under a logged confounder | `exact`: `b_true` | `chc` | 20 | `src/causaldyn_bench/tracks.py:179` |
+| `D-control` | closed-loop cost less the oracle's | `reference` (pricing), `monte-carlo` (inventory), `exact` (support-shift) | `chc` | 20 | `chc/src/chc/research/benchmark.py:97-104`, `:183`; `:204-207`, `:224-225`; `:300-307` |
+| `D-planner` | realised cost less the cheapest cell's | `best-of-arms` | `bench` | 20 | `src/causaldyn_bench/shooting.py:104` |
 | `D-adaptive-cv` | queue cost less the oracle plan's | `self`: the MPC at 3x the steps | `bench` | 1 | `src/causaldyn_bench/adaptive_cv.py:123` |
-| `D-interference` | completed rides, oracle less arm | `self`: the ascent at 3x the steps | `bench` | 1 | `src/causaldyn_bench/interference.py:80` |
-| `H-marketplace` | completed rides, oracle less planner | `exact`: certified equilibrium optimum | `chc` | 1 | `src/causaldyn_bench/marketplace.py:170`; `chc/src/chc/marketplace.py:204-210` |
-| `I-sensitivity` | worst-case closed-loop cost | `none` | `chc` | 1 | `src/causaldyn_bench/sensitivity.py:30` |
-| `F-structure` | edge F1 | `exact`: the known edge set | `bench` | 1 | `src/causaldyn_bench/structure.py:30` |
-| `F-payoff` | effect error, discovered adjustment set | `exact`: 1.0 | `bench` | 1 | `src/causaldyn_bench/structure.py:98` |
-| `G-effect` | IRF error over six lags | `exact`: analytic `b a^(h-1)` | `bench` | 1 | `src/causaldyn_bench/dynamic_effect.py:34-35` |
-| `G-payoff` | tracking error to a unit target | `exact`: the target on the known kernel | `bench` | 1 | `src/causaldyn_bench/dynamic_effect.py:46-49`, `:76` |
-| `K-delay` | delay error | `exact`: the plant's 1.0 | `bench` | 1 | `src/causaldyn_bench/delay_identification.py:48` |
-| `K-payoff` | closed-loop cost less the oracle gain's | `exact` on the arms' own 400-point gain grid | `bench` | 1 | `src/causaldyn_bench/delay_identification.py:116-119`, `:136-138` |
-| `N-fold-direct` | coefficient MSE relative to unit folds | `exact`: 1.0 | `chc` | 120 | `src/causaldyn_bench/fold_design.py:115`, `:204` |
-| `N-fold-spillover` | coefficient MSE relative to unit folds | `exact`: 0.6 | `chc` | 120 | `src/causaldyn_bench/fold_design.py:115`, `:204` |
-| `M-allocation` | lift over doing nothing | `none` | `chc` | 1 | `src/causaldyn_bench/allocation.py:73` |
+| `D-interference` | completed rides, oracle less arm | `self`: the ascent at 3x the steps | `bench` | 20 | `src/causaldyn_bench/interference.py:80` |
+| `H-marketplace` | completed rides, oracle less planner | `exact`: certified equilibrium optimum | `chc` | 20 | `src/causaldyn_bench/marketplace.py:170`; `chc/src/chc/marketplace.py:204-210` |
+| `I-sensitivity` | worst-case closed-loop cost | `none` | `chc` | 20 | `src/causaldyn_bench/sensitivity.py:30` |
+| `F-structure` | edge F1 | `exact`: the known edge set | `bench` | 20 | `src/causaldyn_bench/structure.py:30` |
+| `F-payoff` | effect error, discovered adjustment set | `exact`: 1.0 | `bench` | 20 | `src/causaldyn_bench/structure.py:98` |
+| `G-effect` | IRF error over six lags | `exact`: analytic `b a^(h-1)` | `bench` | 20 | `src/causaldyn_bench/dynamic_effect.py:34-35` |
+| `G-payoff` | tracking error to a unit target | `exact`: the target on the known kernel | `bench` | 20 | `src/causaldyn_bench/dynamic_effect.py:46-49`, `:76` |
+| `K-delay` | delay error | `exact`: the plant's 1.0 | `bench` | 20 | `src/causaldyn_bench/delay_identification.py:48` |
+| `K-payoff` | closed-loop cost less the oracle gain's | `exact` on the arms' own 400-point gain grid | `bench` | 20 | `src/causaldyn_bench/delay_identification.py:116-119`, `:136-138` |
+| `N-fold-direct` | coefficient MSE relative to unit folds | `exact`: 1.0 | `chc` | 20 | `src/causaldyn_bench/fold_design.py:115`, `:206` |
+| `N-fold-spillover` | coefficient MSE relative to unit folds | `exact`: 0.6 | `chc` | 20 | `src/causaldyn_bench/fold_design.py:115`, `:206` |
+| `M-allocation` | lift over doing nothing | `none` | `chc` | 20 | `src/causaldyn_bench/allocation.py:73` |
 | `L-dcbo-stat` | total regret over three steps | `independent`: refined grid best response | `third-party` | 10 | `src/causaldyn_bench/dcbo_scm.py:198-204`, `:268` |
 | `L-dcbo-ind` | total regret over three steps | `independent`: refined grid best response | `third-party` | 10 | `src/causaldyn_bench/dcbo_scm.py:198-204`, `:268` |
 | `L-dcbo-nonstat` | total regret over three steps | `independent`: refined grid best response | `third-party` | 10 | `src/causaldyn_bench/dcbo_scm.py:198-204`, `:268` |
-| `E-systems` | control-solve latency | `none` | `bench` | 1 | `src/causaldyn_bench/tracks.py:232` |
+| `E-systems` | control-solve latency | `none` | `bench` | 1 | `src/causaldyn_bench/tracks.py:259` |
 | `J-pendulum` | fitted gain error on Pendulum-v1 | `exact`: the environment's 3.0 | `third-party` | 5 | `src/causaldyn_bench/pendulum_causal.py:151` |
 | `J-pendulum-closed-loop` | cumulative cost less the oracle model's | `reference`: the same planner on the true model | `third-party` | 5 | `src/causaldyn_bench/pendulum_causal.py:851`, `:575-576` |
 | `O-ope` | coverage of the 95% off-policy interval | `monte-carlo`: 400 000 online steps | `third-party` | 500 | `src/causaldyn_bench/ope_calibration.py:94`, `:297` |
