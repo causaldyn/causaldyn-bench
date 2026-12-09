@@ -7,6 +7,18 @@ platform is a Stackelberg leader over a congestion game of mobile drivers; the e
 softmax congestion fixed point, and the leader's allocation is optimised by differentiable bilevel
 gradient ascent through it (cf. Stackelberg Congestion Games, arXiv 2209.07618). Equilibrium-aware
 CHC realises more rides than the SUTVA-naive one -- which predicts a lift it never realises.
+
+**The oracle is exact.** The game is the one ``chc.games.exact_congestion_allocation`` solves: the
+shares ``x / mass = softmax(beta (attract + u - congestion x / mass))``, a lump-sum incentive
+``u >= 0`` summing to the budget, and ``sum min(demand, x)`` completed rides. The kink at
+``min(demand, x)`` is that objective's own, not an obstacle to it: the solver's vertex enumeration
+is over which zones sit at their demand. Its certificate holds for any ``beta * congestion``, and
+here the equilibrium is unique (``beta * congestion = 5 < 6``, a contraction), so the rides it
+certifies are the ones :meth:`ZoneIncentiveGame.completions` reads. :func:`multistart_allocation`
+is the cross-check written here, in float64 and without ``chc``: a projected subgradient ascent
+from the even split, every vertex and random points, on an equilibrium solved by Newton's method.
+No start may beat the exact optimum, and on the frozen seeds the best start reaches it or falls
+short (``tests/test_interference_oracle.py``).
 """
 
 from __future__ import annotations
@@ -15,7 +27,13 @@ from dataclasses import dataclass
 
 import jax
 import jax.numpy as jnp
-from chc.games import softmax_congestion_equilibrium, stackelberg_allocation
+import numpy as np
+from chc.games import (
+    CongestionAllocation,
+    exact_congestion_allocation,
+    softmax_congestion_equilibrium,
+    stackelberg_allocation,
+)
 
 from causaldyn_bench.tracks import TrackResult
 
@@ -72,12 +90,20 @@ class ZoneIncentiveGame:
         """Equilibrium-aware allocation: bilevel ascent on completions through chc.games."""
         return stackelberg_allocation(self.completions, self.n_zones, self.budget, steps=steps)
 
+    def oracle_allocation(self) -> CongestionAllocation:
+        """The split that completes the most rides, found exactly, in float64."""
+        demand, attract = (np.asarray(v, dtype=np.float64) for v in self._demand_attract())
+        return exact_congestion_allocation(
+            attract, demand, self.beta, self.congestion, self.driver_mass, self.budget
+        )
+
     def run(self, steps: int = 400) -> list[TrackResult]:
-        """Score no-incentive / naive / equilibrium-CHC by realised-completions regret."""
+        """Score no-incentive / naive / equilibrium-CHC by realised-completions regret against the
+        exact optimum, read through the same equilibrium solve as every arm."""
         base = float(self.completions(jnp.zeros(self.n_zones)))
         u_naive = self.naive_allocation()
         u_chc = self.optimal_allocation(steps=steps)
-        u_oracle = self.optimal_allocation(steps=steps * 3)
+        u_oracle = jnp.asarray(self.oracle_allocation().allocation)
         realised = {
             "no-incentive": base,
             "naive-uplift": float(self.completions(u_naive)),
@@ -88,6 +114,78 @@ class ZoneIncentiveGame:
             TrackResult("D-interference", name, "regret", oracle - value)
             for name, value in realised.items()
         ]
+
+
+def _shares(
+    attract: np.ndarray, u: np.ndarray, beta: float, congestion: float, start: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """The equilibrium shares ``s = softmax(beta (attract + u - congestion s))`` by Newton's method
+    on ``s - softmax(.)``, whose Jacobian ``I + beta congestion (diag p - p p^T)`` is positive
+    definite; with the softmax ``p`` at them."""
+    shares = start
+    for _ in range(_NEWTON):
+        z = beta * (attract + u - congestion * shares)
+        p = np.exp(z - z.max())
+        p /= p.sum()
+        residual = shares - p
+        if np.max(np.abs(residual)) <= _SOLVED:
+            break
+        jacobian = np.eye(shares.size) + beta * congestion * (np.diag(p) - np.outer(p, p))
+        shares = shares - np.linalg.solve(jacobian, residual)
+    else:
+        msg = f"the equilibrium did not solve in {_NEWTON} Newton steps"
+        raise ValueError(msg)
+    return shares, p
+
+
+def _project(v: np.ndarray, budget: float) -> np.ndarray:
+    """``v``'s Euclidean projection onto ``{u >= 0, sum u = budget}``."""
+    ordered = np.sort(v)[::-1]
+    excess = np.cumsum(ordered) - budget
+    rho = np.flatnonzero(ordered - excess / np.arange(1, v.size + 1) > 0)[-1]
+    return np.maximum(v - excess[rho] / (rho + 1), 0.0)
+
+
+_NEWTON = 100
+_SOLVED = 1e-14
+
+
+def multistart_allocation(
+    game: ZoneIncentiveGame, randoms: int = 64, steps: int = 600, seed: int = 0
+) -> tuple[float, np.ndarray]:
+    """The most rides a projected subgradient ascent finds over the even split, every vertex and
+    ``randoms`` Dirichlet points: ``(rides, allocation)``, in float64 and on an equilibrium solved
+    here, so it shares no code with ``chc.games`` beyond the game's draw.
+
+    Each ascent's step shrinks geometrically from the budget's quarter to ``1e-5`` of it along the
+    normalised subgradient, ``ds/du = (I + beta c J)^(-1) beta J`` with ``J = diag p - p p^T``
+    (the implicit function theorem at the equilibrium) times ``mass`` on each zone below its
+    demand. A lower bound on the optimum, with no certificate of its own.
+    """
+    demand, attract = (np.asarray(v, dtype=np.float64) for v in game._demand_attract())
+    n, budget, mass = game.n_zones, game.budget, game.driver_mass
+    rng = np.random.default_rng(seed)
+    starts = [np.full(n, budget / n), *(budget * np.eye(n))]
+    starts += [budget * rng.dirichlet(np.ones(n)) for _ in range(randoms)]
+    sizes = 0.25 * budget * (1e-5 / 0.25) ** (np.arange(steps) / max(steps - 1, 1))
+    best, best_u = -np.inf, starts[0]
+    for u in starts:
+        shares = np.full(n, 1.0 / n)
+        for size in sizes:
+            shares, p = _shares(attract, u, game.beta, game.congestion, shares)
+            rides = float(np.sum(np.minimum(demand, mass * shares)))
+            if rides > best:
+                best, best_u = rides, u
+            spread = np.diag(p) - np.outer(p, p)
+            response = np.linalg.solve(
+                np.eye(n) + game.beta * game.congestion * spread, game.beta * spread
+            )
+            ascent = response.T @ (mass * (mass * shares < demand))
+            norm = float(np.linalg.norm(ascent))
+            if norm == 0.0:
+                break
+            u = _project(u + size * ascent / norm, budget)
+    return best, best_u
 
 
 def interference_report(steps: int = 400) -> dict[str, float]:

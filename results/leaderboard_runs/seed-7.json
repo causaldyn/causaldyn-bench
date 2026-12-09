@@ -106,42 +106,6 @@
     {
       "seed": 7,
       "track": "D-control",
-      "method": "pricing/oracle",
-      "metric": "regret",
-      "value": 0.0,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-control",
-      "method": "pricing/causal-CHC",
-      "metric": "regret",
-      "value": -0.0019626617431640625,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-control",
-      "method": "pricing/predictive-omitted",
-      "metric": "regret",
-      "value": 13728.799033164978,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-control",
-      "method": "pricing/predictive-all",
-      "metric": "regret",
-      "value": -0.0019702911376953125,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-control",
       "method": "inventory/oracle",
       "metric": "regret",
       "value": 0.0,
@@ -253,33 +217,6 @@
       "method": "known_only/cem",
       "metric": "regret",
       "value": 1.7185049057006836,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-interference",
-      "method": "no-incentive",
-      "metric": "regret",
-      "value": 1.2461509704589844,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-interference",
-      "method": "naive-uplift",
-      "metric": "regret",
-      "value": 1.852982997894287,
-      "lower_is_better": true,
-      "in_sample": null
-    },
-    {
-      "seed": 7,
-      "track": "D-interference",
-      "method": "equilibrium-CHC",
-      "metric": "regret",
-      "value": 0.0,
       "lower_is_better": true,
       "in_sample": null
     },
@@ -618,6 +555,179 @@
     },
     {
       "seed": 7,
+      "track": "D-control",
+      "method": "pricing/oracle",
+      "metric": "regret",
+      "value": 7.105427357601002e-15,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/true-effect-rule",
+      "metric": "regret",
+      "value": 0.0010276359434548965,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/causal-CHC",
+      "metric": "regret",
+      "value": 0.0006856843154672276,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/predictive-omitted",
+      "metric": "regret",
+      "value": 13803.099192344396,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/predictive-all",
+      "metric": "regret",
+      "value": 0.0006843291789406791,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-interference",
+      "method": "no-incentive",
+      "metric": "regret",
+      "value": 1.2461504936218262,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-interference",
+      "method": "naive-uplift",
+      "metric": "regret",
+      "value": 1.852982521057129,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-interference",
+      "method": "equilibrium-CHC",
+      "metric": "regret",
+      "value": -4.76837158203125e-07,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "M-allocation",
+      "method": "CHC-adjusted",
+      "metric": "regret",
+      "value": 3.5718972291400206,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "M-allocation",
+      "method": "myopic-greedy",
+      "metric": "regret",
+      "value": 4.441357036588954,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "M-allocation",
+      "method": "equal-split",
+      "metric": "regret",
+      "value": 6.600625786737297,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "M-allocation",
+      "method": "naive-MMM",
+      "metric": "regret",
+      "value": 4.653784626341945,
+      "lower_is_better": true,
+      "in_sample": null
+    }
+  ],
+  "superseded": [
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/oracle",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/causal-CHC",
+      "metric": "regret",
+      "value": -0.0019626617431640625,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/predictive-omitted",
+      "metric": "regret",
+      "value": 13728.799033164978,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-control",
+      "method": "pricing/predictive-all",
+      "metric": "regret",
+      "value": -0.0019702911376953125,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-interference",
+      "method": "no-incentive",
+      "metric": "regret",
+      "value": 1.2461509704589844,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-interference",
+      "method": "naive-uplift",
+      "metric": "regret",
+      "value": 1.852982997894287,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
+      "track": "D-interference",
+      "method": "equilibrium-CHC",
+      "metric": "regret",
+      "value": 0.0,
+      "lower_is_better": true,
+      "in_sample": null
+    },
+    {
+      "seed": 7,
       "track": "M-allocation",
       "method": "CHC-adjusted",
       "metric": "lift",
@@ -652,5 +762,28 @@
       "lower_is_better": false,
       "in_sample": null
     }
-  ]
+  ],
+  "rescored": {
+    "seconds": 47.918596481999884,
+    "tracks": [
+      "D-adaptive-cv",
+      "D-control",
+      "D-interference",
+      "M-allocation"
+    ],
+    "checks": {
+      "D-interference": {
+        "exact": 7.999999999999999,
+        "multistart": 8.000000000000004
+      },
+      "M-allocation": {
+        "gaps": {
+          "CHC-adjusted": 3.70238104968723e-11,
+          "myopic-greedy": 8.190369493732419e-10,
+          "equal-split": 1.603801753461392e-09,
+          "naive-MMM": 5.923890267212073e-09
+        }
+      }
+    }
+  }
 }

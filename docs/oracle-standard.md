@@ -51,10 +51,10 @@ the line number.
 | `A-onestep` | one-step RMSE, held-out (in-sample beside) | `exact`: the plant's RK4 step | `bench` | 20 | `src/causaldyn_bench/tracks.py:67` |
 | `B-rollout` | 40-step rollout RMSE | `exact`: the plant's rollout | `bench` | 20 | `src/causaldyn_bench/tracks.py:147` |
 | `C-effect` | effect error under a logged confounder | `exact`: `b_true` | `chc` | 20 | `src/causaldyn_bench/tracks.py:179` |
-| `D-control` | closed-loop cost less the oracle's | `reference` (pricing), `monte-carlo` (inventory), `exact` (support-shift) | `chc` | 20 | `chc/src/chc/research/benchmark.py:97-104`, `:183`; `:204-207`, `:224-225`; `:300-307` |
+| `D-control` | closed-loop cost less the oracle's; pricing's in expectation | `exact` (pricing), `monte-carlo` (inventory), `exact` (support-shift) | `chc` | 20 | `src/causaldyn_bench/pricing_oracle.py:38-64`, `src/causaldyn_bench/tracks.py:212`; `chc/src/chc/research/benchmark.py:204-207`, `:224-225`; `:300-307` |
 | `D-planner` | realised cost less the cheapest cell's | `best-of-arms` | `bench` | 20 | `src/causaldyn_bench/shooting.py:104` |
-| `D-adaptive-cv` | queue cost less the oracle plan's | `self`: the MPC at 3x the steps | `bench` | 1 | `src/causaldyn_bench/adaptive_cv.py:123` |
-| `D-interference` | completed rides, oracle less arm | `self`: the ascent at 3x the steps | `bench` | 20 | `src/causaldyn_bench/interference.py:80` |
+| `D-adaptive-cv` | queue cost less the cheapest plan's | `exact`: the mixed-integer programme's optimum, MIP gap 0 | `bench` | 1 | `src/causaldyn_bench/adaptive_cv.py:222`, `:230-235`, `:249` |
+| `D-interference` | completed rides, oracle less arm | `exact`: certified equilibrium optimum | `bench` | 20 | `src/causaldyn_bench/interference.py:93-98`, `:106`; `chc/src/chc/games.py:575` |
 | `H-marketplace` | completed rides, oracle less planner | `exact`: certified equilibrium optimum | `chc` | 20 | `src/causaldyn_bench/marketplace.py:170`; `chc/src/chc/marketplace.py:204-210` |
 | `I-sensitivity` | worst-case closed-loop cost | `none` | `chc` | 20 | `src/causaldyn_bench/sensitivity.py:30` |
 | `F-structure` | edge F1 | `exact`: the known edge set | `bench` | 20 | `src/causaldyn_bench/structure.py:30` |
@@ -65,7 +65,7 @@ the line number.
 | `K-payoff` | closed-loop cost less the oracle gain's | `exact` on the arms' own 400-point gain grid | `bench` | 20 | `src/causaldyn_bench/delay_identification.py:116-119`, `:136-138` |
 | `N-fold-direct` | coefficient MSE relative to unit folds | `exact`: 1.0 | `chc` | 20 | `src/causaldyn_bench/fold_design.py:115`, `:206` |
 | `N-fold-spillover` | coefficient MSE relative to unit folds | `exact`: 0.6 | `chc` | 20 | `src/causaldyn_bench/fold_design.py:115`, `:206` |
-| `M-allocation` | lift over doing nothing | `none` | `chc` | 20 | `src/causaldyn_bench/allocation.py:73` |
+| `M-allocation` | best schedule's summed sales at the arm's spend less the arm's | `exact`: concave worth, Frank-Wolfe gap | `chc` | 20 | `src/causaldyn_bench/allocation.py:169`, `:246`, `:316` |
 | `L-dcbo-stat` | total regret over three steps | `independent`: refined grid best response | `third-party` | 10 | `src/causaldyn_bench/dcbo_scm.py:198-204`, `:268` |
 | `L-dcbo-ind` | total regret over three steps | `independent`: refined grid best response | `third-party` | 10 | `src/causaldyn_bench/dcbo_scm.py:198-204`, `:268` |
 | `L-dcbo-nonstat` | total regret over three steps | `independent`: refined grid best response | `third-party` | 10 | `src/causaldyn_bench/dcbo_scm.py:198-204`, `:268` |
@@ -78,10 +78,19 @@ the line number.
 Notes on the labels the code decides:
 
 - **`D-control`** bundles three tasks, so each row is held to its task's class. Pricing's oracle is
-  the controllers' own one-step rule at the true effect, which ignores the control weight, so two
-  arms land `0.0025` below it. Inventory's critical fractile is the least expected cost; it is
+  the least expected cost any policy that sees the state reaches, the LQR policy's Riccati value,
+  and each controller is scored on its expected cost, so no regret falls below it. The task's own
+  oracle, the controllers' one-step rule at the true effect, ignores the control weight; it is the
+  arm `pricing/true-effect-rule` now, and under it two arms read `0.0025` below zero at seed 0.
+  Inventory's critical fractile is the least expected cost; it is
   scored on 5000 common draws, on which an order reading the draws costs `5.7e-5` less. So inventory is `monte-carlo`, not `exact`: its oracle is optimal in
   expectation, and a negative regret on the sample is noise, which the leaderboard accepts.
+- **`D-adaptive-cv`**, **`D-interference`** and **`M-allocation`** were `self`, `self` and `none`
+  until their optima were computed: a mixed-integer programme that states the queue exactly; the
+  exact congestion allocation, which fits this game's `min(demand, supply)` objective as it is,
+  cross-checked by a multi-start search the bench wrote; and the best schedule of a worth shown
+  concave, with its Frank-Wolfe gap. The leaderboard prints each row's value under the oracle it
+  replaced beside it for one release.
 - **`K-payoff`** is exact only on the grid: every arm picks its gain from the same 400-point grid,
   and the oracle is that grid's best gain at the true delay.
 - **`L-dcbo-*`**: the per-step best response is a grid search on the noise-free SCM, refined past
