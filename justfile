@@ -50,6 +50,21 @@ fix:
     uv run ruff check --fix .
     uv run ruff format .
 
+# The record's tests, a part of `test-cpu` quick enough to run while editing results/, the README
+# or docs/results-manifest.csv: every tracked result file has a row in the manifest, the README's
+# numbers are the committed results', and the board states the pre-registration it was read under.
+record-tests:
+    uv run pytest tests/test_results_manifest.py tests/test_readme_numbers.py \
+        tests/test_leaderboard_preregistration.py
+
+# The push gate (docs/results-policy.md): the ladder and the record's tests, then `git push` with
+# the arguments given. Both read the working tree, so uncommitted changes are refused first.
+push *args: _committed check record-tests
+    git push {{args}}
+
+_committed:
+    @git diff --quiet HEAD -- || { echo "commit or stash the changes first" >&2; exit 1; }
+
 # ── Paper tables ──────────────────────────────────────────────────────────────
 
 # Hours, not minutes -- 16 DML sweeps to G = 1280; under ~700 seeds the ladder does not resolve.
