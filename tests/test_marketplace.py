@@ -302,3 +302,16 @@ def test_the_leaderboard_prints_the_note_its_runs_read() -> None:
     board = (ROOT / "results" / "leaderboard.md").read_text()
     section = board.split(f"## {TRACK}", 1)[1].split("\n## ", 1)[0]
     assert note in section
+
+
+def test_the_note_names_the_version_the_runs_recorded(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The rows were scored by the per-seed runs, so the note names their recorded version, not
+    the one installed where it is rendered: CI installs causal-hybrid-control from its main."""
+    seeds = json.loads((ROOT / "results" / "leaderboard_seeds.json").read_text())["seeds"]
+    recorded = json.loads((ROOT / "results" / "leaderboard_runs" / "seed-1.json").read_text())[
+        "chc"
+    ]
+    monkeypatch.setattr(importlib.metadata, "version", lambda _name: "0.0.0")
+    note = leaderboard_note(ROOT / "results", seeds)
+    assert note is not None
+    assert f"the rows above rescore them on causal-hybrid-control {recorded}" in note
