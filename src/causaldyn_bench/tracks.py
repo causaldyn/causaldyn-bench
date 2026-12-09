@@ -23,11 +23,12 @@ from chc.control import projected_gradient_control
 from chc.dynamics import DampedOscillator
 from chc.estimators import BackdoorOLS, DoubleML
 from chc.integrate import rk4_step, rollout
-from chc.research.benchmark import InventoryTask, PricingTask, SupportShiftTask
+from chc.research.benchmark import InventoryTask, SupportShiftTask
 from chc.residual import MLPResidual, ZeroResidual
 from chc.train import fit_residual, one_step_mse
 
 from causaldyn_bench.baselines import LinearFitDynamics
+from causaldyn_bench.pricing_oracle import pricing_regrets
 
 DT = 0.05
 
@@ -203,18 +204,27 @@ def track_c_effect(seed: int = 0, n: int = 20_000) -> list[TrackResult]:
     ]
 
 
+def pricing_rows(seed: int) -> list[TrackResult]:
+    """Track D's pricing rows: each controller's expected cost less the optimum's, on the log drawn
+    at ``seed`` (:func:`~causaldyn_bench.pricing_oracle.pricing_regrets`)."""
+    return [
+        TrackResult("D-control", f"pricing/{name}", "regret", regret)
+        for name, regret in pricing_regrets(seed).items()
+    ]
+
+
 def track_d_control(seed: int = 0) -> list[TrackResult]:
     """D: closed-loop regret vs oracle across the CHC benchmark tasks. The decision track.
 
-    Each task fits on the log drawn at ``seed``; pricing and inventory score on the draw at
-    ``EVAL_STREAM + seed``.
+    Each task fits on the log drawn at ``seed``. Pricing scores each controller's expected cost
+    against the optimum, the LQR policy's (:mod:`causaldyn_bench.pricing_oracle`); inventory
+    scores on the draw at ``EVAL_STREAM + seed``.
     """
     results = {
-        "pricing": PricingTask().run(seed_data=seed, seed_eval=EVAL_STREAM + seed),
         "inventory": InventoryTask().run(seed_data=seed, seed_eval=EVAL_STREAM + seed),
         "support-shift": SupportShiftTask().run(seed_data=seed),
     }
-    return [
+    return pricing_rows(seed) + [
         TrackResult("D-control", f"{task_name}/{r.controller}", "regret", r.regret)
         for task_name, runs in results.items()
         for r in runs

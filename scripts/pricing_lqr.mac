@@ -1,0 +1,66 @@
+/* D pricing's optimum: the least expected cost any controller reaches on the true plant, the
+   closed forms tests/test_pricing_oracle.py holds causaldyn_bench.pricing_oracle to.
+
+   Plant x' = a x + b u + w, w ~ N(0, s2); cost sum_{t=0}^{N} (x_t - X)^2 + r sum_{t=0}^{N-1} u_t^2
+   from x_0. In the error e = x - X and the augmented state [e, 1] the plant is linear,
+   e' = a e + b u + X (a - 1) + w, so the least expected cost is the Riccati value
+   [e_0, 1] P_0 [e_0, 1]^T + s2 sum_{t=1}^{N} P_t[1, 1].
+
+   Checked three ways: the Riccati value against a direct minimisation over affine policies at
+   N = 2 (the expected cost in closed form, its stationary point solved); the Riccati value at the
+   task's N = 30 in exact rationals; and the expected cost of the controllers' one-step rule
+   u = (X - a x) / bh at bh = b, which the Riccati value must lie below. */
+
+ratprint: false$
+display2d: false$
+fpprec: 30$
+fails: 0$
+check(name, value) := if is(equal(value, 0)) then print("PASS", name)
+    else (fails: fails + 1, print("FAIL", name, value))$
+
+/* the task: chc.research.benchmark.PricingTask and chc.causal.ConfoundedLinearSystem's defaults */
+a: 1/2$ b: 1$ r: 1/100$ s2: 1/100$ X: 2$ x0: 0$
+
+riccati(n) := block([A, B, Q, P, K, S, Ps],
+    A: matrix([a, X * (a - 1)], [0, 1]),
+    B: matrix([b], [0]),
+    Q: matrix([1, 0], [0, 0]),
+    P: Q, Ps: [P],
+    for t: 1 thru n do (
+        S: r + (transpose(B) . P . B),
+        K: (transpose(B) . P . A) / S,
+        P: ratsimp(Q + transpose(A) . P . A - transpose(A) . P . B . K),
+        Ps: cons(P, Ps)),
+    Ps)$
+
+optimum(n) := block([Ps, s0],
+    Ps: riccati(n),
+    s0: matrix([x0 - X, 1]),
+    ratsimp((s0 . Ps[1] . transpose(s0)) + s2 * sum(Ps[t][1, 1], t, 2, n + 1)))$
+
+/* N = 2 by direct minimisation over u_0 and u_1 = g x_1 + h: x_1 ~ N(m1, s2) */
+m1: a * x0 + b * u0$
+cost2: (x0 - X)^2 + r * u0^2
+    + ((m1 - X)^2 + s2)
+    + r * ((g * m1 + h)^2 + g^2 * s2)
+    + (((a + b * g) * m1 + b * h - X)^2 + (a + b * g)^2 * s2 + s2)$
+stationary: solve([diff(cost2, u0), diff(cost2, g), diff(cost2, h)], [u0, g, h])$
+direct2: lmin(map(lambda([sol], ratsimp(subst(sol, cost2))), stationary))$
+check("N = 2: Riccati equals the direct minimum", ratsimp(optimum(2) - direct2))$
+print("N = 2 optimum", optimum(2), "=", bfloat(optimum(2)))$
+
+/* the one-step rule at the true effect, u = (X - a x) / b, its expected cost by moments */
+rule(n) := block([m, v, c],
+    m: x0, v: 0, c: 0,
+    for t: 0 thru n - 1 do (
+        c: c + (m - X)^2 + v + r * (((X - a * m) / b)^2 + (a / b)^2 * v),
+        m: X, v: s2),
+    c + (m - X)^2 + v)$
+
+J30: optimum(30)$
+R30: rule(30)$
+print("N = 30 optimum", bfloat(J30))$
+print("N = 30 one-step rule", bfloat(R30), "less the optimum", bfloat(R30 - J30))$
+check("N = 30: the rule costs more than the optimum", if is(R30 > J30) then 0 else 1)$
+
+if fails = 0 then print("ALL PASS") else print("FAILURES", fails)$
