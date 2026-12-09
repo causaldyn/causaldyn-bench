@@ -27,7 +27,7 @@ import importlib
 import importlib.metadata
 import json
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -164,23 +164,30 @@ def preregistration_line(track: str) -> str:
     return f"{entry.stamp().line}, frozen in {entry.commit}, {tag}"
 
 
+Seeded = Callable[[dict[str, Any], int], list[TrackResult]]
+
+# Every track that draws from a seed, each called on the dynamics models fitted at that seed, in
+# the board's order, by the name of the track or tracks it scores.
+SEEDED: tuple[tuple[str, Seeded], ...] = (
+    ("A", lambda models, seed: track_a_onestep(models)),
+    ("B", lambda models, seed: track_b_rollout(models, seed=seed)),
+    ("C", lambda models, seed: track_c_effect(seed)),
+    ("D", lambda models, seed: track_d_control(seed)),
+    ("D-planner", lambda models, seed: track_planner(models, seed=seed)),
+    ("D-interference", lambda models, seed: track_interference(seed=seed)),
+    ("H", lambda models, seed: track_marketplace(seed)),
+    ("I", lambda models, seed: track_sensitivity(seed)),
+    ("F", lambda models, seed: track_structure(seed)),
+    ("G", lambda models, seed: track_dynamic_effect(seed)),
+    ("K", lambda models, seed: track_delay_identification(seed)),
+    ("N", lambda models, seed: track_fold_design(seeds=FOLD_DRAWS, start=FOLD_DRAWS * seed)),
+    ("M", lambda models, seed: track_allocation(seed)),
+)
+
+
 def _seeded(models: dict[str, Any], seed: int) -> list[TrackResult]:
-    """Every track that draws from ``seed``, on dynamics models fitted at ``seed``."""
-    return [
-        *track_a_onestep(models),
-        *track_b_rollout(models, seed=seed),
-        *track_c_effect(seed),
-        *track_d_control(seed),
-        *track_planner(models, seed=seed),
-        *track_interference(seed=seed),
-        *track_marketplace(seed),
-        *track_sensitivity(seed),
-        *track_structure(seed),
-        *track_dynamic_effect(seed),
-        *track_delay_identification(seed),
-        *track_fold_design(seeds=FOLD_DRAWS, start=FOLD_DRAWS * seed),
-        *track_allocation(seed),
-    ]
+    """Every track of :data:`SEEDED` at ``seed``, on dynamics models fitted at ``seed``."""
+    return [r for _, run in SEEDED for r in run(models, seed)]
 
 
 def run_seed(seed: int, steps: int = 1500) -> list[TrackResult]:
