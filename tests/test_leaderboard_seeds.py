@@ -79,7 +79,7 @@ def test_the_reader_reproduces_track_l_s_committed_intervals(design: Design) -> 
         for run in block["runs"][arm]
     ]
     assert report["boot"] == design.resamples
-    scored = {(s.track, s.method): s for s in summarise(records, design)}
+    scored = {(s.track, s.method): s for s in summarise(records, design, x64=False)}
     cells = _track_l_cells()
     assert set(cells) == {*ARMS, "difference"}
     for scm in ("stat", "ind", "nonstat"):
@@ -118,7 +118,7 @@ def test_a_seeded_track_reads_the_paired_bootstrap_the_seed_file_fixes(design: D
             _row(seed, "C-effect", "backdoor-CHC", float(adjusted[i])),
         )
     ]
-    scored = {s.method: s for s in summarise(records, design)}
+    scored = {s.method: s for s in summarise(records, design, x64=False)}
     idx = np.random.default_rng(0).integers(0, 20, size=(10_000, 20))
     for method, values in (("naive", naive), ("backdoor-CHC", adjusted)):
         lo, hi = np.quantile(values[idx].mean(axis=1), [0.025, 0.975])
@@ -142,7 +142,7 @@ def test_a_single_instance_prints_no_interval(design: Design) -> None:
         _row(None, "D-adaptive-cv", method, value, metric="regret")
         for method, value in (("uniform", 330.4), ("myopic", 166.0), ("CHC-MPC", 0.0))
     ]
-    scored = summarise(records, design)
+    scored = summarise(records, design, x64=False)
     assert all(s.score.lo is None and s.difference.lo is None for s in scored)
     page = frozen_markdown(scored, design)
     assert f"{SINGLE}; baseline myopic" in page
@@ -160,7 +160,7 @@ def test_track_a_prints_its_held_out_and_in_sample_scores_side_by_side(design: D
             ("hybrid-CHC", 0.002 + seed * 1e-5, 0.002),
         )
     ]
-    scored = summarise(records, design)
+    scored = summarise(records, design, x64=False)
     page = frozen_markdown(scored, design)
     assert "| rank | method | mean [95%] | minus baseline [95%] | in-sample mean [95%] |" in page
     rows = {row["method"]: row for row in frozen_snapshot(scored)}
@@ -171,16 +171,18 @@ def test_track_a_prints_its_held_out_and_in_sample_scores_side_by_side(design: D
 def test_a_run_that_misses_a_seed_or_a_baseline_is_refused(design: Design) -> None:
     records = [_row(seed, "C-effect", "naive", 1.0) for seed in design.seeds[:-1]]
     with pytest.raises(ValueError, match="ran at seeds"):
-        summarise(records, design)
+        summarise(records, design, x64=False)
     twice = [_row(seed, "C-effect", "naive", 1.0) for seed in (*design.seeds, 1)]
     with pytest.raises(ValueError, match="ran at seeds"):
-        summarise(twice, design)
+        summarise(twice, design, x64=False)
     with pytest.raises(ValueError, match="'dlm' did not run"):
         check_baselines(design, [_row(1, "A-onestep", "hybrid-CHC", 0.1)])
     with pytest.raises(ValueError, match="no baseline for Z-new"):
         check_baselines(design, [_row(1, "Z-new", "m", 0.1)])
     with pytest.raises(ValueError, match="below a exact oracle"):
-        summarise([_row(1, "K-payoff", "oracle", -1e-3, metric="closed-loop regret")], design)
+        summarise(
+            [_row(1, "K-payoff", "oracle", -1e-3, metric="closed-loop regret")], design, x64=False
+        )
 
 
 def test_a_float32_regret_a_few_ulps_below_its_oracle_is_rounding(design: Design) -> None:
@@ -200,10 +202,13 @@ def test_a_float32_regret_a_few_ulps_below_its_oracle_is_rounding(design: Design
             ),
         )
     ]
-    assert summarise(records, design)[1].score.mean < 0.0
+    assert summarise(records, design, x64=False)[1].score.mean < 0.0
+    # the runs' precision decides, not the reading process's: an x64 run has no rounding to spend
+    with pytest.raises(ValueError, match="below a exact oracle"):
+        summarise(records, design, x64=True)
     records[1]["value"] = -2 * FLOAT32_ROUNDING
     with pytest.raises(ValueError, match="below a exact oracle"):
-        summarise(records, design)
+        summarise(records, design, x64=False)
 
 
 def test_a_seed_file_that_reuses_a_seen_seed_is_refused(tmp_path: Path) -> None:
@@ -234,7 +239,7 @@ def test_the_frozen_board_reads_its_runs_and_carries_track_e(
     assert {(r["track"], r["seed"]) for r in records if r["track"] == "E-systems"} == {
         ("E-systems", None)
     }
-    scored = summarise(records, design)
+    scored = summarise(records, design, x64=False)
     out = save_frozen(scored, design, str(tmp_path / "results"))
     page = (out / "leaderboard.md").read_text()
     for track in ("C-effect", "D-adaptive-cv", "E-systems"):
@@ -256,7 +261,7 @@ def test_a_rank_that_flips_since_seed_0_is_named(design: Design) -> None:
         for seed in design.seeds
         for r in (_row(seed, "C-effect", "naive", 0.0), _row(seed, "C-effect", "backdoor-CHC", 1.0))
     ]
-    assert rank_flips(summarise(records, design)) == [
+    assert rank_flips(summarise(records, design, x64=False)) == [
         "C-effect: backdoor-CHC > naive -> naive > backdoor-CHC"
     ]
 
@@ -297,7 +302,9 @@ def test_a_rescored_run_prints_the_replaced_oracle_beside_the_new_one(
     assert [r["method"] for r in payload["rows"]] == ["naive", "no-incentive", "equilibrium-CHC"]
     assert [r["value"] for r in payload["superseded"]] == list(old.values())
 
-    scored = {(s.track, s.method): s for s in summarise(load_records(design, runs), design)}
+    scored = {
+        (s.track, s.method): s for s in summarise(load_records(design, runs), design, x64=False)
+    }
     chc = scored["D-interference", "equilibrium-CHC"]
     assert chc.score.mean == pytest.approx(0.1)
     assert chc.superseded is not None and chc.superseded.mean == pytest.approx(-2e-7)

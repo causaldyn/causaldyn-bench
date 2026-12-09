@@ -595,10 +595,15 @@ def load_records(
 
 
 def summarise(
-    records: Sequence[dict[str, Any]], design: Design, previous: Path = Path(PREVIOUS)
+    records: Sequence[dict[str, Any]],
+    design: Design,
+    previous: Path = Path(PREVIOUS),
+    *,
+    x64: bool,
 ) -> list[Scored]:
     """Each arm's mean over its track's seeds, its interval and its paired difference from the
     track's baseline, all under one resample of seeds per track, as ``design`` reads them.
+    ``x64`` is the precision the runs scored in, as their files record it, not this process's.
 
     A superseded row is read beside its arm, under the same resample, and is not checked: its
     oracle is the one replaced. The seed-0 snapshot's value is printed only where its metric is
@@ -617,7 +622,7 @@ def summarise(
     }
     arms: dict[tuple[str, str], list[dict[str, Any]]] = {}
     superseded: dict[tuple[str, str], list[dict[str, Any]]] = {}
-    rounding = 0.0 if _versions()["x64"] else FLOAT32_ROUNDING
+    rounding = 0.0 if x64 else FLOAT32_ROUNDING
     for r in records:
         if r.get("superseded"):
             superseded.setdefault((r["track"], r["method"]), []).append(r)
@@ -956,7 +961,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(rescore(None if args.seed == "once" else int(args.seed), design, args.runs))
     else:
         records = load_records(design, args.runs, args.previous)
-        scored = summarise(records, design, args.previous)
+        scored = summarise(records, design, args.previous, x64=_versions()["x64"])
         print(save_frozen(scored, design, args.out, args.runs))
         for flip in rank_flips(scored):
             print(f"rank flip since seed 0 -- {flip}")
