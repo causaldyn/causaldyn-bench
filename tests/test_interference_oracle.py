@@ -47,4 +47,8 @@ def test_the_exact_allocation_completes_its_value_through_the_games_solve() -> N
 def test_no_arm_reads_below_the_exact_optimum() -> None:
     regrets = {r.method: r.value for r in ZoneIncentiveGame(seed=8).run()}
     assert all(regret >= -FLOAT32_ROUNDING for regret in regrets.values())
-    assert regrets["equilibrium-CHC"] > 0.0  # seed 8: the ascent ends short of the optimum
+    if jnp.zeros(()).dtype == jnp.float64:
+        # at x64 the ascent reaches the optimum on seed 8, to rounding
+        assert regrets["equilibrium-CHC"] == pytest.approx(0.0, abs=1e-12)
+    else:
+        assert regrets["equilibrium-CHC"] > 0.0  # in float32 it ends short of it
