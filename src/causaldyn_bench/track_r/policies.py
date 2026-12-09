@@ -12,7 +12,8 @@ floor and 1 keeps three scales at that end too, and a draw leaves the box less t
 wherever the rule sits. The dither is drawn ahead for the whole day from its own stream, so the draw
 a period gets does not depend on what ran before it.
 
-Only numpy is needed here, so the bench's tests read this file without FleetPy.
+Only numpy is needed here: the bench imports this file as ``causaldyn_bench.track_r.policies``, and
+FleetPy's day runner, ``scripts/fleetpy/day.py``, loads it by its path in FleetPy's environment.
 """
 
 from __future__ import annotations

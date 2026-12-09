@@ -1,0 +1,170 @@
+{
+ "fleetpy_commit": "c813728b6d188df8dd7fd5d3d36dcb0a55c898a2",
+ "data": {
+  "url": "https://zenodo.org/api/records/15187906/files/FleetPy_Manhattan.zip/content",
+  "md5": "8b11882ae9c6d87f666bf6e006806744",
+  "sha256": "d9e86f33645e5eec287d387f8d63ad41ddf41d4ef648138b65d636482e2c599e",
+  "bytes": 408878341
+ },
+ "case_study": {
+  "demand_folder": "data/demand/Manhattan_2018/matched/Manhattan_2019_corrected",
+  "files": 289,
+  "days": [
+   "2018-11-11",
+   "2018-11-12",
+   "2018-11-13",
+   "2018-11-14",
+   "2018-11-15",
+   "2018-11-16",
+   "2018-11-17",
+   "2018-11-18"
+  ],
+  "requests_a_day": {
+   "2018-11-11": 205095,
+   "2018-11-12": 213996,
+   "2018-11-13": 240755,
+   "2018-11-14": 249740,
+   "2018-11-15": 185181,
+   "2018-11-16": 245236,
+   "2018-11-17": 257593,
+   "2018-11-18": 209659
+  },
+  "samples": 160,
+  "sample_shares_percent": [
+   5,
+   10,
+   20,
+   50,
+   75
+  ],
+  "draws_a_share": 4,
+  "requests_a_5_percent_sample": {
+   "2018-11-11": 10255,
+   "2018-11-12": 10700,
+   "2018-11-13": 12038,
+   "2018-11-14": 12487,
+   "2018-11-15": 9259,
+   "2018-11-16": 12262,
+   "2018-11-17": 12880,
+   "2018-11-18": 10483
+  },
+  "other_files": {
+   "reservation variants of 2018-11-12 samples": 90,
+   "2018-11-12 reservation files": 30,
+   "the week's requests": 1
+  },
+  "zones": 8,
+  "nodes": 4411,
+  "travel_time_factor_a_day": {
+   "2018-11-11": 2.518707511433005,
+   "2018-11-12": 2.532810987436982,
+   "2018-11-13": 2.9525248873849192,
+   "2018-11-14": 3.057022619368175,
+   "2018-11-15": 3.70077827340331,
+   "2018-11-16": 2.7745852441127563,
+   "2018-11-17": 2.6035252754330473,
+   "2018-11-18": 2.3819674573953207
+  }
+ },
+ "check": {
+  "1_decided_once": true,
+  "2_fare_cent_error": 0.0,
+  "3_accept_iff_within_limit": true,
+  "4_largest_abs_z": 1.7548806367195227,
+  "4_zones": [
+   {
+    "zone": 0,
+    "n": 279,
+    "share": 0.7849462365591398,
+    "law": 0.8093919062964751,
+    "z": -1.0395704932383258
+   },
+   {
+    "zone": 1,
+    "n": 682,
+    "share": 0.718475073313783,
+    "law": 0.7016693768167929,
+    "z": 0.9592537912883089
+   },
+   {
+    "zone": 2,
+    "n": 193,
+    "share": 0.6062176165803109,
+    "law": 0.6126255904907436,
+    "z": -0.1827411521396291
+   },
+   {
+    "zone": 3,
+    "n": 9,
+    "share": 0.7777777777777778,
+    "law": 0.6018395093718288,
+    "z": 1.0782318074099828
+   },
+   {
+    "zone": 4,
+    "n": 1528,
+    "share": 0.8638743455497382,
+    "law": 0.8477454830316137,
+    "z": 1.7548806367195227
+   },
+   {
+    "zone": 5,
+    "n": 920,
+    "share": 0.866304347826087,
+    "law": 0.866046391058273,
+    "z": 0.022971695600219645
+   },
+   {
+    "zone": 6,
+    "n": 930,
+    "share": 0.8010752688172043,
+    "law": 0.8021024800690555,
+    "z": -0.07862599181070722
+   },
+   {
+    "zone": 7,
+    "n": 1086,
+    "share": 0.8333333333333334,
+    "law": 0.8305227200519101,
+    "z": 0.24687920227522828
+   }
+  ],
+  "5_riders": [
+   4600,
+   4600
+  ],
+  "5_fares_cents": [
+   3411893.0,
+   3411893.0
+  ]
+ },
+ "check_cost": {
+  "settings": "2018-11-12_sample_5_1.csv, 80 vehicles, factor 1, world 0, rider sd 0.4",
+  "started": "2026-12-09T19:30:31+02:00",
+  "ended": "2026-12-09T19:30:58+02:00",
+  "load_at_start": "1.50 1.34 1.63",
+  "load_at_end": "1.38 1.32 1.62",
+  "thermal_millidegrees_at_start": [
+   "80000",
+   "41000"
+  ],
+  "thermal_millidegrees_at_end": [
+   "83000",
+   "41000"
+  ],
+  "elapsed_wall": "0:26.86",
+  "user_seconds": 24.95,
+  "system_seconds": 1.49,
+  "cpu_percent": "98%",
+  "max_rss_kib": 2346644,
+  "scope_memory_peak_bytes": 2585440256
+ },
+ "machine": {
+  "host": "laptop, AMD Ryzen 7 5800HS, 8 cores / 16 threads, 38.6 GiB",
+  "dimm_layout": "not read (needs root)",
+  "bench_ready": "NOT READY at 2026-12-09T19:01:41+02:00: load 2.10 (another job's python at 102 %), swap 6 MiB, 17.6 GiB available, page cache 12.9 GiB, uptime 8.9 h",
+  "power": "governor performance, EPP performance, boost on, platform profile performance, AC",
+  "thp": "madvise",
+  "note": "a sizing figure for a compute budget, not a speed claim: other jobs ran beside it"
+ }
+}

@@ -1,15 +1,17 @@
 """Track R: one simulated day of FleetPy's Manhattan case study under a pricing policy.
 
 Runs in the environment ``scripts/fleetpy.txt`` pins, one day per process, with ``FLEETPY`` naming
-the clone ``fetch.py`` made:
+the clone ``fetch.py`` made (``just track-r-day``):
 
     FLEETPY=~/.cache/causaldyn-bench/fleetpy/FleetPy uv run --no-project --python 3.12 \\
-        --with-requirements scripts/fleetpy.txt python scripts/fleetpy/day.py \\
+        --with-requirements scripts/fleetpy.txt python -I scripts/fleetpy/day.py \\
         --policy '{"kind": "surge"}' --day-file 2018-11-12_sample_5_1.csv \\
         --world 0 --day 0 --vehicles 200 --out runs/surge_w0_d0
 
 FleetPy's ``src`` and this folder's ``dev`` go on the path before FleetPy is imported, since FleetPy
-looks for ``dev`` when it is first imported.
+looks for ``dev`` when it is first imported. The policies are the bench's own,
+``causaldyn_bench.track_r.policies``, loaded by their file's path: they need numpy alone, and the
+bench's package does not import in this environment.
 
 **The plant.** FleetPy's immediate-offer pooling operator, ``PoolingIRSOnly``, under
 ``ImmediateDecisionsSimulation``: each request is offered a pooled ride, if any vehicle can take it
@@ -21,7 +23,8 @@ this track prices and does not rebalance.
 
 **The fare.** The list fare is the 2018 New York yellow-cab meter's distance tariff, $2.50 plus
 $2.50 a mile, in FleetPy's cents and metres. The lever is a factor per origin zone of the
-12-minute zone system and per 15-minute period, from ``policies.py``, on ``[0.6, 2]``.
+12-minute zone system and per 15-minute period, from ``causaldyn_bench.track_r.policies``, on
+``[0.6, 2]``.
 
 **The riders.** A request takes an offer up to its ratio times the trip's list fare. A world draws
 each origin zone's median ratio once, from U[1.1, 1.6], and each request's ratio as that median
@@ -34,19 +37,25 @@ the day's roads, and the operator, which adopts it, would offer almost no one a 
 
 **Out:** ``decisions.csv``, one row per request; ``periods.npz``, per period and zone, the counts,
 fares and lost list fares, the vehicles idle at the period's start and the factors set, with the
-logger's status quo and clip flags when it ran; ``meta.json``, the run's settings and totals.
+logger's status quo and clip flags when it ran; ``meta.json``, the run's settings and totals, with
+the day's wall time, from building the simulation to its end, and the process's peak resident
+memory.
 """
 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
+import resource
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+POLICIES = HERE.parents[1] / "src" / "causaldyn_bench" / "track_r" / "policies.py"
 if "FLEETPY" not in os.environ:
     sys.exit("FLEETPY must name the FleetPy clone fetch.py made")
 FLEETPY = Path(os.environ["FLEETPY"]).expanduser().resolve()
@@ -55,12 +64,18 @@ os.chdir(FLEETPY)
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-import policies  # noqa: E402
 from dev import pricing  # noqa: E402
 from src.misc import config  # noqa: E402  # ty: ignore[import-not-found]
 from src.misc.init_modules import (  # noqa: E402  # ty: ignore[import-not-found]
     load_simulation_environment,
 )
+
+_SPEC = importlib.util.spec_from_file_location("policies", POLICIES)
+assert _SPEC is not None and _SPEC.loader is not None
+policies = importlib.util.module_from_spec(_SPEC)
+# dataclasses resolve a module's annotations through sys.modules
+sys.modules[_SPEC.name] = policies
+_SPEC.loader.exec_module(policies)
 
 NETWORK = "Manhattan_2019_corrected"
 DEMAND_DIR = FLEETPY / "data" / "demand" / "Manhattan_2018" / "matched" / NETWORK
@@ -223,6 +238,7 @@ def main() -> None:
     zones = int(zone_of_node().max()) + 1
     policy = policy_from(spec, world=args.world, day=args.day, zones=zones)
     out = args.out.expanduser().resolve()
+    started = time.perf_counter()
     book, _ = run_day(
         policy,
         name=out.name,
@@ -232,6 +248,7 @@ def main() -> None:
         vehicles=args.vehicles,
         sd=args.sd,
     )
+    wall_seconds = time.perf_counter() - started
     out.mkdir(parents=True, exist_ok=True)
     book.frame().to_csv(out / "decisions.csv")
     arrays = per_period(book)
@@ -257,6 +274,8 @@ def main() -> None:
         "accepted": int(arrays["accepted"].sum()),
         "fares_cents": float(arrays["fares"].sum()),
         "lost_list_fares_cents": float(arrays["lost_list_fares"].sum()),
+        "wall_seconds": wall_seconds,
+        "max_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps(meta))

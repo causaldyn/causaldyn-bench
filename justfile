@@ -360,3 +360,29 @@ track-m2-external workers="4":
 
 track-m2-external-pilot ranges workers="4":
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.external_arms --pilot --robyn-ranges {{ranges}} --workers {{workers}} --out results
+
+# ── Track R: FleetPy, a fare factor per zone and period ───────────────────────
+
+# Track R's plant: FleetPy at the commit scripts/fleetpy/fetch.py pins, cloned into `into`, and the
+# Manhattan case study's data, checked against the MD5 Zenodo publishes and unpacked into the clone;
+# the 409 MB archive stays in `archive`, a folder of its own. FleetPy's environment, never the lock.
+track-r-fetch into archive:
+    uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
+        python -I scripts/fleetpy/fetch.py --into {{into}} --archive-into {{archive}}
+
+# One simulated day of Track R -> `out`/{decisions.csv,periods.npz,meta.json}, meta.json with the
+# day's wall time and peak memory. `fleetpy` is the clone track-r-fetch made, `policy` a policy of
+# scripts/fleetpy/day.py as JSON, e.g. '{"kind": "surge"}'. One process on one core.
+track-r-day fleetpy policy day_file world day vehicles out:
+    FLEETPY={{fleetpy}} OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+        uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
+        python -I scripts/fleetpy/day.py --policy '{{policy}}' --day-file {{day_file}} \
+        --world {{world}} --day {{day}} --vehicles {{vehicles}} --out {{out}}
+
+# Track R's five plug-in checks on one day at a constant factor -> `out`/check.json. Exits 0 only
+# where all five hold.
+track-r-check fleetpy out factor="1" vehicles="80":
+    FLEETPY={{fleetpy}} OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+        uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
+        python -I scripts/fleetpy/check_day.py --factor {{factor}} --vehicles {{vehicles}} \
+        --out {{out}}

@@ -1,22 +1,13 @@
-"""Track R's pricing policies, read from ``scripts/fleetpy/policies.py`` without FleetPy: the status
-quo's surge rule, the logger's dither and its log, and the switchback's dispatch.
+"""Track R's pricing policies, without FleetPy: the status quo's surge rule, the logger's dither and
+its log, and the switchback's dispatch.
 """
 
-import importlib.util
-import sys
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-_PATH = Path(__file__).resolve().parents[1] / "scripts" / "fleetpy" / "policies.py"
-_SPEC = importlib.util.spec_from_file_location("track_r_policies", _PATH)
-assert _SPEC is not None and _SPEC.loader is not None
-policies = importlib.util.module_from_spec(_SPEC)
-# dataclasses resolve a module's annotations through sys.modules
-sys.modules[_SPEC.name] = policies
-_SPEC.loader.exec_module(policies)
+from causaldyn_bench.track_r import policies
 
 
 @dataclass

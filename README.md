@@ -33,6 +33,7 @@ closed-loop decision. Built on
 | **L** sequential intervention | which variables to set, and to what, at each step of DCBO's three synthetic dynamic SCMs | regret vs the per-step oracle, each step against the arm's own history | *the reference methods, on their own ground* — the track says where CHC cannot follow, and where DCBO cannot |
 | **O** off-policy evaluation | does `evaluate_plan`'s 95% interval cover a feedback plan's online cost, estimated from another policy's logs, on two Gymnasium plants CHC did not write | interval coverage over 500 replicates, against ±2 points of nominal | *the interval, not a method* — the track is the 0.8.0 evidence gate |
 | **Q** graph errors | the graph handed to `prescribe` is wrong: does the logger check flag it before a plan or its evaluation fails silently | silent-failure rate, with the flag read as a stop, over 200 replicates of nine worlds | *the check, not a method* — on 0.8.0 it earned its stop on one error of eight; on 0.20, scored on the tube's claim, on none; on 0.23.0 the logged draw's contrast earns it on three |
+| **R** pricing on a third-party fleet | a fare factor per origin zone and 15-minute period on FleetPy's Manhattan case study, the riders' price response the bench's | revenue a day while the accepted share of requests stays within 1 percentage point of the status quo's | *not run* — the library's public planners cannot state the decision |
 
 **Track H** (`causaldyn_bench.marketplace`, `just track-h`) learns where to spend an incentive
 budget from logs whose operator chased demand, in a market whose drivers move between zones. The
@@ -257,6 +258,46 @@ stop only where the dither contrast already does (collider latent). Track Q's tr
 rejected at about the size in seven worlds and on every panel in sticky and confounder AR, where
 no graph over the columns states the world. By construction, the worlds are CHC's. See
 `results/track_q_independences.md`.
+
+**Track R** (`causaldyn_bench.track_r`; `just track-r-fetch`, `track-r-day`, `track-r-check`)
+prices rides on a plant the project did not write: FleetPy (Engelhardt et al., TUM-VT, MIT licence)
+at a pinned commit, on its Manhattan case study's network and demand (Engelhardt and Dandl 2025,
+Zenodo 10.5281/zenodo.15187906, CC BY 4.0), which `scripts/fleetpy/fetch.py` downloads and checks
+against the MD5 Zenodo publishes; neither is copied here. Its label is "third-party fleet, network
+and demand; bench-written price response": the case study's demand holds no price response, so a
+rider takes an offer up to a lognormal multiple of the trip's list fare, whose median each world
+draws per zone. FleetPy's immediate-offer pooling operator serves the day, and the lever is a fare
+factor per origin zone, of eight, and per 15-minute period, on [0.6, 2]. FleetPy has no
+driver-supply model and the plant does not rebalance, so the track scores a price, not a driver
+incentive. FleetPy runs in its own environment, `scripts/fleetpy.txt`, never in this lock:
+`scripts/fleetpy/` is its side, one simulated day a process, and `causaldyn_bench.track_r.panel`
+reads the days' records into the library's panel. An arm from outside enters as a `(96, 8)` array
+of factors saved by `numpy.save` and run as the policy `{"kind": "schedule", "path": FILE}`.
+
+The case study holds 8 days, 2018-11-11 to 2018-11-18, of 185 181 to 257 593 requests each, and
+for each day 20 samples: 4 draws at each of 5, 10, 20, 50 and 75 % of its requests, the 5 % samples
+of 9 259 to 12 880. On 2018-11-12's first 5 % sample, 10 700 requests, at 80 vehicles and the list
+fare, the five plug-in checks of `scripts/fleetpy/check_day.py` hold as they did on 2026-10-04, to
+the same numbers: 4600 riders paying 3 411 893 cents, the largest `|z|` over the zones 1.75. That
+day took 27 s on one core and 2.2 GiB of resident memory at its peak, 2.4 GiB charged to its memory
+scope: a sizing figure, taken beside other jobs, not a speed claim (`results/track_r/plant.json`).
+
+**No arm has run.** The decision, the most revenue a day while the accepted share of requests
+stays within 1 percentage point of the status quo's, every factor on [0.6, 2], cannot be stated in
+causal-hybrid-control's public API (1.6.0, and its main of 2026-12-09). Every planner that fits a
+channel and certifies a plan minimises a set-point quadratic, ½(x − x*)ᵀQ(x − x*) + ½uᵀRu:
+`prescribe` through `Target` and `Lever.unit_cost`; `causal_plan`, `RecedingHorizon` and
+`chc.control`'s solvers through `QuadraticCost`; `ZoneDecision` through its own. None has a term
+linear in an outcome, or the product of a lever and an outcome, which revenue is: the factor times
+the list fare times the riders. Their constraints bound a state at every step (`Constraint`) or a
+sum of the levers (`PeriodBudget`, `LinearConstraint`), not a sum of outcomes over the day, which
+the guardrail is. The planners that maximise, `chc.allocation.allocate`,
+`chc.marketplace.pessimistic_equilibrium_allocation` and `chc.games.stackelberg_allocation`, spend
+a budget over channels or zones, not a price in a box, and the last fits and certifies nothing. Nor
+is a target set far above reach the objective: the channel `prescribe` fits is affine in the factor,
+so a revenue column fitted on it peaks on the box's faces, where under the riders' law a zone's
+revenue from the riders offered a ride peaks inside the box, at 0.748 times its median, 0.82 to
+1.20. The track waits for the library to state both.
 
 **Track N** (`causaldyn_bench.fold_design`) is the only track that varies nothing but the
 cross-fitting split, and its result is an ordering whose useful half is negative. On `C_12` with two
