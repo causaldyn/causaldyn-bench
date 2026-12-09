@@ -242,6 +242,21 @@ released) it rejects 0.035, 0.010, 0.040 and 0.030, at most the level, and 0.06 
 The power stays 1.000 on the mediator and the collider and rises from 0.80 to 0.92 on the omitted
 promotion. See `results/dither_persistence.md`.
 
+**Track Q, the graph's own independences** (`causaldyn_bench.graph_independence`,
+`just track-q-independences`) tests what each graph asserts. On version 3's 200 fitted panels a
+world, `CausalGraph.d_separated` lists the conditional independences a graph asserts among the
+columns at two adjacent periods, and `gcm_test` tests each, Holm over the list. The statements the
+wrong graph asserts and the world breaks are rejected on every panel in six worlds (chase, sticky,
+confounder AR, both colliders, non-ancestor), four of them beyond the logger check's and the
+dither contrast's. There are none in the omitted promotion drawn afresh, the log-only blind spot,
+or in the mediator turned parent, an orientation within one Markov equivalence class. The size, a
+world's own graph declared, is 0.053 [0.043, 0.065] over 1800 panels. The four worlds are those
+whose plans fail at about the control's rate, and read as Track Q's stop, the test beats a random
+stop only where the dither contrast already does (collider latent). Track Q's true graph itself
+fails: its base edge `supply -> wait` runs against the generator's `wait -> supply`, and the
+statement that edge makes is rejected on every panel. By construction, the worlds are CHC's. See
+`results/track_q_independences.md`.
+
 **Track N** (`causaldyn_bench.fold_design`) is the only track that varies nothing but the
 cross-fitting split, and its result is an ordering whose useful half is negative. On `C_12` with two
 clusters, over 120 draws: the variance-optimal design **ties** the graph-blind split that keeps units
@@ -471,6 +486,7 @@ just track-o                             # Track O, OPE coverage -> results/trac
 just track-p                             # Track P, drift false alarms -> results/track_p_v2.{md,json}
 just track-q                             # Track Q, graph errors -> results/track_q.{md,json}
 just track-q-v3                          # Track Q v3, the dither stop -> results/track_q_v3.{md,json}
+just track-q-independences               # Track Q, the graph's independences -> results/track_q_independences.{md,json}
 just dither-persistence fixed            # the dither contrast under persistence -> results/dither_persistence/
 just track-m2-lift                       # Track M v2, lift intervals -> results/track_m2_lift.{md,json}
 just track-m2-budgets-pilot              # Track M v2, budgets, the pilot -> results/track_m2_budgets_pilot.{md,json}
