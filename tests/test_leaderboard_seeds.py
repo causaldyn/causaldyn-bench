@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 import pytest
 
+from causaldyn_bench import leaderboard
 from causaldyn_bench.dcbo_track import ARMS, CHC
 from causaldyn_bench.leaderboard import (
     DESIGN,
@@ -26,10 +27,12 @@ from causaldyn_bench.leaderboard import (
     load_records,
     preregistration_line,
     rank_flips,
+    rescore,
     save_frozen,
     summarise,
 )
 from causaldyn_bench.oracles import LEADERBOARD, ORACLES, oracle_line
+from causaldyn_bench.tracks import TrackResult
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -261,3 +264,56 @@ def test_a_rank_that_flips_since_seed_0_is_named(design: Design) -> None:
     assert rank_flips(summarise(records, design, x64=False)) == [
         "C-effect: backdoor-CHC > naive -> naive > backdoor-CHC"
     ]
+
+
+def test_a_rescored_run_prints_the_replaced_oracle_beside_the_new_one(
+    design: Design, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``rescore`` swaps a run's rows of a replaced oracle for new ones and keeps the old beside
+    them; the board reads the old under the same resample in a column of its own, unchecked
+    (a superseded regret may be negative), and a run is rescored once only."""
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    versions = _versions()
+    old = {"no-incentive": 1.0, "equilibrium-CHC": -2e-7}
+    for seed in design.seeds:
+        rows = [_row(seed, "D-interference", m, v, metric="regret") for m, v in old.items()]
+        rows.append(_row(seed, "C-effect", "naive", 1.0))
+        (runs / f"seed-{seed}.json").write_text(json.dumps({**versions, "rows": rows}))
+    once = [_row(None, "D-adaptive-cv", "myopic", 1.0, metric="regret")]
+    (runs / "once.json").write_text(json.dumps({**versions, "rows": once}))
+
+    def fake(seed: int | None) -> tuple[list[TrackResult], dict[str, Any]]:
+        if seed is None:
+            check = {"optimum": 2.0, "bound": 2.0, "relaxed": 2.0, "early": 0.0}
+            return [TrackResult("D-adaptive-cv", "myopic", "regret", 1.5)], {"D-adaptive-cv": check}
+        rows = [
+            TrackResult("D-interference", "no-incentive", "regret", 1.2),
+            TrackResult("D-interference", "equilibrium-CHC", "regret", 0.1),
+        ]
+        return rows, {"D-interference": {"exact": 8.0, "multistart": 8.0 - 1e-3 * (seed == 3)}}
+
+    monkeypatch.setattr(leaderboard, "oracle_rows", fake)
+    for seed in (*design.seeds, None):
+        rescore(seed, design, runs)
+    with pytest.raises(ValueError, match="rescored already"):
+        rescore(1, design, runs)
+    payload = json.loads((runs / "seed-1.json").read_text())
+    assert [r["method"] for r in payload["rows"]] == ["naive", "no-incentive", "equilibrium-CHC"]
+    assert [r["value"] for r in payload["superseded"]] == list(old.values())
+
+    scored = {
+        (s.track, s.method): s for s in summarise(load_records(design, runs), design, x64=False)
+    }
+    chc = scored["D-interference", "equilibrium-CHC"]
+    assert chc.score.mean == pytest.approx(0.1)
+    assert chc.superseded is not None and chc.superseded.mean == pytest.approx(-2e-7)
+    assert scored["C-effect", "naive"].superseded is None
+    out = save_frozen(list(scored.values()), design, str(tmp_path / "results"), runs)
+    page = (out / "leaderboard.md").read_text()
+    section = page.split("## D-interference", 1)[1].split("## ", 1)[0]
+    assert "| previous oracle [95%] | seed 0, previous snapshot |" in section
+    assert "reaches it to 1e-6 at 19, falls short by at most 1.0e-03" in section
+    assert "previous oracle" not in page.split("## C-effect", 1)[1].split("## ", 1)[0]
+    cv = page.split("## D-adaptive-cv", 1)[1]
+    assert "| 1 | myopic **(best)** | 1.5000 | baseline | 1.0000 | 166.0176 |" in cv

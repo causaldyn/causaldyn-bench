@@ -71,22 +71,21 @@ ORACLES: dict[str, Oracle] = {
         (("causaldyn_bench.tracks", "b_true = system.b_true"),),
     ),
     "D-control": Oracle(
-        "closed-loop cost less the task oracle's, on pricing, inventory and support-shift",
-        "reference",
-        "pricing: the controllers' own one-step rule at the true effect, a heuristic reference "
-        "that two arms beat; inventory: the critical fractile of the true demand, scored on 5000 "
-        "common draws; support-shift: the planner's descent on the true plant, convex there",
+        "closed-loop cost less the task oracle's, on pricing (in expectation over noise paths), "
+        "inventory and support-shift",
+        "monte-carlo",
+        "pricing: the least expected cost of any policy that sees the state, the LQR policy's "
+        "Riccati value, checked in exact rationals; inventory: the critical fractile of the true "
+        "demand, scored on 5000 common draws; support-shift: the planner's descent on the true "
+        "plant, convex there",
         "chc",
         20,
         (
             (
-                "chc.research.benchmark",
-                "oracle_cost = self._closed_loop_cost(system, system.b_true",
+                "causaldyn_bench.pricing_oracle",
+                "def optimal_cost(task: PricingTask, system: ConfoundedLinearSystem) -> float:",
             ),
-            (
-                "chc.research.benchmark",
-                "is not the best policy: the rule ignores ``control_weight``",
-            ),
+            ("causaldyn_bench.tracks", "for name, regret in pricing_regrets(seed).items()"),
             (
                 "chc.research.benchmark",
                 "critical_ratio = self.stockout / (self.stockout + self.holding)",
@@ -96,7 +95,7 @@ ORACLES: dict[str, Oracle] = {
                 "its stationarity 8.4e-7 in float64, is the problem's minimum",
             ),
         ),
-        (("pricing", "reference"), ("inventory", "monte-carlo"), ("support-shift", "exact")),
+        (("pricing", "exact"), ("inventory", "monte-carlo"), ("support-shift", "exact")),
     ),
     "D-planner": Oracle(
         "realised cost on the true plant of each model-by-planner cell's plan, less the cheapest",
@@ -107,21 +106,31 @@ ORACLES: dict[str, Oracle] = {
         (("causaldyn_bench.shooting", "best = min(realised.values())"),),
     ),
     "D-adaptive-cv": Oracle(
-        "weighted queue cost of each GPU split over the horizon, less the oracle plan's",
-        "self",
-        "the same MPC run for three times the steps, so CHC-MPC's reading holds by construction",
+        "weighted queue cost of each GPU split over the horizon, less the cheapest plan's",
+        "exact",
+        "the cheapest plan, the optimum of the mixed-integer programme that states the queue, "
+        "solved to a MIP gap of 0; its linear relaxation's bound printed beside",
         "bench",
         1,
-        (("causaldyn_bench.adaptive_cv", "self.plan_mpc(steps=mpc_steps * 3)"),),
+        (
+            (
+                "causaldyn_bench.adaptive_cv",
+                "oracle_cost = float(self._cost_of_open_loop(jnp.asarray(self.exact_plan()",
+            ),
+            ("causaldyn_bench.adaptive_cv", 'options={"mip_rel_gap": 0.0},'),
+        ),
     ),
     "D-interference": Oracle(
-        "completed rides of the oracle allocation less each arm's, under driver migration",
-        "self",
-        "the same bilevel ascent run for three times the steps, so equilibrium-CHC's reading "
-        "holds by construction",
+        "completed rides of the optimal allocation less each arm's, under driver migration",
+        "exact",
+        "the split that completes the most rides at equilibrium, found exactly with the vertex "
+        "that certifies it; the bench's own multi-start never passes it",
         "bench",
         20,
-        (("causaldyn_bench.interference", "u_oracle = self.optimal_allocation(steps=steps * 3)"),),
+        (
+            ("causaldyn_bench.interference", "u_oracle = jnp.asarray(self.oracle_allocation()"),
+            ("chc.games", "Exact where the objective is completed rides and the budget a lump"),
+        ),
     ),
     "H-marketplace": Oracle(
         "completed rides of the optimal incentive split less each planner's, one market per seed",
@@ -216,12 +225,17 @@ ORACLES: dict[str, Oracle] = {
         (("causaldyn_bench.fold_design", '_TRUE = {"direct": 1.0, "spillover": 0.6}'),),
     ),
     "M-allocation": Oracle(
-        "lift over doing nothing at matched budget, audited on the true plant",
-        "none",
-        "a lift, not a regret: no optimum is computed",
+        "summed sales of the best schedule at the arm's own total spend less the arm's, audited "
+        "on the true plant",
+        "exact",
+        "the best schedule in the box at that spend, certified by its Frank-Wolfe gap: the "
+        "audited sales are concave in the schedule",
         "chc",
         20,
-        (("causaldyn_bench.allocation", 'TrackResult("M-allocation", method, "lift"'),),
+        (
+            ("causaldyn_bench.allocation", "def best_schedule(audit: MixAudit, total: float)"),
+            ("causaldyn_bench.allocation", 'TrackResult("M-allocation", method, "regret", regret)'),
+        ),
     ),
     **{
         f"L-dcbo-{scm}": Oracle(

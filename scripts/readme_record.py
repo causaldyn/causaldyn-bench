@@ -252,15 +252,17 @@ def track_n() -> str:
 
 
 def adaptive_cv() -> str:
-    rows = _board()["D-adaptive-cv"]
-    chc = rows["CHC-MPC"]
-    found = "no better plan" if chc == 0.0 else f"a plan `{_num(chc)}` better"
+    rows = _rows("D-adaptive-cv")
+    chc, before = rows["CHC-MPC"]["value"], rows["CHC-MPC"]["previous_oracle"]["mean"]
     return _paragraph(
         "On the board, a single instance because the task draws nothing, CHC-MPC's regret is "
-        f"`{_num(chc)}`, myopic's `{_num(rows['myopic'])}` and uniform's "
-        f"`{_num(rows['uniform'])}`. CHC-MPC's reading holds by construction: its oracle is the "
-        "same MPC run for three times the steps (`causaldyn_bench.adaptive_cv`), so it says the "
-        f"longer run found {found}, not that CHC-MPC matches an independent optimum."
+        f"`{_num(chc)}`, myopic's `{_num(rows['myopic']['value'])}` and uniform's "
+        f"`{_num(rows['uniform']['value'])}`, against the exact optimum: the cheapest plan of "
+        "the mixed-integer programme that states the queue (`AdaptiveCVTask.exact_plan`), whose "
+        "linear relaxation, early drops allowed, reaches the same cost, so early drops do not "
+        "pay. The oracle it replaced was the same MPC run for three times the steps, and "
+        f"CHC-MPC read `{_num(before)}` against it: the longer run found no better plan, and "
+        f"the optimum lies `{_num(chc - before)}` below both."
     )
 
 
@@ -270,8 +272,6 @@ def snapshot() -> str:
     stamp = c["naive"]["preregistration"]
     n = len(c["naive"]["seeds"])
     pricing = [d[m] for m in ("pricing/causal-CHC", "pricing/predictive-all")]
-    if not all(row["interval"][0] < 0.0 < row["interval"][1] for row in pricing):
-        raise ValueError("a pricing arm's interval no longer holds the reference: reword it")
     return _paragraph(
         "The committed board, [`results/leaderboard.md`](results/leaderboard.md), runs every "
         f"seeded track at the {n} seeds frozen in `{stamp['path']}` (SHA-256 "
@@ -281,13 +281,15 @@ def snapshot() -> str:
         f"{_mean(b['hybrid-CHC'])} against the tree's {_mean(b['tree-surrogate'])}, the "
         "strongest other arm, a paired difference of "
         f"{_mean(b['hybrid-CHC'], 'difference')}; causal wins C, {_mean(c['backdoor-CHC'])} "
-        f"against naive's {_mean(c['naive'])}. On D's pricing task causal-CHC and "
-        f"predictive-all read {_mean(pricing[0])} and {_mean(pricing[1])} against the oracle, a "
-        "heuristic reference: both intervals hold zero, so the seed-0 snapshot's reading of "
-        "both below the reference was one draw. Predictive-omitted blows up "
-        f"({_mean(d['pricing/predictive-omitted'])}), and CHC-MPC's `{_num(cv['CHC-MPC'])}` on "
-        "the adaptive-CV task, a single instance, holds by construction, its oracle being the "
-        f"same MPC run for three times the steps (myopic loses, `{_num(cv['myopic'])}`)."
+        f"against naive's {_mean(c['naive'])}. On D's pricing task, scored in expectation "
+        "against the optimum, the LQR policy's expected cost, causal-CHC and predictive-all "
+        f"read {_mean(pricing[0])} and {_mean(pricing[1])}, and the one-step rule at the true "
+        f"effect, the task's own oracle before, {_mean(d['pricing/true-effect-rule'])}; on one "
+        "noise path against that rule, the oracle replaced, the two read "
+        f"{_mean(pricing[0], 'previous_oracle')} and {_mean(pricing[1], 'previous_oracle')}. "
+        f"Predictive-omitted blows up ({_mean(d['pricing/predictive-omitted'])}), and CHC-MPC "
+        f"reads `{_num(cv['CHC-MPC'])}` on the adaptive-CV task, a single instance, against "
+        f"the exact optimum (myopic loses, `{_num(cv['myopic'])}`)."
     )
 
 

@@ -1,0 +1,56 @@
+/* D-adaptive-cv's exact oracle on an instance small enough to solve in exact rationals: the
+   values tests/test_adaptive_cv_oracle.py holds AdaptiveCVTask.exact_plan and relaxed_bound to.
+
+   Two streams, two ticks. Per tick t and stream i: compute al[t,i] >= 0 summing to the budget B,
+   frames processed p <= th * al, queue q in [0, qmax], drops d >= 0, and the balance
+   q[t,i] + d[t,i] + p[t,i] = q[t-1,i] + arr[t,i]. Cost sum w_i (cl q + cd d).
+   The exact programme adds the drop rule, a frame drops only from a full queue: with z[t,i] binary,
+   d <= M z and q >= qmax z. Its optimum is the minimum over the 2^4 settings of z of a linear
+   programme each; the relaxation drops the rule. At cd = cl a frame waiting both ticks costs
+   2 cl against one cd, so dropping it early pays in the relaxation and the two optima differ. */
+
+load("simplex")$
+ratprint: false$
+display2d: false$
+fails: 0$
+check(name, value) := if is(equal(value, 0)) then print("PASS", name)
+    else (fails: fails + 1, print("FAIL", name, value))$
+
+B: 1$ th: 2$ qmax: 2$ cl: 1$ cd: 1$
+w: [3, 1]$
+arr: matrix([3, 1], [2, 4])$
+M: qmax + 4$
+T: 2$ S: 2$
+
+v(name, t, i) := concat(name, t, i)$
+vars: flatten(makelist(makelist([v(al, t, i), v(p, t, i), v(q, t, i), v(d, t, i)], i, 1, S), t, 1, T))$
+cost: sum(sum(w[i] * (cl * v(q, t, i) + cd * v(d, t, i)), i, 1, S), t, 1, T)$
+base: append(
+    makelist(sum(v(al, t, i), i, 1, S) = B, t, 1, T),
+    flatten(makelist(makelist(
+        [v(p, t, i) <= th * v(al, t, i),
+         v(q, t, i) <= qmax,
+         v(q, t, i) + v(d, t, i) + v(p, t, i) =
+             (if t = 1 then 0 else v(q, t - 1, i)) + arr[t, i]],
+        i, 1, S), t, 1, T)))$
+
+relaxed: minimize_lp(cost, base, vars)$
+print("relaxation", relaxed[1])$
+
+/* every setting of the four binaries, z[t,i] = bit k of the setting */
+cells: flatten(makelist(makelist([t, i], i, 1, S), t, 1, T))$
+cells: makelist([cells[2 * k - 1], cells[2 * k]], k, 1, T * S)$
+rule(z) := flatten(makelist(
+    block([t: cells[k][1], i: cells[k][2]],
+        [v(d, t, i) <= M * z[k], v(q, t, i) >= qmax * z[k]]),
+    k, 1, T * S))$
+settings: makelist(makelist(mod(floor(n / 2^k), 2), k, 0, T * S - 1), n, 0, 2^(T * S) - 1)$
+solved: sublist(map(lambda([z], minimize_lp(cost, append(base, rule(z)), vars)), settings),
+    lambda([r], listp(r)))$
+exact: lmin(map(first, solved))$
+print("exact", exact)$
+
+check("the relaxation bounds the exact optimum", if is(relaxed[1] <= exact) then 0 else 1)$
+check("the drop rule binds on this instance", if is(relaxed[1] < exact) then 0 else 1)$
+
+if fails = 0 then print("ALL PASS") else print("FAILURES", fails)$
