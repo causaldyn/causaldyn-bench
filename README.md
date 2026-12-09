@@ -815,8 +815,9 @@ pinned instance of every seeded track. Track H's markets at seeds 1-20 were publ
 `results/track_h_markets_v4.md` before the freeze: they are not fresh, and the note under its table
 says so. D-adaptive-cv draws nothing and runs once; Track E keeps its 2026-08-31 to 2026-09-14
 latencies, recorded under load, and is not re-timed until a quiet machine. Both print as a single
-instance, no interval. The previous snapshot, one run at seed 0 on causal-hybrid-control 0.23.0,
-is kept as `results/leaderboard_seed0.json` and printed beside each arm for this release; between
+instance, no interval. The previous snapshot, one run at seed 0 on causal-hybrid-control 0.23.0
+(Track H's two equilibrium-CHC rows on 1.5.0, run again at `9481fe2`), is kept as
+`results/leaderboard_seed0.json` and printed beside each arm for this release; between
 it and the frozen run the library moved, which alone moves the hybrid's fit (Track A in-sample
 at seed 0: `0.0021` then, `0.0005` now on the same transitions). A float32 regret may read a few ulps below an oracle that bounds it
 (the expected planner on Track H's exact oracle, `−1.9e−6`); the board's check allows `1e−5`
