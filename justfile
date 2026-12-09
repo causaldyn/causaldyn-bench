@@ -249,6 +249,12 @@ track-q-v2 *args:
 track-q-v3 *args:
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.graph_errors_v3 --out results {{args}}
 
+# Track Q, the graph's own independences -> results/track_q_independences.{md,json}: on version 3's
+# fitted panels, the conditional independences each graph asserts among two adjacent periods'
+# columns, each tested by gcm_test, Holm over a graph's list. Reads results/track_q_v3.json.
+track-q-independences *args:
+    uv run python -u -m causaldyn_bench.graph_independence --out results {{args}}
+
 # Track Q v3's caveat -> results/dither_persistence/<label>--<settings>.json: one run of the
 # installed library, the dither contrast's size on the true graph at each persistence of the
 # promotion and its power where version 3's gate passed, on panels the same in every run. Pass
