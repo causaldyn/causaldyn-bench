@@ -184,6 +184,16 @@ leaderboard-render:
 leaderboard-rescore seed:
     uv run python -u -m causaldyn_bench.leaderboard rescore {{seed}}
 
+# Float32 against x64 on one pinned instance per track -> results/precision.{md,json}. Each
+# precision runs in a process of its own into results/precision_runs/, since JAX reads its
+# precision once per process; every instance is drawn at float64 and the float32 run reads its cast
+# (`causaldyn_bench.precision.pin_draws`), so a gap is the precision's and not another draw's.
+# Seed 1, the first frozen seed, with the `trees` and `gym` extras.
+precision:
+    uv run python -u -m causaldyn_bench.precision run
+    JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.precision run
+    uv run python -u -m causaldyn_bench.precision render
+
 # Track L against DCBO -> results/track_l.{md,json}. Minutes: sixty prescribe fits and the scoring.
 # At 64-bit, because the fit is load-bearing. The DCBO arms are read from results/track_l_dcbo.json,
 # which scripts/dcbo_reference.py writes in an isolated environment (its docstring has the setup),

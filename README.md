@@ -37,7 +37,8 @@ closed-loop decision. Built on
 **Track H** (`causaldyn_bench.marketplace`, `just track-h`) learns where to spend an incentive
 budget from logs whose operator chased demand, in a market whose drivers move between zones. The
 leaderboard scores one market; the track scores 30, and 30 more under `JAX_ENABLE_X64=1`, where each
-seed draws another market. Version 4 of the track, on causal-hybrid-control 1.5.0, scores them
+seed draws another market; [`results/precision.md`](results/precision.md) runs both precisions on
+one market drawn once. Version 4 of the track, on causal-hybrid-control 1.5.0, scores them
 against the exact oracle with four planners. Equilibrium-CHC plans through the equilibrium it fits
 to the logs, on its completions plus a pessimism tilt (`objective="tilted"`); equilibrium-CHC
 expected, through the same fitted equilibrium, maximises its expected completions under the fit's
@@ -498,6 +499,7 @@ just leaderboard-render                  # the frozen-seed board -> results/lead
 uv run pytest                            # smoke tests
 just check                               # the ladder ci.yml runs: format, lint, tests
 just track-h                             # Track H over 30 markets -> results/track_h_markets_v4{,_x64}.{md,json}
+just precision                           # float32 against x64 on one pinned instance -> results/precision.{md,json}
 just track-l                             # Track L against DCBO -> results/track_l.{md,json}
 just track-o                             # Track O, OPE coverage -> results/track_o_v2.{md,json}
 just track-p                             # Track P, drift false alarms -> results/track_p_v2.{md,json}
@@ -801,7 +803,8 @@ per-seed values beside its mean. Track A is scored held out, its in-sample score
 this release. Track N's seed `s` reads draws `120 s` to `120 s + 119`. Track L keeps its own ten
 seeds (its report is [`results/track_l.md`](results/track_l.md)); the board fits CHC at float32
 and the report at float64, so the two CHC rows on `stat` differ, and a line under each Track L
-table names both. Track H's markets at seeds 1-20 were published in
+table names both; [`results/precision.md`](results/precision.md) runs both precisions on one
+pinned instance of every seeded track. Track H's markets at seeds 1-20 were published in
 `results/track_h_markets_v4.md` before the freeze: they are not fresh, and the note under its table
 says so. D-adaptive-cv draws nothing and runs once; Track E keeps its 2026-08-31 to 2026-09-14
 latencies, recorded under load, and is not re-timed until a quiet machine. Both print as a single
@@ -894,6 +897,7 @@ the estimator would be distorting rather than de-confounding.
 # 0.6% -- two orders of magnitude inside the effect -- but 3000 Adam steps compound rounding into
 # the derivative of the fitted surface, and the physics-off arm's decay moves by 10x and changes
 # sign. An earlier float32 run is what produced the retracted numbers in results/ SS6.
+# results/precision.md lists this track among those whose instance it cannot pin, and why.
 JAX_ENABLE_X64=1 BOPTEST_URL=http://127.0.0.1:8000 uv run python -c \
   "from causaldyn_bench.boptest_causal import track_boptest_causal as t; print(t())"
 ```
@@ -1019,7 +1023,8 @@ log where the unadjusted fit returns `−1.053 ± 0.025` — the **sign backward
 and closes the loop within 3.1% of an oracle that the confounded controller misses by a factor of
 4800 while saturating the actuator on every step. Held-out one-step error ranks all of it backwards.
 Reproducing the seven digits needs `JAX_ENABLE_X64=1`; at JAX's default float32 the recovery is exact
-to six. See `results/pendulum_causal.md`.
+to six. See `results/pendulum_causal.md`, and [`results/precision.md`](results/precision.md) for the
+error against the truth at both precisions on one seed.
 
 ```python
 from causaldyn_bench.boptest import BOPTestClient, baseline_controller, run_episode
