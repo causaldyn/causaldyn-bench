@@ -29,7 +29,7 @@ ALLOWED = {
     "command": re.compile(r".+"),
     "bench_commit": re.compile(r"[0-9a-f]{7,40}|unknown"),
     "chc": re.compile(r"[0-9]+\.[0-9]+\.[0-9]+|none|unknown"),
-    "precision": re.compile(r"float32|float64|none|unknown"),
+    "precision": re.compile(r"float32|float64|both|none|unknown"),
     "machine": re.compile(r".+"),
 }
 # A path in backticks, in a link or in a recipe's comment; its `{md,json}` groups are expanded.

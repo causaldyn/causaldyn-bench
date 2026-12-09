@@ -15,7 +15,8 @@ path under `results/` that has no row. A result file is committed together with 
   re-rendering moves it; an edit to the prose does not.
 - `chc`: the causal-hybrid-control version the numbers were computed on; `none` where the library
   computed nothing.
-- `precision`: JAX's dtype, `float32` or `float64`; `none` where nothing was computed.
+- `precision`: JAX's dtype, `float32` or `float64`; `both` where the file compares runs at the
+  two; `none` where nothing was computed.
 - `machine`: the machine class, as `causaldyn_bench.scorecard.reproduce.machine_class` names it;
   `none` where nothing was computed.
 - `note`: where a value comes from when not from the file itself, and what else a reader needs.
