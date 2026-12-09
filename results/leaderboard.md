@@ -1,6 +1,6 @@
 # causaldyn-bench leaderboard
 
-Frozen seeds 1..20 (20) in `results/leaderboard_seeds.json` (SHA-256 `ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d`, committed in d316eab and signed in tag `leaderboard-seeds-v1`), fixed before the first was run and leaving out what was seen before: seed 0. Each arm of a seeded track reads its mean over the seeds with a 95% percentile interval from 10000 paired bootstrap resamples of seeds, one resample shared by every arm, difference and in-sample score of the track, and its paired difference from the track's baseline: the arm less the baseline, seed by seed. Track L brings its own seeds. "single instance, no interval" marks a track with one deterministic instance, or Track E, whose latencies are the previous snapshot's, not re-timed: a timing needs a quiet machine. The last column is the previous snapshot, one run at seed 0 (`results/leaderboard_seed0.json`), beside for one release; Track A's is in-sample, the score the held-out one replaced.
+Frozen seeds 1..20 (20) in `results/leaderboard_seeds.json` (SHA-256 `ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d`, committed in d316eab and signed in tag `leaderboard-seeds-v1`), fixed before the first was run and leaving out what was seen before: seed 0. Each arm of a seeded track reads its mean over the seeds with a 95% percentile interval from 10000 paired bootstrap resamples of seeds, one resample shared by every arm, difference and in-sample score of the track, and its paired difference from the track's baseline: the arm less the baseline, seed by seed. Track L brings its own seeds. "single instance, no interval" marks a track with one deterministic instance, or Track E, whose latencies are the previous snapshot's, not re-timed: a timing needs a quiet machine. The last column is the previous snapshot, one run at seed 0 (`results/leaderboard_seed0.json`), beside for one release; Track A's is in-sample, the score the held-out one replaced. Where a track's oracle was replaced after its seeds ran, "previous oracle" holds the same arms at the same seeds scored against the oracle it replaced, read under the same resample, for one release; the seed-0 column is left empty where the metric changed.
 
 ## A-onestep  (metric: rmse, lower is better)
 
@@ -50,23 +50,26 @@ seeds 1..20 (20); baseline naive
 
 pre-registration results/leaderboard_seeds.json, SHA-256 ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d, frozen in d316eab, signed tag leaderboard-seeds-v1
 
-oracle: reference on pricing, monte-carlo on inventory, exact on support-shift (pricing: the controllers' own one-step rule at the true effect, a heuristic reference that two arms beat; inventory: the critical fractile of the true demand, scored on 5000 common draws; support-shift: the planner's descent on the true plant, convex there); data generator: chc; seeds: 20
+oracle: exact on pricing, monte-carlo on inventory, exact on support-shift (pricing: the least expected cost of any policy that sees the state, the LQR policy's Riccati value, checked in exact rationals; inventory: the critical fractile of the true demand, scored on 5000 common draws; support-shift: the planner's descent on the true plant, convex there); data generator: chc; seeds: 20
 
-seeds 1..20 (20); baseline pricing/predictive-all, inventory/predictive-all, support-shift/greedy
+seeds 1..20 (20); baseline inventory/predictive-all, support-shift/greedy, pricing/predictive-all
 
-| rank | method | mean [95%] | minus baseline [95%] | seed 0, previous snapshot |
-|---|---|---|---|---|
-| 1 | pricing/causal-CHC **(best)** | -0.0006 [-0.0014, 0.0003] | -0.0000 [-0.0000, 0.0000] | -0.0025 |
-| 2 | pricing/predictive-all | -0.0006 [-0.0014, 0.0003] | baseline | -0.0025 |
-| 3 | pricing/oracle | 0.0000 [0.0000, 0.0000] | 0.0006 [-0.0003, 0.0014] | 0.0000 |
-| 4 | inventory/oracle | 0.0000 [0.0000, 0.0000] | -0.0000 [-0.0000, 0.0000] | 0.0000 |
-| 5 | support-shift/oracle | 0.0000 [0.0000, 0.0000] | -7.4206 [-7.4206, -7.4206] | 0.0000 |
-| 6 | inventory/predictive-all | 0.0000 [-0.0000, 0.0000] | baseline | 0.0000 |
-| 7 | inventory/causal-CHC | 0.0000 [-0.0000, 0.0000] | 0.0000 [-0.0000, 0.0000] | 0.0000 |
-| 8 | inventory/predictive-omitted | 1.1289 [1.1185, 1.1394] | 1.1289 [1.1185, 1.1394] | 1.0977 |
-| 9 | support-shift/pessimistic | 2.3588 [2.3075, 2.4119] | -5.0618 [-5.1131, -5.0087] | 2.4284 |
-| 10 | support-shift/greedy | 7.4206 [7.4206, 7.4206] | baseline | 7.4206 |
-| 11 | pricing/predictive-omitted | 13792.7017 [13774.4135, 13811.2142] | 13792.7023 [13774.4145, 13811.2144] | 13735.4927 |
+| rank | method | mean [95%] | minus baseline [95%] | previous oracle [95%] | seed 0, previous snapshot |
+|---|---|---|---|---|---|
+| 1 | inventory/oracle **(best)** | 0.0000 [0.0000, 0.0000] | -0.0000 [-0.0000, 0.0000] |  | 0.0000 |
+| 2 | support-shift/oracle | 0.0000 [0.0000, 0.0000] | -7.4206 [-7.4206, -7.4206] |  | 0.0000 |
+| 3 | pricing/oracle | 0.0000 [0.0000, 0.0000] | -0.0009 [-0.0012, -0.0007] | 0.0000 [0.0000, 0.0000] | 0.0000 |
+| 4 | inventory/predictive-all | 0.0000 [-0.0000, 0.0000] | baseline |  | 0.0000 |
+| 5 | inventory/causal-CHC | 0.0000 [-0.0000, 0.0000] | 0.0000 [-0.0000, 0.0000] |  | 0.0000 |
+| 6 | pricing/causal-CHC | 0.0009 [0.0007, 0.0012] | -0.0000 [-0.0000, 0.0000] | -0.0006 [-0.0014, 0.0003] | -0.0025 |
+| 7 | pricing/predictive-all | 0.0009 [0.0007, 0.0012] | baseline | -0.0006 [-0.0014, 0.0003] | -0.0025 |
+| 8 | pricing/true-effect-rule | 0.0010 [0.0010, 0.0010] | 0.0001 [-0.0002, 0.0003] |  |  |
+| 9 | inventory/predictive-omitted | 1.1289 [1.1185, 1.1394] | 1.1289 [1.1185, 1.1394] |  | 1.0977 |
+| 10 | support-shift/pessimistic | 2.3588 [2.3075, 2.4119] | -5.0618 [-5.1131, -5.0087] |  | 2.4284 |
+| 11 | support-shift/greedy | 7.4206 [7.4206, 7.4206] | baseline |  | 7.4206 |
+| 12 | pricing/predictive-omitted | 13801.9243 [13800.7506, 13802.8259] | 13801.9234 [13800.7497, 13802.8251] | 13792.7017 [13774.4135, 13811.2142] | 13735.4927 |
+
+Pricing is scored against its optimum: the least expected cost any controller that sees the state reaches, 4.629697, the LQR policy's Riccati value (`causaldyn_bench.pricing_oracle`; `scripts/pricing_lqr.mac` checks it in exact rationals). Each controller's regret is its expected cost over noise paths less that, so it cannot fall below 0 and only the log's draw moves it. `pricing/oracle` is the LQR policy; `pricing/true-effect-rule` is the controllers' one-step rule at the true effect, the task's own oracle before, 0.001028 above the optimum because it ignores the control weight. The previous oracle column scores the same arms on one noise path against that rule.
 
 ## D-planner  (metric: regret, lower is better)
 
@@ -84,20 +87,6 @@ seeds 1..20 (20); baseline known_only/gradient
 | 4 | hybrid/cem | 0.0031 [0.0019, 0.0047] | -1.7136 [-1.7149, -1.7121] | 0.0038 |
 | 5 | known_only/gradient | 1.7168 [1.7168, 1.7168] | baseline | 1.7168 |
 | 6 | known_only/cem | 1.7175 [1.7161, 1.7185] | 0.0007 [-0.0006, 0.0017] | 1.7179 |
-
-## D-interference  (metric: regret, lower is better)
-
-pre-registration results/leaderboard_seeds.json, SHA-256 ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d, frozen in d316eab, signed tag leaderboard-seeds-v1
-
-oracle: self (the same bilevel ascent run for three times the steps, so equilibrium-CHC's reading holds by construction); data generator: bench; seeds: 20
-
-seeds 1..20 (20); baseline no-incentive
-
-| rank | method | mean [95%] | minus baseline [95%] | seed 0, previous snapshot |
-|---|---|---|---|---|
-| 1 | equilibrium-CHC **(best)** | 0.0691 [0.0072, 0.1468] | -0.9898 [-1.1471, -0.8199] | 0.0000 |
-| 2 | no-incentive | 1.0588 [0.8582, 1.2522] | baseline | 1.1451 |
-| 3 | naive-uplift | 1.5463 [1.2984, 1.7847] | 0.4874 [0.2069, 0.7550] | 1.9274 |
 
 ## H-marketplace  (metric: regret, lower is better)
 
@@ -248,34 +237,38 @@ seeds 1..20 (20); baseline random units
 | 4 | contiguous folds | 1.2709 [1.2302, 1.3116] | 0.2709 [0.2302, 0.3116] | 1.3304 |
 | 5 | neighbour exclusion | 1.5360 [1.4745, 1.5984] | 0.5360 [0.4745, 0.5984] | 1.6310 |
 
-## M-allocation  (metric: lift, higher is better)
+## D-interference  (metric: regret, lower is better)
 
 pre-registration results/leaderboard_seeds.json, SHA-256 ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d, frozen in d316eab, signed tag leaderboard-seeds-v1
 
-oracle: none (a lift, not a regret: no optimum is computed); data generator: chc; seeds: 20
+oracle: exact (the split that completes the most rides at equilibrium, found exactly with the vertex that certifies it; the bench's own multi-start never passes it); data generator: bench; seeds: 20
+
+seeds 1..20 (20); baseline no-incentive
+
+| rank | method | mean [95%] | minus baseline [95%] | previous oracle [95%] | seed 0, previous snapshot |
+|---|---|---|---|---|---|
+| 1 | equilibrium-CHC **(best)** | 0.0746 [0.0115, 0.1532] | -0.9898 [-1.1471, -0.8199] | 0.0691 [0.0072, 0.1468] | 0.0000 |
+| 2 | no-incentive | 1.0644 [0.8606, 1.2618] | baseline | 1.0588 [0.8582, 1.2522] | 1.1451 |
+| 3 | naive-uplift | 1.5518 [1.3023, 1.7918] | 0.4874 [0.2069, 0.7550] | 1.5463 [1.2984, 1.7847] | 1.9274 |
+
+The oracle is the exact optimum (`chc.games.exact_congestion_allocation`, `ZoneIncentiveGame.oracle_allocation`), read through the same equilibrium solve as every arm. The bench's own float64 multi-start (`multistart_allocation`, 20 seeds) reaches it to 1e-6 at 17, falls short by at most 6.7e-06 at the others and passes it at none by more than 4.4e-15. The previous oracle column is the same ascent run three times as long.
+
+## M-allocation  (metric: regret, lower is better)
+
+pre-registration results/leaderboard_seeds.json, SHA-256 ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d, frozen in d316eab, signed tag leaderboard-seeds-v1
+
+oracle: exact (the best schedule in the box at that spend, certified by its Frank-Wolfe gap: the audited sales are concave in the schedule); data generator: chc; seeds: 20
 
 seeds 1..20 (20); baseline myopic-greedy
 
-| rank | method | mean [95%] | minus baseline [95%] | seed 0, previous snapshot |
-|---|---|---|---|---|
-| 1 | CHC-adjusted **(best)** | 48.7969 [48.3082, 49.3147] | 0.5410 [0.1669, 0.8782] | 48.4308 |
-| 2 | myopic-greedy | 48.2559 [47.6450, 48.8872] | baseline | 47.7267 |
-| 3 | equal-split | 45.7800 [45.1987, 46.3505] | -2.4758 [-2.6132, -2.3571] | 45.3731 |
-| 4 | naive-MMM | 35.1207 [33.8304, 36.3167] | -13.1352 [-14.4695, -11.8697] | 37.1418 |
+| rank | method | mean [95%] | minus baseline [95%] | previous oracle [95%] | seed 0, previous snapshot |
+|---|---|---|---|---|---|
+| 1 | CHC-adjusted **(best)** | 3.6676 [3.4033, 3.9251] | -0.5410 [-0.8782, -0.1669] | 48.7969 [48.3082, 49.3147] |  |
+| 2 | myopic-greedy | 4.2086 [4.0232, 4.3612] | baseline | 48.2559 [47.6450, 48.8872] |  |
+| 3 | naive-MMM | 6.0886 [5.5257, 6.6157] | 1.8800 [1.2795, 2.4387] | 35.1207 [33.8304, 36.3167] |  |
+| 4 | equal-split | 6.6845 [6.6088, 6.7588] | 2.4758 [2.3571, 2.6132] | 45.7800 [45.1987, 46.3505] |  |
 
-## D-adaptive-cv  (metric: regret, lower is better)
-
-pre-registration results/leaderboard_seeds.json, SHA-256 ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d, frozen in d316eab, signed tag leaderboard-seeds-v1
-
-oracle: self (the same MPC run for three times the steps, so CHC-MPC's reading holds by construction); data generator: bench; seeds: 1
-
-single instance, no interval; baseline myopic
-
-| rank | method | value | minus baseline | seed 0, previous snapshot |
-|---|---|---|---|---|
-| 1 | CHC-MPC **(best)** | 0.0000 | -166.0176 | 0.0000 |
-| 2 | myopic | 166.0176 | baseline | 166.0176 |
-| 3 | uniform | 330.3924 | 164.3748 | 330.3924 |
+The regret is the best schedule's summed sales at the arm's own total spend less the arm's (`causaldyn_bench.allocation.best_schedule`): the audited sales are concave in the schedule, and each best schedule's Frank-Wolfe gap certifies it, at most 5.2e-08 over 80 schedules. The previous oracle column is the lift over doing nothing the track printed before it had one, higher better. Naive-MMM's under-investment is in that lift and not in its regret, which prices its allocation only.
 
 ## L-dcbo-stat  (metric: regret, lower is better)
 
@@ -330,6 +323,22 @@ seeds 0..9 (10) (the track's own); baseline DCBO
 | 5 | CHC-prescribe | 8.7150 [6.4965, 10.9335] | 7.3205 [4.8057, 9.8333] | 8.7150 |
 
 CHC-prescribe fitted at float32, the precision this page ran at; `results/track_l.md` fits it at float64 (`just track-l`) and reads 8.7150.
+
+## D-adaptive-cv  (metric: regret, lower is better)
+
+pre-registration results/leaderboard_seeds.json, SHA-256 ec079a6611c6e4445a2ade577142484d6294eff4f8c51ccec8e650000e55d67d, frozen in d316eab, signed tag leaderboard-seeds-v1
+
+oracle: exact (the cheapest plan, the optimum of the mixed-integer programme that states the queue, solved to a MIP gap of 0; its linear relaxation's bound printed beside); data generator: bench; seeds: 1
+
+single instance, no interval; baseline myopic
+
+| rank | method | value | minus baseline | previous oracle | seed 0, previous snapshot |
+|---|---|---|---|---|---|
+| 1 | CHC-MPC **(best)** | 1.0713 | -166.0176 | 0.0000 | 0.0000 |
+| 2 | myopic | 167.0889 | baseline | 166.0176 | 166.0176 |
+| 3 | uniform | 331.4637 | 164.3748 | 330.3924 | 330.3924 |
+
+The oracle is the exact optimum of the mixed-integer programme that states the queue (`AdaptiveCVTask.exact_plan`, HiGHS): 210.8020, dual bound 210.8020. The linear relaxation, the rule that a frame drops only from a full queue taken out, bounds the optimum at 210.8020 and drops 1.55 frames early to get there, so the certified gap is 0.0000: an early drop does not pay here. The previous oracle column is the same MPC run for three times the steps.
 
 ## E-systems  (metric: solve_ms, lower is better)
 

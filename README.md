@@ -19,7 +19,7 @@ closed-loop decision. Built on
 | **C** counterfactual | `x_{t+1}(do(u))` under confounding | \|effect − truth\| | causal / Double ML |
 | **D** control | `u_t = π(x_t)` under constraints | regret vs oracle | causal hybrid controller |
 | **D-planner** planner vs model | the same objective planned by a gradient and by a sampler, on three models | regret on the true plant | *neither* — the model axis decides it |
-| **D-interference** zone incentives | a fixed incentive budget over zones whose drivers migrate between them, so one zone's incentive moves its neighbours' supply (SUTVA fails) | completed-ride regret vs the same equilibrium-aware ascent run three times as long | equilibrium-aware CHC, by construction: the reference is its own ascent run longer, so its zero says the ascent converged; the SUTVA-naive uplift does worse than no incentive at all |
+| **D-interference** zone incentives | a fixed incentive budget over zones whose drivers migrate between them, so one zone's incentive moves its neighbours' supply (SUTVA fails) | completed-ride regret vs the exact equilibrium optimum (`chc.games.exact_congestion_allocation`, cross-checked by a multi-start search the bench wrote) | equilibrium-aware CHC, though its ascent ends short of the optimum at some seeds; the SUTVA-naive uplift does worse than no incentive at all |
 | **E** systems | control-solve latency | ms (min of 7, after 2 warm-ups) | the known-only model — fewer terms to differentiate, same compiled solver |
 | **F** structure | which lagged parents drive the target, under confounding + autocorrelation | F1 / control payoff | discovery-informed residual |
 | **G** dynamic effect | the impulse response `∂x_{t+h}/∂u_t`, not just `h = 1` | IRF error / control payoff | structured (Levinson) IRF |
@@ -304,7 +304,13 @@ at every seed but small, `+0.25…+1.54`, under 3.3% of the CHC schedule's lift 
 schedule and the myopic rule each beat the equal split at 8 of 8. These numbers replace a run
 recorded before causal-hybrid-control 0.15 (`46.43`, `46.11`, `44.09`, `36.49`), where the
 horizon's `+0.3` changed sign across the seeds; the library's fit and planner have changed since,
-and the difference was not traced to one change.
+and the difference was not traced to one change. The leaderboard reads the track against an
+optimum: an arm's regret is the summed sales of the best schedule at the arm's own total spend less
+its own. The audited sales are concave in the schedule (every RK4 stage weight is positive,
+`scripts/mmm_rk4_weights.mac`), so each best schedule is certified by its Frank-Wolfe gap
+(`causaldyn_bench.allocation.best_schedule`). The board prints the lift it read before beside the
+regret for one release: the confounded arm's under-investment is in that lift, while its regret
+prices its allocation alone.
 
 And the design that makes the horizon pay is one line, which is what makes the small gain above a
 measurement rather than an absence. A myopic rule loses when the carryover ordering **contradicts** the immediate one — not
@@ -448,10 +454,12 @@ known, bursty arrivals and heterogeneous priorities. A priority-blind, load-prop
 crowds out critical streams; the constrained CHC-MPC plans over the known dynamics.
 
 <!-- record:adaptive-cv -->
-On the board, a single instance because the task draws nothing, CHC-MPC's regret is `0.0000`,
-myopic's `166.0176` and uniform's `330.3924`. CHC-MPC's reading holds by construction: its oracle is
-the same MPC run for three times the steps (`causaldyn_bench.adaptive_cv`), so it says the longer
-run found no better plan, not that CHC-MPC matches an independent optimum.
+On the board, a single instance because the task draws nothing, CHC-MPC's regret is `1.0713`,
+myopic's `167.0889` and uniform's `331.4637`, against the exact optimum: the cheapest plan of the
+mixed-integer programme that states the queue (`AdaptiveCVTask.exact_plan`), whose linear
+relaxation, early drops allowed, reaches the same cost, so early drops do not pay. The oracle it
+replaced was the same MPC run for three times the steps, and CHC-MPC read `0.0000` against it: the
+longer run found no better plan, and the optimum lies `1.0713` below both.
 <!-- /record:adaptive-cv -->
 
 **Track D-planner** (`causaldyn_bench.shooting`) exists to let CHC lose. Cross-entropy-method
@@ -763,31 +771,28 @@ the 20 seeds frozen in `results/leaderboard_seeds.json` (SHA-256
 95% paired bootstrap interval over seeds and its paired difference from the track's baseline. Hybrid
 wins B-rollout, `0.0112 [0.0068, 0.0169]` against the tree's `0.1940 [0.1416, 0.2588]`, the
 strongest other arm, a paired difference of `−0.1829 [−0.2473, −0.1317]`; causal wins C,
-`0.0012 [0.0009, 0.0015]` against naive's `1.1985 [1.1972, 1.1996]`. On D's pricing task causal-CHC
-and predictive-all read `−0.0006 [−0.0014, 0.0003]` and `−0.0006 [−0.0014, 0.0003]` against the
-oracle, a heuristic reference: both intervals hold zero, so the seed-0 snapshot's reading of both
-below the reference was one draw. Predictive-omitted blows up
-(`13792.7017 [13774.4135, 13811.2142]`), and CHC-MPC's `0.0000` on the adaptive-CV task, a single
-instance, holds by construction, its oracle being the same MPC run for three times the steps (myopic
-loses, `166.0176`).
+`0.0012 [0.0009, 0.0015]` against naive's `1.1985 [1.1972, 1.1996]`. On D's pricing task, scored in
+expectation against the optimum, the LQR policy's expected cost, causal-CHC and predictive-all read
+`0.0009 [0.0007, 0.0012]` and `0.0009 [0.0007, 0.0012]`, and the one-step rule at the true effect,
+the task's own oracle before, `0.0010 [0.0010, 0.0010]`; on one noise path against that rule, the
+oracle replaced, the two read `−0.0006 [−0.0014, 0.0003]` and `−0.0006 [−0.0014, 0.0003]`.
+Predictive-omitted blows up (`13801.9243 [13800.7506, 13802.8259]`), and CHC-MPC reads `1.0713` on
+the adaptive-CV task, a single instance, against the exact optimum (myopic loses, `167.0889`).
 <!-- /record:snapshot -->
 
 <!-- record:rank-flips -->
-Between the seed-0 snapshot and the mean over the 20 frozen seeds the order of two arms flips 6
+Between the seed-0 snapshot and the mean over the 20 frozen seeds the order of two arms flips 5
 times: A-onestep, `dlm` now ahead of `tree-surrogate` (seed 0 `0.0447` against `0.0335`, mean
 `0.0417` against `0.0580`, tree-surrogate less dlm `+0.0163 [0.0140, 0.0185]`); B-rollout,
 `tree-surrogate` now ahead of `dlm` (seed 0 `0.4652` against `0.3563`, mean `0.1940` against
-`0.2999`, dlm less tree-surrogate `+0.1059 [0.0490, 0.1512]`); D-control, `pricing/causal-CHC` now
-ahead of `pricing/predictive-all` (seed 0 `−0.0025` against `−0.0025`, mean `−0.0006` against
-`−0.0006`, pricing/causal-CHC less pricing/predictive-all `−0.0000 [−0.0000, 0.0000]`);
-H-marketplace, `naive-causal` now ahead of `predictive-MOPO` (seed 0 `3.4957` against `3.2436`, mean
-`1.4503` against `1.9283`, predictive-MOPO less naive-causal `+0.4780 [0.1956, 0.7640]`);
-H-marketplace, `equilibrium-CHC expected` now ahead of `equilibrium-CHC` (seed 0 `0.1029` against
-`0.1020`, mean `0.0346` against `0.0974`); N-fold-spillover, `designed folds (chc)` now ahead of
-`random units` (seed 0 `1.0034` against `1.0000`, mean `0.9895` against `1.0000`, designed folds
-(chc) less random units `−0.0105 [−0.0345, 0.0141]`). Track A's seed 0 is in-sample, its mean held
-out. A pair equal to four decimals, or whose paired difference holds zero, is a tie, not an
-ordering.
+`0.2999`, dlm less tree-surrogate `+0.1059 [0.0490, 0.1512]`); H-marketplace, `naive-causal` now
+ahead of `predictive-MOPO` (seed 0 `3.4957` against `3.2436`, mean `1.4503` against `1.9283`,
+predictive-MOPO less naive-causal `+0.4780 [0.1956, 0.7640]`); H-marketplace,
+`equilibrium-CHC expected` now ahead of `equilibrium-CHC` (seed 0 `0.1029` against `0.1020`, mean
+`0.0346` against `0.0974`); N-fold-spillover, `designed folds (chc)` now ahead of `random units`
+(seed 0 `1.0034` against `1.0000`, mean `0.9895` against `1.0000`, designed folds (chc) less random
+units `−0.0105 [−0.0345, 0.0141]`). Track A's seed 0 is in-sample, its mean held out. A pair equal
+to four decimals, or whose paired difference holds zero, is a tie, not an ordering.
 <!-- /record:rank-flips -->
 
 Each seed ran in a process of its own on causal-hybrid-control 1.6.0, float32, with the `trees`
