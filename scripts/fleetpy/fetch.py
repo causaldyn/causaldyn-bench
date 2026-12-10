@@ -6,9 +6,10 @@ CC BY 4.0) is downloaded, checked against the MD5 Zenodo publishes for it, and u
 clone's ``data`` folder, as FleetPy's README asks. Neither is copied into this repository.
 
     uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \\
-        python scripts/fleetpy/fetch.py --into ~/.cache/causaldyn-bench/fleetpy
+        python -I scripts/fleetpy/fetch.py --into ~/.cache/causaldyn-bench/fleetpy
 
 The archive is 409 MB and unpacks to 1.0 GB. A second run finds both in place and does nothing.
+``--archive-into`` keeps the archive in a folder of its own, apart from the clone.
 """
 
 from __future__ import annotations
@@ -92,11 +93,16 @@ def main() -> None:
     parser.add_argument(
         "--into", type=Path, required=True, help="a folder for FleetPy and the data"
     )
+    parser.add_argument(
+        "--archive-into", type=Path, help="a folder for the data's archive; --into when omitted"
+    )
     args = parser.parse_args()
     into = args.into.expanduser().resolve()
-    into.mkdir(parents=True, exist_ok=True)
+    archive_into = (args.archive_into or args.into).expanduser().resolve()
+    for folder in (into, archive_into):
+        folder.mkdir(parents=True, exist_ok=True)
     fleetpy = clone(into)
-    unpack(download(into), fleetpy)
+    unpack(download(archive_into), fleetpy)
     print(fleetpy)
 
 

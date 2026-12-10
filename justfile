@@ -390,3 +390,60 @@ track-m2-external workers="4":
 
 track-m2-external-pilot ranges workers="4":
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.external_arms --pilot --robyn-ranges {{ranges}} --workers {{workers}} --out results
+
+# ── Track R: FleetPy, a fare factor per zone and period ───────────────────────
+
+# Track R's plant: FleetPy at the commit scripts/fleetpy/fetch.py pins, cloned into `into`, and the
+# Manhattan case study's data, checked against the MD5 Zenodo publishes and unpacked into the clone;
+# the 409 MB archive stays in `archive`, a folder of its own. FleetPy's environment, never the lock.
+track-r-fetch into archive:
+    uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
+        python -I scripts/fleetpy/fetch.py --into {{into}} --archive-into {{archive}}
+
+# One simulated day of Track R -> `out`/{decisions.csv,periods.npz,meta.json}, meta.json with the
+# day's wall time and peak memory. `fleetpy` is the clone track-r-fetch made, `policy` a policy of
+# scripts/fleetpy/day.py as JSON, e.g. '{"kind": "surge"}'. One process on one core.
+track-r-day fleetpy policy day_file world day vehicles out:
+    FLEETPY={{fleetpy}} OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+        uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
+        python -I scripts/fleetpy/day.py --policy '{{policy}}' --day-file {{day_file}} \
+        --world {{world}} --day {{day}} --vehicles {{vehicles}} --out {{out}}
+
+# Track R's five plug-in checks on one day at a constant factor -> `out`/check.json. Exits 0 only
+# where all five hold.
+track-r-check fleetpy out factor="1" vehicles="80":
+    FLEETPY={{fleetpy}} OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+        uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \
+        python -I scripts/fleetpy/check_day.py --factor {{factor}} --vehicles {{vehicles}} \
+        --out {{out}}
+
+# Track R's runs for `worlds` (0 the development world, 900-907 the pilot's) under `root`: the
+# logger's days, every arm's plan for each scored day, the arms' days and the score, root/score.md;
+# resumable. `wrap` prefixes each FleetPy day's command, a memory scope for one; `parallel` days run
+# at once, each on one core.
+track-r-campaign fleetpy root worlds parallel="1" wrap="" logging_days="16" scored_days="16":
+    uv run python -m causaldyn_bench.track_r.campaign {{root}} --fleetpy {{fleetpy}} \
+        --worlds {{worlds}} --parallel {{parallel}} --wrap '{{wrap}}' \
+        --logging-days {{logging_days}} --scored-days {{scored_days}}
+
+# Track R's pilot sized: each hypothesis's worlds for power 0.8 from the pilot's spread of world
+# means, and K2 at the compute cap, to results/track_r/pilot/power.md; and the redesign K2 allowed,
+# sample 3 of each date, to results/track_r/pilot/eight-days/power.md. `cpu_seconds`: each pilot
+# run's user and system seconds, comma-separated.
+track-r-power pilot cpu_seconds:
+    uv run python -m causaldyn_bench.track_r.power {{pilot}} --cpu-seconds {{cpu_seconds}} \
+        --out results/track_r/pilot
+    uv run python -m causaldyn_bench.track_r.power {{pilot}} --cpu-seconds {{cpu_seconds}} \
+        --days 16,18,20,22,24,26,28,30 --out results/track_r/pilot/eight-days
+
+# Track R's scored run on `worlds` under `root`, as results/track_r/preregistration.md fixes it:
+# resumable, and no score is written until `track-r-verdicts` reads the run once, at its end.
+track-r-scored fleetpy root worlds parallel="1" wrap="":
+    uv run python -m causaldyn_bench.track_r.campaign {{root}} --fleetpy {{fleetpy}} \
+        --worlds {{worlds}} --parallel {{parallel}} --wrap '{{wrap}}' --no-score \
+        --scored-samples 3 --scored-days 8
+
+# Track R's scored run read under its pre-registration, to results/track_r/scored/verdicts.md.
+track-r-verdicts root:
+    uv run python -m causaldyn_bench.track_r.verdicts {{root}} \
+        --preregistration results/track_r/preregistration.md --out results/track_r/scored

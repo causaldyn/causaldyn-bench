@@ -1,0 +1,77 @@
+{
+ "delta_cents": 27526.0578125,
+ "alpha": 0.025,
+ "power": 0.8,
+ "pilot_worlds": 8,
+ "cpu_seconds": [
+  6023.58,
+  5867.88,
+  5759.72,
+  7206.29
+ ],
+ "cost_share": 0.5714285714285714,
+ "scored_days_a_world": 8,
+ "core_hours_per_world": 0.49320376984126985,
+ "cap_core_hours": 820.0,
+ "worlds_at_cap": 1662,
+ "worlds": 1032,
+ "core_hours": 508.9862904761905,
+ "draws": 20000,
+ "hypotheses": [
+  {
+   "first": "chc",
+   "second": "status_quo",
+   "margin_in_delta": 1.0,
+   "pilot_worlds": 8,
+   "sd_world_means_in_delta": 11.461205162721111,
+   "sd_upper_in_delta": 15.510138536343407,
+   "worlds_needed": 1032,
+   "worlds_needed_at_upper": 1889,
+   "power_at_cap": 0.9448723997137117,
+   "reader_power_at_cap": 0.94565,
+   "power_table": {
+    "0.5": 0.28824888593601755,
+    "1.0": 0.800371419672206,
+    "2.0": 0.9998667511490134
+   },
+   "reader_power_at_worlds": 0.80255
+  },
+  {
+   "first": "chc",
+   "second": "predictive",
+   "margin_in_delta": 0.0,
+   "pilot_worlds": 8,
+   "sd_world_means_in_delta": 5.207735797008483,
+   "sd_upper_in_delta": 7.047487810007872,
+   "worlds_needed": 213,
+   "worlds_needed_at_upper": 390,
+   "power_at_cap": 0.9999999977988338,
+   "reader_power_at_cap": 1.0,
+   "power_table": {
+    "0.5": 0.8695712164713525,
+    "1.0": 0.9999871576249973,
+    "2.0": 1.0
+   },
+   "reader_power_at_worlds": 1.0
+  },
+  {
+   "first": "chc",
+   "second": "naive_causal",
+   "margin_in_delta": 0.0,
+   "pilot_worlds": 8,
+   "sd_world_means_in_delta": 5.655390195317191,
+   "sd_upper_in_delta": 7.653286383159236,
+   "worlds_needed": 252,
+   "worlds_needed_at_upper": 460,
+   "power_at_cap": 0.9999999233991123,
+   "reader_power_at_cap": 1.0,
+   "power_table": {
+    "0.5": 0.8106313538882737,
+    "1.0": 0.9999005519663731,
+    "2.0": 1.0
+   },
+   "reader_power_at_worlds": 0.99985
+  }
+ ],
+ "k2_fires": false
+}

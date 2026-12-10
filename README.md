@@ -33,6 +33,7 @@ closed-loop decision. Built on
 | **L** sequential intervention | which variables to set, and to what, at each step of DCBO's three synthetic dynamic SCMs | regret vs the per-step oracle, each step against the arm's own history | *the reference methods, on their own ground* — the track says where CHC cannot follow, and where DCBO cannot |
 | **O** off-policy evaluation | does `evaluate_plan`'s 95% interval cover a feedback plan's online cost, estimated from another policy's logs, on two Gymnasium plants CHC did not write | interval coverage over 500 replicates, against ±2 points of nominal | *the interval, not a method* — the track is the 0.8.0 evidence gate |
 | **Q** graph errors | the graph handed to `prescribe` is wrong: does the logger check flag it before a plan or its evaluation fails silently | silent-failure rate, with the flag read as a stop, over 200 replicates of nine worlds | *the check, not a method* — on 0.8.0 it earned its stop on one error of eight; on 0.20, scored on the tube's claim, on none; on 0.23.0 the logged draw's contrast earns it on three |
+| **R** pricing on a third-party fleet | a fare factor per origin zone and 15-minute period on FleetPy's Manhattan case study, the riders' price response the bench's | revenue a day while the accepted share of requests stays within 1 percentage point of the status quo's | *not run* — six arms built, the five that are not CHC frozen; no pilot yet |
 
 **Track H** (`causaldyn_bench.marketplace`, `just track-h`) learns where to spend an incentive
 budget from logs whose operator chased demand, in a market whose drivers move between zones. The
@@ -258,6 +259,78 @@ stop only where the dither contrast already does (collider latent). Track Q's tr
 rejected at about the size in seven worlds and on every panel in sticky and confounder AR, where
 no graph over the columns states the world. By construction, the worlds are CHC's. See
 `results/track_q_independences.md`.
+
+**Track R** (`causaldyn_bench.track_r`; `just track-r-fetch`, `track-r-day`, `track-r-check`)
+prices rides on a plant the project did not write: FleetPy (Engelhardt et al., TUM-VT, MIT licence)
+at a pinned commit, on its Manhattan case study's network and demand (Engelhardt and Dandl 2025,
+Zenodo 10.5281/zenodo.15187906, CC BY 4.0), which `scripts/fleetpy/fetch.py` downloads and checks
+against the MD5 Zenodo publishes; neither is copied here. Its label is "third-party fleet, network
+and demand; bench-written price response": the case study's demand holds no price response, so a
+rider takes an offer up to a lognormal multiple of the trip's list fare, whose median each world
+draws per zone. FleetPy's immediate-offer pooling operator serves the day, and the lever is a fare
+factor per origin zone, of eight, and per 15-minute period, on [0.6, 2]. FleetPy has no
+driver-supply model and the plant does not rebalance, so the track scores a price, not a driver
+incentive. FleetPy runs in its own environment, `scripts/fleetpy.txt`, never in this lock:
+`scripts/fleetpy/` is its side, one simulated day a process, and `causaldyn_bench.track_r.panel`
+reads the days' records into the library's panel. An arm from outside enters as a `(96, 8)` array
+of factors saved by `numpy.save` and run as the policy `{"kind": "schedule", "path": FILE}`.
+
+The case study holds 8 days, 2018-11-11 to 2018-11-18, of 185 181 to 257 593 requests each, and
+for each day 20 samples: 4 draws at each of 5, 10, 20, 50 and 75 % of its requests, the 5 % samples
+of 9 259 to 12 880. On 2018-11-12's first 5 % sample, 10 700 requests, at 80 vehicles and the list
+fare, the five plug-in checks of `scripts/fleetpy/check_day.py` hold as they did on 2026-10-04, to
+the same numbers: 4600 riders paying 3 411 893 cents, the largest `|z|` over the zones 1.75. That
+day took 27 s on one core and 2.2 GiB of resident memory at its peak, 2.4 GiB charged to its memory
+scope: a sizing figure, taken beside other jobs, not a speed claim (`results/track_r/plant.json`).
+
+**The arms** (`causaldyn_bench.track_r.arms`, `.chc_arm`). A world's logging days run under the
+dithered logger; from them alone each arm sets a scored day, another 5 % sample of a logged date
+with riders of its own, and the scored day then runs once under every arm on the same riders.
+`status_quo` is the surge rule and `list_fare` holds factor 1. `predictive` regresses each zone and
+period's accepted riders on the factor by least squares, the logger's draws unread; `naive_causal`
+regresses them on the logger's draw, each cell alone. Both plan each cell on its own line, with one
+multiplier for the day's guardrail. `reference` knows the riders' law and prices each zone at its
+static revenue peak, 0.74789 times its median (`scripts/track_r_peak.mac`); it ignores the fleet.
+The CHC arm fits one response over every cell by two-stage least squares on the logger's draws:
+each zone's accepted share answers its own factor and the fleet's request-weighted price level, now
+and a period before. It plans with the library's economic planner under the box and the guardrail,
+and plays the plan only where the planner's certificate says `certified`; otherwise it plays the
+status quo, and the run counts it. The five arms that are not CHC were frozen with their code on
+2026-12-10, before any scored day ran: `results/track_r/arms_frozen.json` records their files'
+SHA-256, and a test holds the files to it. No exact oracle exists, so the scored quantity is a paired
+difference of revenue between two arms on the same world and day. Beside it
+`causaldyn_bench.track_r.score` prints the informed reference, labelled `reference`, and each day's
+best arm among those that meet the guardrail, labelled `best-of-arms`, and counts each arm's days
+more than a point under the status quo's accepted share. `just track-r-campaign` runs a set of
+worlds' logging days, plans, arms' days and score, resumably: world 0 is the development world,
+900 to 907 are the pilot's, and a scored run draws its worlds from 1000 to 2999.
+
+**Deviation, 2026-12-10.** On 2026-12-09 the decision could not be stated in
+causal-hybrid-control's public API (1.6.0, and its main of that day), and the track stopped before
+its arms. Every planner that fits a channel and certifies a plan minimised a set-point quadratic,
+with no term linear in an outcome or the product of a lever and an outcome, which revenue is: the
+factor times the list fare times the riders. No constraint bounded a sum of outcomes over the day,
+which the guardrail is, and a target set far above reach peaks on the box's faces, where a zone's
+revenue under the riders' law peaks inside the box. The library's experimental `chc.economic`
+(causal-hybrid-control PR #102, not merged on 2026-12-10; its ADR 0179) states the decision: the
+revenue as a `BilinearValue`, the fitted response as an `AffineResponse`, the guardrail as an
+`OutcomeSum` with a lower side only, and `economic_plan`, which certifies the value's concavity and a
+gap and refuses a value that is not concave. The arms above are built on it, and the CHC arm's
+tests need that module.
+
+**The pilot and the pre-registration (stage E and F), 2026-12-10.** Worlds 900 to 907, 16 logging
+and 16 scored days each, all six arms (`results/track_r/pilot/score.md`): CHC earned 22.1 delta a
+day over the status quo, delta being 1 % of the status quo's mean revenue a day; `predictive`
+earned 2.1 delta more than CHC; CHC earned 5.2 delta more than `naive_causal`; no arm failed the
+guardrail. These means sized nothing. `causaldyn_bench.track_r.power` sizes each hypothesis from
+the SD of the world differences alone, a world being the unit, since its days share its log. With
+16 scored days, CHC against the status quo needed 1010 worlds where the 820 core-hour cap buys
+950, so K2 fired (`results/track_r/pilot/power.md`). The one redesign it allows plays sample 3 of
+each date only, 8 days a world: the variance is between worlds, and 1032 worlds fit in 509
+core-hours (`results/track_r/pilot/eight-days/power.md`). `results/track_r/preregistration.md`
+fixes the run: worlds 1000 to 2031, three hypotheses in sequence read by Hall's reader at one look
+(`causaldyn_bench.track_r.verdicts`), and the expectation that CHC loses to `predictive`.
+`results/track_r/pilot/verdicts.md` is the pilot read by that reader.
 
 **Track N** (`causaldyn_bench.fold_design`) is the only track that varies nothing but the
 cross-fitting split, and its result is an ordering whose useful half is negative. On `C_12` with two

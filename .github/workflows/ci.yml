@@ -122,11 +122,13 @@ jobs:
         env:
           JAX_ENABLE_X64: "1"
 
-  # Each `preregistration-*` tag's message holds `sha256sum` lines of the pre-registered files. This
-  # job re-checks them against the public mixdyn repository, which a reader outside the project can
-  # fetch. The tags name mixdyn-private commits that the public repository does not hold, so the
-  # public commit is pinned here; it carries the same file bytes. Signatures are not checked here:
-  # the runner has no allowed-signers file. `results/preregistration_tags.md` records that check.
+  # Each `preregistration-*` tag's message holds `sha256sum` lines of the pre-registered files. A file
+  # of this repository is checked as the tag's commit holds it, and as the commit under test does
+  # where it holds it, so it cannot change after its tag. Any other file is mixdyn's, checked against
+  # the public mixdyn repository, which a reader outside the project can fetch. Those tags name
+  # mixdyn-private commits that the public repository does not hold, so the public commit is pinned
+  # here; it carries the same file bytes. Signatures are not checked here: the runner has no
+  # allowed-signers file. `results/preregistration_tags.md` records that check.
   preregistration-tags:
     runs-on: ubuntu-latest
     steps:
@@ -149,5 +151,15 @@ jobs:
             echo "== $tag"
             git -C causaldyn-bench cat-file -p "$tag" | grep -E '^[0-9a-f]{64}  ' > "$RUNNER_TEMP/$tag.sha256"
             test -s "$RUNNER_TEMP/$tag.sha256"
-            (cd mixdyn && sha256sum -c "$RUNNER_TEMP/$tag.sha256")
+            while read -r sum path; do
+              if git -C causaldyn-bench cat-file -e "$tag^{commit}:$path" 2>/dev/null; then
+                test "$(git -C causaldyn-bench show "$tag^{commit}:$path" | sha256sum | cut -c 1-64)" = "$sum"
+                echo "$path: OK at $tag"
+                if [ -e "causaldyn-bench/$path" ]; then
+                  echo "$sum  $path" | (cd causaldyn-bench && sha256sum -c)
+                fi
+              else
+                echo "$sum  $path" | (cd mixdyn && sha256sum -c)
+              fi
+            done < "$RUNNER_TEMP/$tag.sha256"
           done

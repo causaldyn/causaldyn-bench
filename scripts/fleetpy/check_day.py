@@ -8,7 +8,7 @@
 5. the ledger's riders and fares are FleetPy's own, from its user statistics.
 
     FLEETPY=... uv run --no-project --python 3.12 --with-requirements scripts/fleetpy.txt \\
-        python scripts/fleetpy/check_day.py --factor 1 --vehicles 80 --out runs/check
+        python -I scripts/fleetpy/check_day.py --factor 1 --vehicles 80 --out runs/check
 
 Measured 2026-10-04 at factor 1 and 80 vehicles on 2018-11-12's ``sample_5_1``, world 0: all five
 hold, the largest ``|z|`` over the eight zones 1.75, and 4600 riders paying 3 411 893 cents.
@@ -21,10 +21,14 @@ import json
 import sys
 from pathlib import Path
 
-import day
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
+
+# ``python -I`` leaves this folder off the path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import day
 
 DAY_FILE = "2018-11-12_sample_5_1.csv"
 

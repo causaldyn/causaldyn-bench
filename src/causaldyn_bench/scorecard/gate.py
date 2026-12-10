@@ -224,7 +224,7 @@ class Gate:
                 for r in look(records, worlds)
             ]
         )
-        statistic = _hall_statistic(margin - values)
+        statistic = hall_statistic(margin - values)
         (boundary,) = self.bounds
         verdict: Verdict = "shown" if statistic >= boundary else "not shown"
         return (
@@ -344,7 +344,7 @@ def _reading(
     return tuple(looks)
 
 
-def _hall_statistic(x: Series) -> float:
+def hall_statistic(x: Series) -> float:
     """Hall's ``g(T)`` of the mean of ``x`` above 0, where values that do not spread show a gap of
     either sign plainly."""
     n = x.size
