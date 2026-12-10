@@ -303,7 +303,7 @@ difference of revenue between two arms on the same world and day. Beside it
 best arm among those that meet the guardrail, labelled `best-of-arms`, and counts each arm's days
 more than a point under the status quo's accepted share. `just track-r-campaign` runs a set of
 worlds' logging days, plans, arms' days and score, resumably: world 0 is the development world,
-900 to 907 are the pilot's, and a scored run draws its worlds from 1 to 899.
+900 to 907 are the pilot's, and a scored run draws its worlds from 1000 to 2999.
 
 **Deviation, 2026-12-10.** On 2026-12-09 the decision could not be stated in
 causal-hybrid-control's public API (1.6.0, and its main of that day), and the track stopped before
@@ -317,6 +317,20 @@ revenue as a `BilinearValue`, the fitted response as an `AffineResponse`, the gu
 `OutcomeSum` with a lower side only, and `economic_plan`, which certifies the value's concavity and a
 gap and refuses a value that is not concave. The arms above are built on it, and the CHC arm's
 tests need that module.
+
+**The pilot and the pre-registration (stage E and F), 2026-12-10.** Worlds 900 to 907, 16 logging
+and 16 scored days each, all six arms (`results/track_r/pilot/score.md`): CHC earned 22.1 delta a
+day over the status quo, delta being 1 % of the status quo's mean revenue a day; `predictive`
+earned 2.1 delta more than CHC; CHC earned 5.2 delta more than `naive_causal`; no arm failed the
+guardrail. These means sized nothing. `causaldyn_bench.track_r.power` sizes each hypothesis from
+the SD of the world differences alone, a world being the unit, since its days share its log. With
+16 scored days, CHC against the status quo needed 1010 worlds where the 820 core-hour cap buys
+950, so K2 fired (`results/track_r/pilot/power.md`). The one redesign it allows plays sample 3 of
+each date only, 8 days a world: the variance is between worlds, and 1032 worlds fit in 509
+core-hours (`results/track_r/pilot/eight-days/power.md`). `results/track_r/preregistration.md`
+fixes the run: worlds 1000 to 2031, three hypotheses in sequence read by Hall's reader at one look
+(`causaldyn_bench.track_r.verdicts`), and the expectation that CHC loses to `predictive`.
+`results/track_r/pilot/verdicts.md` is the pilot read by that reader.
 
 **Track N** (`causaldyn_bench.fold_design`) is the only track that varies nothing but the
 cross-fitting split, and its result is an ordering whose useful half is negative. On `C_12` with two

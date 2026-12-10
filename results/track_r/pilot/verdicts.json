@@ -1,0 +1,106 @@
+{
+ "worlds": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907
+ ],
+ "days": 128,
+ "alpha": 0.025,
+ "delta_cents": 27723.602734375,
+ "mean_revenue_cents": {
+  "status_quo": 2772360.2734375,
+  "list_fare": 3239150.359375,
+  "predictive": 3443228.9609375,
+  "naive_causal": 3241098.984375,
+  "chc": 3384595.5546875,
+  "reference": 3211391.9609375
+ },
+ "hypotheses": [
+  {
+   "first": "chc",
+   "second": "status_quo",
+   "margin_cents": 27723.602734375,
+   "mean_cents": 612235.28125,
+   "sd_cents": 314429.3340090948,
+   "interval_cents": [
+    400081.4234845181,
+    808623.2975478332
+   ],
+   "verdict": "CONFIRMED",
+   "loss_level": 0.9999999410374498,
+   "loss_shown": false
+  },
+  {
+   "first": "chc",
+   "second": "predictive",
+   "margin_cents": 0.0,
+   "mean_cents": -58633.40625,
+   "sd_cents": 144806.3242023211,
+   "interval_cents": [
+    -187635.2184149531,
+    18983.501510190268
+   ],
+   "verdict": "INCONCLUSIVE",
+   "loss_level": 0.07521174779468826,
+   "loss_shown": false
+  },
+  {
+   "first": "chc",
+   "second": "naive_causal",
+   "margin_cents": 0.0,
+   "mean_cents": 143496.5703125,
+   "sd_cents": 159685.2203713768,
+   "interval_cents": [
+    31490.297618653698,
+    240196.10128848196
+   ],
+   "verdict": "NOT REACHED",
+   "loss_level": 0.9931525976593198,
+   "loss_shown": false
+  }
+ ],
+ "gain_share": 1.394512739470542,
+ "guardrail_failures": {
+  "status_quo": 0,
+  "list_fare": 0,
+  "predictive": 0,
+  "naive_causal": 0,
+  "chc": 0,
+  "reference": 0
+ },
+ "played": {
+  "status_quo": {
+   "rule": 128
+  },
+  "list_fare": {
+   "rule": 128
+  },
+  "predictive": {
+   "planned": 128
+  },
+  "naive_causal": {
+   "planned": 128
+  },
+  "chc": {
+   "planned": 128
+  },
+  "reference": {
+   "planned": 128
+  }
+ },
+ "preregistration": null,
+ "cpu_seconds": 7205.72671,
+ "commits": {
+  "bench": [
+   "leaderboard-seeds-v1-26-g5ae8e42f2b5191a639d18e026281b6f6a70997e1-dirty"
+  ],
+  "chc": [
+   "v1.7.0-43-g5649d282c62ea5b08d42584ad91c44392730acef"
+  ]
+ }
+}
