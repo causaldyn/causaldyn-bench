@@ -1,20 +1,20 @@
-"""CLI: ``python -m causaldyn_bench [--save]`` runs every track and prints the leaderboard."""
+"""CLI: ``python -m causaldyn_bench [SEED]`` runs every track once at ``SEED`` (default 0) and
+prints the leaderboard. The committed snapshot is the frozen-seed board, written by
+``python -m causaldyn_bench.leaderboard`` (``just leaderboard-seed``, ``leaderboard-once``,
+``leaderboard-render``), not by this one run."""
 
 from __future__ import annotations
 
 import sys
 
-from causaldyn_bench.leaderboard import format_leaderboard, run_all, save_results
+from causaldyn_bench.leaderboard import format_leaderboard, run_all
 
 
 def main() -> None:
-    print("causaldyn-bench leaderboard")
+    seed = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    print(f"causaldyn-bench leaderboard, one run at seed {seed}")
     print("=" * 44)
-    results = run_all()
-    print(format_leaderboard(results))
-    if "--save" in sys.argv:
-        out = save_results(results)
-        print(f"\nsaved snapshot to {out}/leaderboard.md and {out}/leaderboard.json")
+    print(format_leaderboard(run_all(seed)))
 
 
 if __name__ == "__main__":

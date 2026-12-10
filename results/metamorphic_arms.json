@@ -1,0 +1,999 @@
+{
+ "worlds": {
+  "family": 0,
+  "environment": "drawn",
+  "seeds": [
+   900,
+   901,
+   902,
+   903
+  ],
+  "k": 4
+ },
+ "rivals": {
+  "tools": [
+   "meridian",
+   "pymc-marketing"
+  ],
+  "seeds": [
+   900,
+   901
+  ],
+  "why": "a rival's fits wait on a heavy-job lock that other runs share, and the plan budgets two fits a world per relation"
+ },
+ "currency": 100.0,
+ "order": [
+  2,
+  0,
+  1
+ ],
+ "tolerance": "3 x RMS of the reseeded gaps over the worlds, at least 1e-09",
+ "summary": [
+  {
+   "arm": "anchored",
+   "variant": "anchored",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 9.082612420170404e-17,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 1.8165224840340809e-16,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.440892098500626e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 8.881784197001252e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored curved",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 3.6330449680681617e-16,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 2.724783726051121e-16,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 8.881784197001252e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 8.881784197001252e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored floored",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 1.8165224840340809e-16,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 2.724783726051121e-16,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.440892098500626e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 8.881784197001252e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored held",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 3.6330449680681617e-16,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 2.724783726051121e-16,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 8.881784197001252e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 8.881784197001252e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "margin",
+   "variant": "margin",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 9.082612420170404e-17,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 9.082612420170404e-17,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.440892098500626e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 4.440892098500626e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 1.5493847378466433e-13,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 1.446150256433569e-13,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.2299497238218464e-14,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 3.7941871866564725e-14,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved noise",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 1.2058481442367493e-14,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 6.263470216826856e-14,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.413136522884997e-15,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 2.178118796436479e-14,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "margin",
+   "variant": "margin guarded",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 9.082612420170404e-17,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 9.082612420170404e-17,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.440892098500626e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 4.440892098500626e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "margin",
+   "variant": "margin held",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 1.2058481442367493e-14,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 6.263470216826856e-14,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.413136522884997e-15,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 2.178118796436479e-14,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "margin",
+   "variant": "margin ranged",
+   "worlds": 4,
+   "plan_gap tolerance": 1e-09,
+   "plan_gap reseeded max": 0.0,
+   "plan_gap permuted max": 1.8165224840340809e-16,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 1.3623918630255605e-16,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 1e-09,
+   "regret_gap reseeded max": 0.0,
+   "regret_gap permuted max": 4.440892098500626e-16,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 4.440892098500626e-16,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "meridian",
+   "variant": "meridian",
+   "worlds": 2,
+   "plan_gap tolerance": 0.004118789091066473,
+   "plan_gap reseeded max": 0.001878340223108055,
+   "plan_gap permuted max": 0.0009832800459382194,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 0.0014749200689073063,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 0.0021565750266542925,
+   "regret_gap reseeded max": 0.0010127785637001757,
+   "regret_gap permuted max": 0.000517818494739905,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 0.0004962505119807253,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  },
+  {
+   "arm": "pymc-marketing",
+   "variant": "pymc-marketing",
+   "worlds": 2,
+   "plan_gap tolerance": 0.03541774847597832,
+   "plan_gap reseeded max": 0.015049244296439312,
+   "plan_gap permuted max": 0.012307842403178618,
+   "plan_gap permuted beyond": 0,
+   "plan_gap rescaled max": 0.010075323634278238,
+   "plan_gap rescaled beyond": 0,
+   "regret_gap tolerance": 0.013837642451704622,
+   "regret_gap reseeded max": 0.004751973618845787,
+   "regret_gap permuted max": 0.005324547658670228,
+   "regret_gap permuted beyond": 0,
+   "regret_gap rescaled max": 0.0030275345686862493,
+   "regret_gap rescaled beyond": 0,
+   "failed": 0
+  }
+ ],
+ "rows": [
+  {
+   "arm": "anchored",
+   "variant": "anchored",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 8.675166505300354e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored curved",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored held",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored floored",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 9.082612420170404e-17,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 1.8165224840340809e-16,
+    "regret_gap": 8.881784197001252e-16
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored curved",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 3.6330449680681617e-16,
+    "regret_gap": 8.881784197001252e-16
+   },
+   "rescaled": {
+    "plan_gap": 2.724783726051121e-16,
+    "regret_gap": 8.881784197001252e-16
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored held",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 3.6330449680681617e-16,
+    "regret_gap": 8.881784197001252e-16
+   },
+   "rescaled": {
+    "plan_gap": 2.724783726051121e-16,
+    "regret_gap": 8.881784197001252e-16
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored floored",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.8165224840340809e-16,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 2.724783726051121e-16,
+    "regret_gap": 8.881784197001252e-16
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored curved",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.481817473751451e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored held",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.481817473751451e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored floored",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 8.963634947502902e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 8.955706452262612e-17,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored curved",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 4.440892098500626e-16
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored held",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 4.440892098500626e-16
+   }
+  },
+  {
+   "arm": "anchored",
+   "variant": "anchored floored",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.337583252650177e-17,
+    "regret_gap": 4.440892098500626e-16
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin guarded",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.337583252650177e-17,
+    "regret_gap": 4.440892098500626e-16
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin ranged",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.337583252650177e-17,
+    "regret_gap": 4.440892098500626e-16
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.5493847378466433e-13,
+    "regret_gap": 4.2299497238218464e-14
+   },
+   "rescaled": {
+    "plan_gap": 1.446150256433569e-13,
+    "regret_gap": 1.9234613901630837e-14
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved noise",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.2058481442367493e-14,
+    "regret_gap": 3.4208746946262636e-15
+   },
+   "rescaled": {
+    "plan_gap": 6.263470216826856e-14,
+    "regret_gap": 2.178118796436479e-14
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin held",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.2058481442367493e-14,
+    "regret_gap": 3.4208746946262636e-15
+   },
+   "rescaled": {
+    "plan_gap": 6.263470216826856e-14,
+    "regret_gap": 2.178118796436479e-14
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 9.082612420170404e-17,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 9.082612420170404e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin guarded",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 9.082612420170404e-17,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 9.082612420170404e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin ranged",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.8165224840340809e-16,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 1.3623918630255605e-16,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.4959062656020655e-13,
+    "regret_gap": 4.068967385251199e-14
+   },
+   "rescaled": {
+    "plan_gap": 9.028116745649382e-14,
+    "regret_gap": 2.4147350785597155e-14
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved noise",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.8165224840340809e-16,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 1.3623918630255605e-16,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin held",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.8165224840340809e-16,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 1.3623918630255605e-16,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 2.2409087368757255e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin guarded",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 2.2409087368757255e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin ranged",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 2.294690546560743e-14,
+    "regret_gap": 1.058875209736243e-14
+   },
+   "rescaled": {
+    "plan_gap": 8.327216866230196e-14,
+    "regret_gap": 3.7941871866564725e-14
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved noise",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 8.963634947502902e-17,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.481817473751451e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin held",
+   "world": 902,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 8.963634947502902e-17,
+    "regret_gap": 0.0
+   },
+   "rescaled": {
+    "plan_gap": 4.481817473751451e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 8.955706452262612e-17,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin guarded",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 8.955706452262612e-17,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin ranged",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 1.7911412904525223e-16,
+    "regret_gap": 4.440892098500626e-16
+   },
+   "rescaled": {
+    "plan_gap": 8.955706452262612e-17,
+    "regret_gap": 0.0
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 7.934755916704674e-14,
+    "regret_gap": 3.4389158187764224e-14
+   },
+   "rescaled": {
+    "plan_gap": 6.304817342392879e-14,
+    "regret_gap": 2.4244495300251856e-14
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin curved noise",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 6.44810864562908e-15,
+    "regret_gap": 4.413136522884997e-15
+   },
+   "rescaled": {
+    "plan_gap": 4.518153905166488e-14,
+    "regret_gap": 2.192690473634684e-15
+   }
+  },
+  {
+   "arm": "margin",
+   "variant": "margin held",
+   "world": 903,
+   "reseeded": {
+    "plan_gap": 0.0,
+    "regret_gap": 0.0
+   },
+   "permuted": {
+    "plan_gap": 6.44810864562908e-15,
+    "regret_gap": 4.413136522884997e-15
+   },
+   "rescaled": {
+    "plan_gap": 4.518153905166488e-14,
+    "regret_gap": 2.192690473634684e-15
+   }
+  },
+  {
+   "arm": "meridian",
+   "variant": "meridian",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.001878340223108055,
+    "regret_gap": 0.0010127785637001757
+   },
+   "permuted": {
+    "plan_gap": 0.0009391701115540709,
+    "regret_gap": 0.000517818494739905
+   },
+   "rescaled": {
+    "plan_gap": 0.0009391701115540709,
+    "regret_gap": 0.0004962505119807253
+   }
+  },
+  {
+   "arm": "meridian",
+   "variant": "meridian",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.0004916400229691323,
+    "regret_gap": 8.828484163497102e-05
+   },
+   "permuted": {
+    "plan_gap": 0.0009832800459382194,
+    "regret_gap": 0.0002202173716732564
+   },
+   "rescaled": {
+    "plan_gap": 0.0014749200689073063,
+    "regret_gap": 6.679142217829587e-05
+   }
+  },
+  {
+   "arm": "pymc-marketing",
+   "variant": "pymc-marketing",
+   "world": 900,
+   "reseeded": {
+    "plan_gap": 0.0072304604830315585,
+    "regret_gap": 0.004751973618845787
+   },
+   "permuted": {
+    "plan_gap": 0.008111436553144703,
+    "regret_gap": 0.005324547658670228
+   },
+   "rescaled": {
+    "plan_gap": 0.0011797530757533582,
+    "regret_gap": 0.0007817524508050983
+   }
+  },
+  {
+   "arm": "pymc-marketing",
+   "variant": "pymc-marketing",
+   "world": 901,
+   "reseeded": {
+    "plan_gap": 0.015049244296439312,
+    "regret_gap": 0.004468773356110886
+   },
+   "permuted": {
+    "plan_gap": 0.012307842403178618,
+    "regret_gap": 0.003678786179203697
+   },
+   "rescaled": {
+    "plan_gap": 0.010075323634278238,
+    "regret_gap": 0.0030275345686862493
+   }
+  }
+ ]
+}

@@ -70,6 +70,8 @@ def test_a_preregistered_track_shows_its_files_sha256_as_the_file_stands(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
+    for track in list(PREREGISTRATIONS):  # the frozen board's, whose tracks this page does not hold
+        monkeypatch.delitem(PREREGISTRATIONS, track)
     design = Path("design.md")
     design.write_text("# The design, fixed before the first scored seed\n")
     tagged = Preregistration("design.md", "abc1234", "preregistration-design")
@@ -79,7 +81,7 @@ def test_a_preregistered_track_shows_its_files_sha256_as_the_file_stands(
         TrackResult("A-onestep", "m1", "rmse", 0.1),
         TrackResult("A-onestep", "m2", "rmse", 0.2),
         TrackResult("C-effect", "m3", "ate_error", 0.3),
-        TrackResult("B-rollout", "m4", "rmse", 0.4),
+        TrackResult("E-systems", "m4", "solve_ms", 0.4),
     ]
 
     def written() -> tuple[str, list[dict[str, Any]]]:
@@ -93,7 +95,7 @@ def test_a_preregistered_track_shows_its_files_sha256_as_the_file_stands(
     stamp = f"pre-registration design.md, SHA-256 {fixed}, frozen in abc1234"
     assert f"{stamp}, signed tag preregistration-design" in board.splitlines()
     assert f"{stamp}, no signed tag" in board.splitlines()
-    assert EXPLORATORY in board.split("## B-rollout", 1)[1].splitlines()
+    assert EXPLORATORY in board.split("## E-systems", 1)[1].splitlines()
     assert [row["preregistration"] is None for row in rows] == [False, False, False, True]
 
     design.write_text("# The design, changed after its tag\n")

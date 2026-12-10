@@ -1,0 +1,1151 @@
+{
+  "seed": 1,
+  "chc": "1.6.0",
+  "jax": "0.12.1",
+  "dynamics_draws": 10,
+  "tracks": [
+    {
+      "track": "A-onestep",
+      "instance": "A",
+      "metric": "rmse",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 1.9648116695652855e-05,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "hybrid-CHC",
+          "x64": 0.007127594680176933,
+          "float32": 0.007147242796872586,
+          "gap": 1.9648116695652855e-05,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.0009307726361711073
+        },
+        {
+          "method": "dlm",
+          "x64": 0.04713195147630454,
+          "float32": 0.047131958444585106,
+          "gap": 6.968280563679485e-09,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.04197818705141358
+        },
+        {
+          "method": "tree-surrogate",
+          "x64": 0.06303736237569454,
+          "float32": 0.06303736905240101,
+          "gap": 6.676706465480464e-09,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.05992994182041256
+        },
+        {
+          "method": "known-only",
+          "x64": 0.0706005981476847,
+          "float32": 0.0706006081413088,
+          "gap": 9.993624094928322e-09,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 0.06713910189404192
+        }
+      ]
+    },
+    {
+      "track": "B-rollout",
+      "instance": "B",
+      "metric": "rmse",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 2,
+      "max_gap": 0.006188855442508818,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "hybrid-CHC",
+          "x64": 0.015056439611419798,
+          "float32": 0.00886758416891098,
+          "gap": -0.006188855442508818,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.008168456144630909
+        },
+        {
+          "method": "tree-surrogate",
+          "x64": 0.13773688505322323,
+          "float32": 0.1377369471704751,
+          "gap": 6.21172518699975e-08,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.1812428651169506
+        },
+        {
+          "method": "dlm",
+          "x64": 0.30004583170653654,
+          "float32": 0.3000458379622739,
+          "gap": 6.255737372562464e-09,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.2984343020361713
+        },
+        {
+          "method": "known-only",
+          "x64": 0.334315208034445,
+          "float32": 0.3343152701854706,
+          "gap": 6.215102560380714e-08,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 0.263900488615036
+        }
+      ]
+    },
+    {
+      "track": "C-effect",
+      "instance": "C",
+      "metric": "ate_error",
+      "lower_is_better": true,
+      "exact_truth": true,
+      "draws": 6,
+      "max_gap": 2.9085901609438025e-07,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "backdoor-CHC",
+          "x64": 0.00018846272257200258,
+          "float32": 0.0001881718635559082,
+          "gap": -2.9085901609438025e-07,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.0005130767822265625
+        },
+        {
+          "method": "double-ml-CHC",
+          "x64": 0.00020193193825002176,
+          "float32": 0.00020188093185424805,
+          "gap": -5.100639577371169e-08,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.0005561113357543945
+        },
+        {
+          "method": "naive",
+          "x64": 1.2007820042835222,
+          "float32": 1.200782135128975,
+          "gap": 1.3084545269492764e-07,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 1.1987290531396866
+        }
+      ]
+    },
+    {
+      "track": "D-control",
+      "instance": "D",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 13,
+      "max_gap": 0.06017675332477168,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "inventory/causal-CHC",
+          "x64": -3.3923290062576328e-06,
+          "float32": -3.3974647521972656e-06,
+          "gap": -5.135745939632841e-09,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": -5.364418029785156e-07
+        },
+        {
+          "method": "inventory/predictive-all",
+          "x64": -3.2280396490280694e-06,
+          "float32": -3.2186508178710938e-06,
+          "gap": 9.388831156975641e-09,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": -5.364418029785156e-07
+        },
+        {
+          "method": "inventory/oracle",
+          "x64": 0.0,
+          "float32": 0.0,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.0
+        },
+        {
+          "method": "support-shift/oracle",
+          "x64": 0.0,
+          "float32": 0.0,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.0
+        },
+        {
+          "method": "pricing/oracle",
+          "x64": 7.105427357601002e-15,
+          "float32": 7.105427357601002e-15,
+          "gap": 0.0,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": 7.105427357601002e-15
+        },
+        {
+          "method": "pricing/true-effect-rule",
+          "x64": 0.0010276359434548965,
+          "float32": 0.0010276359434548965,
+          "gap": 0.0,
+          "rank_x64": 6,
+          "rank_float32": 6,
+          "board_float32": 0.0010276359434548965
+        },
+        {
+          "method": "pricing/predictive-all",
+          "x64": 0.0010935308419011136,
+          "float32": 0.0010933138135849063,
+          "gap": -2.1702831620729057e-07,
+          "rank_x64": 7,
+          "rank_float32": 7,
+          "board_float32": 0.0008504622140375062
+        },
+        {
+          "method": "pricing/causal-CHC",
+          "x64": 0.001096941985720079,
+          "float32": 0.001096833195811442,
+          "gap": -1.0878990863716353e-07,
+          "rank_x64": 8,
+          "rank_float32": 8,
+          "board_float32": 0.0008509692268434677
+        },
+        {
+          "method": "inventory/predictive-omitted",
+          "x64": 1.1358038763675637,
+          "float32": 1.1358033418655396,
+          "gap": -5.345020241964704e-07,
+          "rank_x64": 9,
+          "rank_float32": 9,
+          "board_float32": 1.1324029564857483
+        },
+        {
+          "method": "support-shift/pessimistic",
+          "x64": 2.450961545450454,
+          "float32": 2.450906753540039,
+          "gap": -5.479191041501963e-05,
+          "rank_x64": 10,
+          "rank_float32": 10,
+          "board_float32": 2.2522048950195312
+        },
+        {
+          "method": "support-shift/greedy",
+          "x64": 7.3604146010453455,
+          "float32": 7.420591354370117,
+          "gap": 0.06017675332477168,
+          "rank_x64": 11,
+          "rank_float32": 11,
+          "board_float32": 7.420591354370117
+        },
+        {
+          "method": "pricing/predictive-omitted",
+          "x64": 13800.70463433351,
+          "float32": 13800.704326399094,
+          "gap": -0.00030793441510468256,
+          "rank_x64": 12,
+          "rank_float32": 12,
+          "board_float32": 13803.099192344396
+        }
+      ]
+    },
+    {
+      "track": "D-planner",
+      "instance": "D-planner",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 90,
+      "max_gap": 0.0017499083148244665,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "plant/gradient",
+          "x64": 0.0,
+          "float32": 0.0,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.0
+        },
+        {
+          "method": "plant/cem",
+          "x64": 3.4153818280202586e-06,
+          "float32": 3.814697265625e-06,
+          "gap": 3.993154376047414e-07,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 2.86102294921875e-06
+        },
+        {
+          "method": "hybrid/cem",
+          "x64": 0.0008155579107853583,
+          "float32": 0.0005960464477539062,
+          "gap": -0.00021951146303145208,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.00014495849609375
+        },
+        {
+          "method": "hybrid/gradient",
+          "x64": 0.0008265298158747214,
+          "float32": 0.000629425048828125,
+          "gap": -0.0001971047670465964,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 0.00015926361083984375
+        },
+        {
+          "method": "known_only/cem",
+          "x64": 1.6953513939755105,
+          "float32": 1.6953020095825195,
+          "gap": -4.938439299095876e-05,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": 1.7187776565551758
+        },
+        {
+          "method": "known_only/gradient",
+          "x64": 1.7185076826678518,
+          "float32": 1.7167577743530273,
+          "gap": -0.0017499083148244665,
+          "rank_x64": 6,
+          "rank_float32": 6,
+          "board_float32": 1.7167577743530273
+        }
+      ]
+    },
+    {
+      "track": "D-interference",
+      "instance": "D-interference",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 2439,
+      "max_gap": 1.4305114737211966e-06,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "equilibrium-CHC",
+          "x64": -8.881784197001252e-16,
+          "float32": -1.430511474609375e-06,
+          "gap": -1.4305114737211966e-06,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.01967334747314453
+        },
+        {
+          "method": "naive-uplift",
+          "x64": 1.4197689875067567,
+          "float32": 1.419769287109375,
+          "gap": 2.996026182700007e-07,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 2.2635879516601562
+        },
+        {
+          "method": "no-incentive",
+          "x64": 1.426882637951178,
+          "float32": 1.426882266998291,
+          "gap": -3.709528870743384e-07,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 1.1990833282470703
+        }
+      ]
+    },
+    {
+      "track": "H-marketplace",
+      "instance": "H",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 1248,
+      "max_gap": 5.6932892515959566e-06,
+      "rank_changes": [
+        "equilibrium-CHC expected: 1 -> 2",
+        "equilibrium-CHC: 2 -> 1"
+      ],
+      "arms": [
+        {
+          "method": "equilibrium-CHC expected",
+          "x64": 0.027741296851472086,
+          "float32": 0.027739524841308594,
+          "gap": -1.7720101634921548e-06,
+          "rank_x64": 1,
+          "rank_float32": 2,
+          "board_float32": 9.5367431640625e-07
+        },
+        {
+          "method": "equilibrium-CHC",
+          "x64": 0.027744264456243783,
+          "float32": 0.027738571166992188,
+          "gap": -5.6932892515959566e-06,
+          "rank_x64": 2,
+          "rank_float32": 1,
+          "board_float32": 0.12024116516113281
+        },
+        {
+          "method": "naive-causal",
+          "x64": 1.4178575383784686,
+          "float32": 1.4178581237792969,
+          "gap": 5.854008282568657e-07,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 1.060948371887207
+        },
+        {
+          "method": "predictive-MOPO",
+          "x64": 2.741884251086219,
+          "float32": 2.741885185241699,
+          "gap": 9.341554800812446e-07,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 1.609929084777832
+        }
+      ]
+    },
+    {
+      "track": "I-sensitivity",
+      "instance": "I",
+      "metric": "worst-case closed-loop cost",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 0.0,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "robust-CHC (Gamma=2.5)",
+          "x64": 4.75038673982737,
+          "float32": 4.75038673982737,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 4.75038673982737
+        },
+        {
+          "method": "robust-CHC (Gamma=6.0, over)",
+          "x64": 6.691059924262887,
+          "float32": 6.691059924262887,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 6.691059924262887
+        },
+        {
+          "method": "robust-CHC (Gamma=1.3, under)",
+          "x64": 14.505992100794618,
+          "float32": 14.505992100794618,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 14.505992100794618
+        },
+        {
+          "method": "certainty-equivalence",
+          "x64": 18.702038812843035,
+          "float32": 18.702038812843035,
+          "gap": 0.0,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 18.702038812843035
+        }
+      ]
+    },
+    {
+      "track": "F-structure",
+      "instance": "F",
+      "metric": "edge_f1",
+      "lower_is_better": false,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 0.0,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "chc-discovery",
+          "x64": 0.8750000000000001,
+          "float32": 0.8750000000000001,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.8750000000000001
+        },
+        {
+          "method": "naive-correlation",
+          "x64": 0.3181818181818182,
+          "float32": 0.3181818181818182,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.3181818181818182
+        }
+      ]
+    },
+    {
+      "track": "F-payoff",
+      "instance": "F",
+      "metric": "ate_error",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 2.3642468249818194e-06,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "chc-discovery-adjusted",
+          "x64": 0.004235903351286652,
+          "float32": 0.00423353910446167,
+          "gap": -2.3642468249818194e-06,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.00423353910446167
+        },
+        {
+          "method": "naive-unadjusted",
+          "x64": 1.2279123293736776,
+          "float32": 1.2279122918844223,
+          "gap": -3.748925525570712e-08,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 1.2279122918844223
+        }
+      ]
+    },
+    {
+      "track": "G-effect",
+      "instance": "G",
+      "metric": "irf_error",
+      "lower_is_better": true,
+      "exact_truth": true,
+      "draws": 0,
+      "max_gap": 1.7057508505669006e-07,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "structured-toeplitz",
+          "x64": 0.011006622288317724,
+          "float32": 0.011006792863402781,
+          "gap": 1.7057508505669006e-07,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.011006792863402781
+        },
+        {
+          "method": "local-projections",
+          "x64": 0.023107839015419893,
+          "float32": 0.023107889821529407,
+          "gap": 5.080610951391229e-08,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.023107889821529407
+        },
+        {
+          "method": "naive-static",
+          "x64": 0.6,
+          "float32": 0.6,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.6
+        }
+      ]
+    },
+    {
+      "track": "G-payoff",
+      "instance": "G",
+      "metric": "track_error",
+      "lower_is_better": true,
+      "exact_truth": true,
+      "draws": 0,
+      "max_gap": 3.36281877455491e-07,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "chc-irf",
+          "x64": 0.004736237778677932,
+          "float32": 0.004736120235014907,
+          "gap": -1.1754366302518804e-07,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.004736120235014907
+        },
+        {
+          "method": "one-step",
+          "x64": 1.003209226178507,
+          "float32": 1.0032088898966296,
+          "gap": -3.36281877455491e-07,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 1.0032088898966296
+        }
+      ]
+    },
+    {
+      "track": "K-delay",
+      "instance": "K",
+      "metric": "|tau_hat - tau|",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 5.128109314966878e-08,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "adjusted-LP-refined",
+          "x64": 0.05288307958651195,
+          "float32": 0.0528831308676051,
+          "gap": 5.128109314966878e-08,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.0528831308676051
+        },
+        {
+          "method": "adjusted-LP",
+          "x64": 0.10000000000000009,
+          "float32": 0.10000000000000009,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.10000000000000009
+        },
+        {
+          "method": "cross-correlation",
+          "x64": 0.4,
+          "float32": 0.4,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.4
+        },
+        {
+          "method": "local-projection",
+          "x64": 0.4,
+          "float32": 0.4,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.4
+        }
+      ]
+    },
+    {
+      "track": "K-payoff",
+      "instance": "K",
+      "metric": "closed-loop regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 0.00029860542053938843,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "oracle",
+          "x64": 0.0,
+          "float32": 0.0,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.0
+        },
+        {
+          "method": "adjusted-LP-refined",
+          "x64": 0.0027477539727551736,
+          "float32": 0.0027482104229163973,
+          "gap": 4.564501612236427e-07,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 0.0027482104229163973
+        },
+        {
+          "method": "adjusted-LP",
+          "x64": 0.016207906435968256,
+          "float32": 0.01620990351881113,
+          "gap": 1.997082842875031e-06,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.01620990351881113
+        },
+        {
+          "method": "cross-correlation",
+          "x64": 0.6768378578090539,
+          "float32": 0.6768387795036467,
+          "gap": 9.21694592759259e-07,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 0.6768387795036467
+        },
+        {
+          "method": "local-projection",
+          "x64": 0.6768378578090539,
+          "float32": 0.6768387795036467,
+          "gap": 9.21694592759259e-07,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 0.6768387795036467
+        },
+        {
+          "method": "delay-blind",
+          "x64": 18953.50427126971,
+          "float32": 18953.50456987513,
+          "gap": 0.00029860542053938843,
+          "rank_x64": 6,
+          "rank_float32": 6,
+          "board_float32": 18953.50456987513
+        }
+      ]
+    },
+    {
+      "track": "N-fold-direct",
+      "instance": "N",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 1200,
+      "max_gap": 1.0442122265752474e-06,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "random rows",
+          "x64": 0.8917465527909887,
+          "float32": 0.8917475970032153,
+          "gap": 1.0442122265752474e-06,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.893142241219496
+        },
+        {
+          "method": "random units",
+          "x64": 1.0,
+          "float32": 1.0,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 1.0
+        },
+        {
+          "method": "designed folds (chc)",
+          "x64": 1.0067792876456174,
+          "float32": 1.0067796226729677,
+          "gap": 3.350273503066603e-07,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 0.9263582989133287
+        },
+        {
+          "method": "contiguous folds",
+          "x64": 1.1858634317136527,
+          "float32": 1.1858638497907665,
+          "gap": 4.180771138173611e-07,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 1.2088436954049862
+        },
+        {
+          "method": "neighbour exclusion",
+          "x64": 1.456249532079668,
+          "float32": 1.456250288843109,
+          "gap": 7.567634410232671e-07,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": 1.5570473175508042
+        }
+      ]
+    },
+    {
+      "track": "N-fold-spillover",
+      "instance": "N",
+      "metric": "MSE / random unit folds (2 clusters)",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 1200,
+      "max_gap": 1.0209892018497868e-06,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "random rows",
+          "x64": 0.904330588908637,
+          "float32": 0.9043304253857627,
+          "gap": -1.6352287435239532e-07,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 0.8478987058436241
+        },
+        {
+          "method": "random units",
+          "x64": 1.0,
+          "float32": 1.0,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 1.0
+        },
+        {
+          "method": "designed folds (chc)",
+          "x64": 1.039456953603436,
+          "float32": 1.0394563773471044,
+          "gap": -5.762563315414582e-07,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 1.034947033976963
+        },
+        {
+          "method": "contiguous folds",
+          "x64": 1.3051302480318372,
+          "float32": 1.3051292270426353,
+          "gap": -1.0209892018497868e-06,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 1.1425169693571533
+        },
+        {
+          "method": "neighbour exclusion",
+          "x64": 1.4957324982188587,
+          "float32": 1.495731668146886,
+          "gap": -8.30071972712787e-07,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": 1.4019986784910323
+        }
+      ]
+    },
+    {
+      "track": "M-allocation",
+      "instance": "M",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 15,
+      "max_gap": 0.047140521516212175,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "CHC-adjusted",
+          "x64": 2.252119747037767,
+          "float32": 2.259701308025541,
+          "gap": 0.007581560987773628,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": 2.259701308025541
+        },
+        {
+          "method": "myopic-greedy",
+          "x64": 3.804254886781365,
+          "float32": 3.795338454704961,
+          "gap": -0.008916432076404135,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": 3.795338454704961
+        },
+        {
+          "method": "equal-split",
+          "x64": 6.493830730299294,
+          "float32": 6.492250445069089,
+          "gap": -0.0015802852302044812,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": 6.492250445069089
+        },
+        {
+          "method": "naive-MMM",
+          "x64": 7.352553564867208,
+          "float32": 7.39969408638342,
+          "gap": 0.047140521516212175,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": 7.39969408638342
+        }
+      ]
+    },
+    {
+      "track": "D-adaptive-cv",
+      "instance": "D-adaptive-cv",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 0,
+      "max_gap": 0.0011164505522458512,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "CHC-MPC",
+          "x64": 1.0701420943696291,
+          "float32": 1.071258544921875,
+          "gap": 0.0011164505522458512,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": null
+        },
+        {
+          "method": "myopic",
+          "x64": 167.08889218083857,
+          "float32": 167.08889770507812,
+          "gap": 5.524239554688393e-06,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": null
+        },
+        {
+          "method": "uniform",
+          "x64": 331.46369894103844,
+          "float32": 331.4636535644531,
+          "gap": -4.537658531944544e-05,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": null
+        }
+      ]
+    },
+    {
+      "track": "L-dcbo-stat",
+      "instance": "L",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 23,
+      "max_gap": 0.0,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "ABO",
+          "x64": 0.008373069049678605,
+          "float32": 0.008373069049678605,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": null
+        },
+        {
+          "method": "DCBO",
+          "x64": 0.015045725256100706,
+          "float32": 0.015045725256100706,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": null
+        },
+        {
+          "method": "CBO",
+          "x64": 0.1810962356837229,
+          "float32": 0.1810962356837229,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": null
+        },
+        {
+          "method": "BO",
+          "x64": 0.30866332139425534,
+          "float32": 0.30866332139425534,
+          "gap": 0.0,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": null
+        },
+        {
+          "method": "CHC-prescribe",
+          "x64": 0.9033787989096764,
+          "float32": 0.9033787989096764,
+          "gap": 0.0,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": null
+        }
+      ]
+    },
+    {
+      "track": "L-dcbo-ind",
+      "instance": "L",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 23,
+      "max_gap": 0.0,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "ABO",
+          "x64": 1.5046271134215028,
+          "float32": 1.5046271134215028,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": null
+        },
+        {
+          "method": "BO",
+          "x64": 1.6338236556867416,
+          "float32": 1.6338236556867416,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": null
+        },
+        {
+          "method": "CBO",
+          "x64": 2.1045103655078137,
+          "float32": 2.1045103655078137,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": null
+        },
+        {
+          "method": "DCBO",
+          "x64": 2.413485527066962,
+          "float32": 2.413485527066962,
+          "gap": 0.0,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": null
+        },
+        {
+          "method": "CHC-prescribe",
+          "x64": 5.98392658903556,
+          "float32": 5.98392658903556,
+          "gap": 0.0,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": null
+        }
+      ]
+    },
+    {
+      "track": "L-dcbo-nonstat",
+      "instance": "L",
+      "metric": "regret",
+      "lower_is_better": true,
+      "exact_truth": false,
+      "draws": 23,
+      "max_gap": 0.0,
+      "rank_changes": [],
+      "arms": [
+        {
+          "method": "DCBO",
+          "x64": 0.3005215671012209,
+          "float32": 0.3005215671012209,
+          "gap": 0.0,
+          "rank_x64": 1,
+          "rank_float32": 1,
+          "board_float32": null
+        },
+        {
+          "method": "CBO",
+          "x64": 1.5378926173070866,
+          "float32": 1.5378926173070866,
+          "gap": 0.0,
+          "rank_x64": 2,
+          "rank_float32": 2,
+          "board_float32": null
+        },
+        {
+          "method": "ABO",
+          "x64": 2.7763547749897626,
+          "float32": 2.7763547749897626,
+          "gap": 0.0,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": null
+        },
+        {
+          "method": "BO",
+          "x64": 3.140448295391632,
+          "float32": 3.140448295391632,
+          "gap": 0.0,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": null
+        },
+        {
+          "method": "CHC-prescribe",
+          "x64": 5.15551116464418,
+          "float32": 5.15551116464418,
+          "gap": 0.0,
+          "rank_x64": 5,
+          "rank_float32": 5,
+          "board_float32": null
+        }
+      ]
+    },
+    {
+      "track": "J-causal-identification-pendulum",
+      "instance": "J",
+      "metric": "control_gain_error",
+      "lower_is_better": true,
+      "exact_truth": true,
+      "draws": 14,
+      "max_gap": 5.098715075479987e-06,
+      "rank_changes": [
+        "random-adjusted: 1 -> 2",
+        "reactive-adjusted: 2 -> 1"
+      ],
+      "arms": [
+        {
+          "method": "random-adjusted",
+          "x64": 9.436091907844002e-10,
+          "float32": 3.0994415283203125e-06,
+          "gap": 3.098497919129528e-06,
+          "rank_x64": 1,
+          "rank_float32": 2,
+          "board_float32": null
+        },
+        {
+          "method": "reactive-adjusted",
+          "x64": 2.8957334308188365e-09,
+          "float32": 1.1920928955078125e-06,
+          "gap": 1.1891971620769937e-06,
+          "rank_x64": 2,
+          "rank_float32": 1,
+          "board_float32": null
+        },
+        {
+          "method": "random-naive",
+          "x64": 0.1361023460481081,
+          "float32": 0.1361074447631836,
+          "gap": 5.098715075479987e-06,
+          "rank_x64": 3,
+          "rank_float32": 3,
+          "board_float32": null
+        },
+        {
+          "method": "reactive-naive",
+          "x64": 3.973452225996465,
+          "float32": 3.9734524488449097,
+          "gap": 2.2284844458653197e-07,
+          "rank_x64": 4,
+          "rank_float32": 4,
+          "board_float32": null
+        }
+      ]
+    }
+  ],
+  "not_pinned": [
+    {
+      "what": "E-systems",
+      "reason": "a latency, not a draw: the precision changes the compiled kernels being timed, and a timing needs a quiet machine, so the board keeps its old latencies"
+    },
+    {
+      "what": "D-causal and the BOPTEST tracks",
+      "reason": "the instance is a live emulator's trajectory served by BOPTEST-Service: no seed draws it, the service is outside this process, and its float32 run was retracted (README)"
+    },
+    {
+      "what": "M v2's external arms (Meridian, PyMC-Marketing, Robyn, Orbit)",
+      "reason": "each is fitted in an environment of its own at its own precision; the bench's JAX flag reaches neither the arm's sampler nor its arithmetic"
+    },
+    {
+      "what": "Tracks O, P, Q, M v2 and the paper tables",
+      "reason": "pinnable, not pinned here: each is a report of its own, 64-bit by its recipe, over hundreds of replicates rather than one instance"
+    }
+  ]
+}

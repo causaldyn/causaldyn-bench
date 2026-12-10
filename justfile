@@ -50,6 +50,21 @@ fix:
     uv run ruff check --fix .
     uv run ruff format .
 
+# The record's tests, a part of `test-cpu` quick enough to run while editing results/, the README
+# or docs/results-manifest.csv: every tracked result file has a row in the manifest, the README's
+# numbers are the committed results', and the board states the pre-registration it was read under.
+record-tests:
+    uv run pytest tests/test_results_manifest.py tests/test_readme_numbers.py \
+        tests/test_leaderboard_preregistration.py
+
+# The push gate (docs/results-policy.md): the ladder and the record's tests, then `git push` with
+# the arguments given. Both read the working tree, so uncommitted changes are refused first.
+push *args: _committed check record-tests
+    git push {{args}}
+
+_committed:
+    @git diff --quiet HEAD -- || { echo "commit or stash the changes first" >&2; exit 1; }
+
 # ── Paper tables ──────────────────────────────────────────────────────────────
 
 # Hours, not minutes -- 16 DML sweeps to G = 1280; under ~700 seeds the ladder does not resolve.
@@ -163,6 +178,36 @@ paper-4-smoke:
 track-h:
     uv run python -u -m causaldyn_bench.marketplace --out results
     JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.marketplace --out results
+
+# The frozen-seed leaderboard -> results/leaderboard.{md,json}. Each seed of
+# results/leaderboard_seeds.json runs in a process of its own into
+# results/leaderboard_runs/seed-<s>.json, so a killed run loses one seed; `leaderboard-once` runs
+# Track L on its own ten seeds and the adaptive-CV task, which draws nothing; `leaderboard-render`
+# reads them all and Track E's latencies from results/leaderboard_seed0.json. Float32, the
+# precision the snapshot has always run at; the `trees` extra, or Track B's baseline is missing.
+leaderboard-seed seed:
+    uv run python -u -m causaldyn_bench.leaderboard seed {{seed}}
+
+leaderboard-once:
+    uv run python -u -m causaldyn_bench.leaderboard once
+
+leaderboard-render:
+    uv run python -u -m causaldyn_bench.leaderboard render
+
+# A run whose rows' oracle was replaced, scored again in place with the replaced rows kept beside
+# them (`once` for the adaptive-CV task); `leaderboard-render` prints both for one release.
+leaderboard-rescore seed:
+    uv run python -u -m causaldyn_bench.leaderboard rescore {{seed}}
+
+# Float32 against x64 on one pinned instance per track -> results/precision.{md,json}. Each
+# precision runs in a process of its own into results/precision_runs/, since JAX reads its
+# precision once per process; every instance is drawn at float64 and the float32 run reads its cast
+# (`causaldyn_bench.precision.pin_draws`), so a gap is the precision's and not another draw's.
+# Seed 1, the first frozen seed, with the `trees` and `gym` extras.
+precision:
+    uv run python -u -m causaldyn_bench.precision run
+    JAX_ENABLE_X64=1 uv run python -u -m causaldyn_bench.precision run
+    uv run python -u -m causaldyn_bench.precision render
 
 # Track L against DCBO -> results/track_l.{md,json}. Minutes: sixty prescribe fits and the scoring.
 # At 64-bit, because the fit is load-bearing. The DCBO arms are read from results/track_l_dcbo.json,

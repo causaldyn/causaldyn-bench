@@ -13,7 +13,8 @@ Each of a few pilot worlds of family 0 is exported at one rung four times (``exp
   share and a price index, hold no money and are left as they are.
 
 Every arm fits each export in a process of its own (``fit`` for a tool, in its own environment as
-the rival re-pin pilot runs it; ``engine`` for this engine's arms, in mixdyn's environment), and
+the rival re-pin pilot runs it, on the first :data:`RIVALS` worlds; ``engine`` for this engine's
+arms, in mixdyn's environment, on every world), and
 ``table`` maps each transformed plan back, unpermuted or divided by the currency, and reads how far
 it lies from the original plan: the largest gap of a channel's weekly spend, over the weekly
 budget, and the gap of its regret per euro on the original world.
@@ -45,6 +46,11 @@ from pathlib import Path
 from typing import Any
 
 WORLDS = 4  # pilot worlds of family 0's drawn environment, the first of its seeded order
+RIVALS = 2  # of those, the worlds a rival fits
+RIVALS_WHY = (
+    "a rival's fits wait on a heavy-job lock that other runs share, and the plan budgets two fits "
+    "a world per relation"
+)
 K = 4  # the rung: every channel's four lift tests
 CURRENCY = 100.0  # euros to cents
 RESEED = 1_000_000  # the reseeded export's seed, past the world's
@@ -154,13 +160,16 @@ def _manifest(work: Path) -> list[dict[str, Any]]:
 
 
 def fit(args: argparse.Namespace) -> None:
-    """Each export the tool holds no record of, fitted by its script in its own environment, one
-    process each through ``--wrap``."""
+    """Each export of the first :data:`RIVALS` worlds the tool holds no record of, fitted by its
+    script in its own environment, one process each through ``--wrap``."""
     script, *options = TOOLS[args.tool]
     tree = args.scripts.resolve().parent
     wrap = shlex.split(args.wrap) if args.wrap else []
     environment = os.environ | ONE_THREAD | PRECISION
+    worlds = _seeds()[:RIVALS]
     for entry in _manifest(args.work):
+        if entry["world"] not in worlds:
+            continue
         record = _record_path(args.work, args.tool, entry["variant"], entry["world"])
         if record.exists() or record.with_suffix(".failed.json").exists():
             continue
@@ -224,6 +233,17 @@ def _plans(record: dict[str, Any], arm: str) -> dict[str, dict[str, Any]]:
     return record
 
 
+def _held(work: Path, arm: str, variant: str, seed: int) -> dict[str, dict[str, Any]]:
+    """An arm's records of an export; a tool's fit that wrote none fails with its exit status."""
+    path = _record_path(work, arm, variant, seed)
+    if path.exists():
+        return _plans(json.loads(path.read_text()), arm)
+    failed = path.with_suffix(".failed.json")
+    if failed.exists():
+        return {arm: {"error": f"exit {json.loads(failed.read_text())['exit']}"}}
+    return {}
+
+
 def _back(variant: str, weekly: list[float], n: int) -> Any:
     import numpy as np
 
@@ -254,10 +274,7 @@ def table(args: argparse.Namespace) -> None:
         for seed, truth in truths.items():
             n = truth.quarter.status_quo.size
             rate = truth.quarter.budget / 13.0
-            held: dict[str, dict[str, dict[str, Any]]] = {}
-            for variant in VARIANTS:
-                path = _record_path(args.work, arm, variant, seed)
-                held[variant] = _plans(json.loads(path.read_text()), arm) if path.exists() else {}
+            held = {variant: _held(args.work, arm, variant, seed) for variant in VARIANTS}
             for name, original in held["original"].items():
                 row: dict[str, Any] = {"arm": arm, "variant": name, "world": seed}
                 if original.get("error"):
@@ -299,6 +316,7 @@ def table(args: argparse.Namespace) -> None:
             summary.append(line)
     data = {
         "worlds": {"family": 0, "environment": "drawn", "seeds": list(truths), "k": K},
+        "rivals": {"tools": sorted(TOOLS), "seeds": list(truths)[:RIVALS], "why": RIVALS_WHY},
         "currency": CURRENCY,
         "order": _order(3),
         "tolerance": f"{FACTOR:g} x RMS of the reseeded gaps over the worlds, at least "
@@ -320,13 +338,15 @@ def _g(value: float) -> str:
 
 
 def markdown(data: dict[str, Any]) -> str:
-    w = data["worlds"]
+    w, r = data["worlds"], data["rivals"]
     lines = [
         "# Metamorphic relations of the arms (BN10)",
         "",
         f"Family {w['family']}'s {w['environment']} pilot worlds {', '.join(map(str, w['seeds']))} "
         f"at rung {w['k']}; channels in the order {data['order']} of the original's, currency "
-        f"{data['currency']:g} times. Gaps are the largest gap of a channel's weekly spend over "
+        f"{data['currency']:g} times. The rivals, {' and '.join(r['tools'])}, fit "
+        f"{len(r['seeds'])} worlds each, {' and '.join(map(str, r['seeds']))}: {r['why']}. "
+        "Gaps are the largest gap of a channel's weekly spend over "
         "the weekly budget (plan) and the gap of the regret per euro on the original world "
         "(regret), the transformed plan mapped back. Tolerance: "
         f"{data['tolerance']}. A gap beyond it is a finding, not tuned.",
