@@ -1,0 +1,89 @@
+name: recompute-regrets
+
+# Level 2 of the reproduction kit (docs/reproduction.md) on a GitHub-hosted runner: every regret of
+# M5 recomputed from mixdyn's release v0.3.0 on this bench's oracle, and held to the run's
+# scores.jsonl within the bench's tie, 1e-9 a euro. The runner's CPU flags and numpy's kernels are
+# logged first. Hosted runners are often AVX-512 machines, the class whose numpy kernels move a
+# drawn world's last bits; Level 2 compares no drawn bits, so it must match there too, and this
+# job is where that is shown off the project's laptop. It runs on demand only, never on a push.
+#
+# Family 15's worlds are siMMMulator's records, which the release does not hold. With the `worlds`
+# input, the URL of a .tar.zst of `<seed>.json` files at its top level, they are fetched and the
+# bench reads each only where its SHA-256 is the one it pins; without it, family 15's two roots are
+# not run and the job says so.
+
+on:
+  workflow_dispatch:
+    inputs:
+      worlds:
+        description: "URL of a .tar.zst of family 15's world records, <seed>.json each (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  m5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      JAX_PLATFORMS: cpu
+      JAX_ENABLE_X64: "1"
+      RELEASE: https://github.com/causaldyn/mixdyn/releases/download/v0.3.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: causaldyn-bench
+      - name: The library's version in uv.lock
+        id: library
+        run: |
+          version=$(python3 -c 'import tomllib; lock = tomllib.load(open("causaldyn-bench/uv.lock", "rb")); print(next(p["version"] for p in lock["package"] if p["name"] == "causal-hybrid-control"))')
+          echo "ref=v$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: causaldyn/causal-hybrid-control
+          ref: ${{ steps.library.outputs.ref }}
+          path: causal-hybrid-control
+      - name: The CPU
+        run: |
+          lscpu
+          echo "AVX-512 flags: $(grep -o -w 'avx512[a-z0-9_]*' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - name: Sync dependencies
+        working-directory: causaldyn-bench
+        run: uv sync --frozen
+      - name: numpy's kernels, as the bench names the machine class
+        working-directory: causaldyn-bench
+        run: uv run --frozen python -c 'from causaldyn_bench.scorecard.reproduce import machine_class; print(machine_class())'
+      - name: M5's records
+        run: |
+          mkdir release
+          cd release
+          for name in SHA256SUMS mixdyn-m5-scores.tar.zst mixdyn-m5-records-part1.tar.zst; do
+            curl --fail --location --silent --show-error --output "$name" "$RELEASE/$name"
+          done
+          sha256sum -c --ignore-missing SHA256SUMS
+          for name in mixdyn-m5-scores.tar.zst mixdyn-m5-records-part1.tar.zst; do
+            zstd -dc "$name" | tar -xf -
+          done
+          du -sh m5
+      - name: Level 2, families 1, 6 and 14
+        working-directory: causaldyn-bench
+        run: uv run --frozen python -u scripts/recompute_regrets.py ../release/m5/f1 ../release/m5/f6 ../release/m5/f14
+      - name: Family 15's worlds
+        if: inputs.worlds != ''
+        env:
+          WORLDS: ${{ inputs.worlds }}
+        run: |
+          mkdir worlds
+          curl --fail --location --silent --show-error "$WORLDS" | zstd -dc | tar -xf - -C worlds
+          ls worlds | wc -l
+      - name: Level 2, family 15
+        if: inputs.worlds != ''
+        working-directory: causaldyn-bench
+        run: uv run --frozen python -u scripts/recompute_regrets.py --worlds ../worlds ../release/m5/f15 ../release/m5/f15-ts
+      - name: Family 15 not run
+        if: inputs.worlds == ''
+        run: echo "::warning::no worlds input, so family 15's 720 lines of M5 were not recomputed"
