@@ -22,6 +22,11 @@ def test_the_scored_days_are_other_samples_and_riders_than_the_logged() -> None:
     dates = {name.split("_sample")[0] for _, name in scored}
     assert dates == {job.day_file.split("_sample")[0] for job in logged} == set(campaign.DATES)
     assert all(job.policy == {"kind": "dithered", "scale": 0.1} for job in logged)
+    # sample 3 alone keeps each day's index and riders: the pilot's days are that design's pilot
+    third = campaign.scored_days(8, (3,))
+    assert [day for day, _ in third] == list(range(16, 32, 2))
+    assert set(third) <= set(scored)
+    assert all(name.endswith("_sample_5_3.csv") for _, name in third)
 
 
 def test_no_scored_world_is_a_pilot_or_the_development_world() -> None:
@@ -110,3 +115,27 @@ def test_every_arm_plans_each_scored_day_from_the_worlds_logging_days(tmp_path: 
     assert (tmp_path / "plans" / "w900_d16" / "plans.json").stat().st_mtime_ns == written
     with pytest.raises(ValueError, match="other logging days"):
         campaign.plan_world(tmp_path, logging[:3], scored)
+
+
+def test_a_run_appends_its_cpu_seconds_to_the_campaigns_compute(tmp_path: Path) -> None:
+    (tmp_path / "compute.jsonl").write_text('{"worlds": [900], "cpu_seconds": 5.0}\n')
+    campaign.record_compute(tmp_path, [901, 902], "2026-12-10T00:00:00+00:00")
+    lines = [json.loads(line) for line in (tmp_path / "compute.jsonl").read_text().splitlines()]
+    assert [line["worlds"] for line in lines] == [[900], [901, 902]]  # a resumed run's own line
+    assert lines[1]["started"] == "2026-12-10T00:00:00+00:00"
+    assert lines[1]["cpu_seconds"] > 0.0
+    assert lines[1]["bench_commit"] == campaign.commit(campaign.REPO)
+    assert campaign.commit(tmp_path) is None  # not a checkout
+
+
+def test_a_scored_run_writes_no_score_until_it_is_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(campaign, "run_days", lambda *args, **kwargs: [])
+    monkeypatch.setattr(campaign, "plan_world", lambda *args, **kwargs: [])
+    root = tmp_path / "run"
+    campaign.main([str(root), "--fleetpy", str(tmp_path), "--worlds", "1-2", "--no-score"])
+    assert not (root / "score.json").exists()
+    assert [
+        json.loads(line)["worlds"] for line in (root / "compute.jsonl").read_text().splitlines()
+    ] == [[1, 2]]

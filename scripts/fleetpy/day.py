@@ -39,7 +39,7 @@ the day's roads, and the operator, which adopts it, would offer almost no one a 
 fares and lost list fares, the vehicles idle at the period's start and the factors set, with the
 logger's status quo and clip flags when it ran; ``meta.json``, the run's settings and totals, with
 the day's wall time, from building the simulation to its end, and the process's peak resident
-memory.
+memory. FleetPy's own results folder for the day is removed once these are written.
 """
 
 from __future__ import annotations
@@ -49,6 +49,7 @@ import importlib.util
 import json
 import os
 import resource
+import shutil
 import subprocess
 import sys
 import time
@@ -239,7 +240,7 @@ def main() -> None:
     policy = policy_from(spec, world=args.world, day=args.day, zones=zones)
     out = args.out.expanduser().resolve()
     started = time.perf_counter()
-    book, _ = run_day(
+    book, results = run_day(
         policy,
         name=out.name,
         day_file=args.day_file,
@@ -260,6 +261,9 @@ def main() -> None:
     commit = subprocess.run(
         ["git", "-C", str(FLEETPY), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
     ).stdout.strip()
+    # FleetPy's own record of the day, 5.6 MB, is read by nothing here; meta.json, written last,
+    # marks the day done
+    shutil.rmtree(results)
     meta = {
         "policy": spec,
         "day_file": args.day_file,

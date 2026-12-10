@@ -9,7 +9,9 @@ days are the case study's 5 % samples 1 and 2 of its eight dates, day indices 0 
 days are samples 3 and 4 of the same dates, day indices 16 to 31, with riders of their own:
 ``day.py`` draws a day's riders from its world and its index. World 0 is the development world, of
 stage A's days and the arms' dry run; worlds 900 to 907 are the pilot's; a scored run draws its
-worlds from 1 to 899, so it never reads a pilot world.
+worlds from 1000 to 2999, so it never reads a pilot world. ``--scored-samples 3`` keeps only
+sample 3 of each date, the day indices 16, 18, ..., 30: the pilot's days at those indices are that
+design's pilot.
 
 **Under ROOT**: ``days/w<world>_d<day>_<arm>/``, one simulated day each, as ``day.py`` writes
 it, the logger's under the arm ``log``; ``plans/w<world>_d<day>/``, each arm's schedule and
@@ -20,6 +22,9 @@ it, the logger's under the arm ``log``; ``plans/w<world>_d<day>/``, each arm's s
 then the score: no arm's day runs before every arm has planned it, so the frozen arms' plans are
 made before the CHC arm's day is seen. A fitted arm that raises plays the status quo, and the
 record keeps the error, as the scorecard counts a failed fit.
+
+**No interim look.** ``--no-score`` writes and prints no score, so a scored run split over several
+calls is read once, after its last world, by :mod:`causaldyn_bench.track_r.verdicts`.
 
 **Resumable.** A day whose ``meta.json`` exists is not run again, nor is a scored day whose
 ``plans.json`` exists planned again. Each FleetPy day is a process of its own, prefixed by
@@ -32,14 +37,17 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import resource
 import shlex
 import subprocess
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import chc
 import numpy as np
 
 from causaldyn_bench.track_r import arms, chc_arm
@@ -57,7 +65,7 @@ LOGGING_SAMPLES = (1, 2)
 SCORED_SAMPLES = (3, 4)
 DEVELOPMENT_WORLDS = (0,)
 PILOT_WORLDS = tuple(range(900, 908))
-SCORED_WORLDS = range(1, 900)
+SCORED_WORLDS = range(1000, 3000)
 
 Planner = Callable[[arms.Log, str], arms.Plan]
 PLANNERS: tuple[tuple[str, Planner], ...] = (
@@ -93,11 +101,17 @@ def logging_days(world: int, count: int = 16) -> list[DayJob]:
     return [DayJob(world, i, "log", name, policy) for i, name in enumerate(files[:count])]
 
 
-def scored_days(count: int = 16) -> list[tuple[int, str]]:
-    """The scored days' indices and samples, after every logging day's index."""
-    files = [f"{date}_sample_5_{sample}.csv" for date in DATES for sample in SCORED_SAMPLES]
+def scored_days(count: int = 16, samples: Sequence[int] = SCORED_SAMPLES) -> list[tuple[int, str]]:
+    """The scored days' indices and samples, after every logging day's index: each day keeps the
+    index it has among all the scored samples, whichever ``samples`` are kept."""
     first = len(DATES) * len(LOGGING_SAMPLES)
-    return [(first + i, name) for i, name in enumerate(files[:count])]
+    days = [(date, sample) for date in DATES for sample in SCORED_SAMPLES]
+    kept = [
+        (first + i, f"{date}_sample_5_{sample}.csv")
+        for i, (date, sample) in enumerate(days)
+        if sample in samples
+    ]
+    return kept[:count]
 
 
 def command(job: DayJob, out: Path, wrap: Sequence[str] = ()) -> list[str]:
@@ -193,6 +207,37 @@ def plan_world(
     return jobs
 
 
+def commit(path: Path) -> str | None:
+    """The commit checked out at ``path``, ``-dirty`` added where its tree has changes; ``None``
+    outside a git checkout."""
+    done = subprocess.run(
+        ["git", "-C", str(path), "describe", "--always", "--dirty", "--abbrev=40", "--exclude=*"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def record_compute(root: Path, worlds: Sequence[int], started: str) -> None:
+    """Append this run's CPU seconds, its own and its finished days', and the bench's and the
+    library's commits to ``compute.jsonl``: a resumed campaign's compute is the sum of its lines."""
+    own, days = (
+        resource.getrusage(resource.RUSAGE_SELF),
+        resource.getrusage(resource.RUSAGE_CHILDREN),
+    )
+    line = {
+        "worlds": list(worlds),
+        "started": started,
+        "ended": datetime.now(UTC).isoformat(timespec="seconds"),
+        "cpu_seconds": own.ru_utime + own.ru_stime + days.ru_utime + days.ru_stime,
+        "bench_commit": commit(REPO),
+        "chc_commit": commit(Path(chc.__file__).resolve().parents[2]),
+    }
+    with (root / "compute.jsonl").open("a") as handle:
+        handle.write(json.dumps(line) + "\n")
+
+
 def worlds_of(text: str) -> list[int]:
     """``900-907`` or ``0`` or ``1,2,5``."""
     out: list[int] = []
@@ -211,11 +256,22 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--wrap", default="", help="a prefix for each FleetPy day's command")
     parser.add_argument("--logging-days", type=int, default=16)
     parser.add_argument("--scored-days", type=int, default=16)
+    parser.add_argument(
+        "--scored-samples",
+        type=lambda text: tuple(int(part) for part in text.split(",")),
+        default=SCORED_SAMPLES,
+        help="the case study's samples a scored day draws, 3,4 by default",
+    )
+    parser.add_argument(
+        "--no-score",
+        action="store_true",
+        help="write no score: a scored run is read once, at its end",
+    )
     args = parser.parse_args(argv)
     root, wrap = args.root.expanduser().resolve(), shlex.split(args.wrap)
     fleetpy = args.fleetpy.expanduser().resolve()
     logging = {world: logging_days(world, args.logging_days) for world in args.worlds}
-    scored = scored_days(args.scored_days)
+    scored = scored_days(args.scored_days, args.scored_samples)
 
     def run(jobs: list[DayJob], phase: str) -> None:
         failed = run_days(jobs, root, fleetpy, wrap, args.parallel)
@@ -223,10 +279,19 @@ def main(argv: Sequence[str] | None = None) -> None:
             raise SystemExit(f"{phase}: {len(failed)} days failed, logs/ says why: {failed}")
         print(f"{phase}: {len(jobs)} days done", flush=True)
 
-    run([job for jobs in logging.values() for job in jobs], "logging days")
-    arm_days = [job for world in args.worlds for job in plan_world(root, logging[world], scored)]
-    print(f"plans: {len(scored)} scored days in each of {len(args.worlds)} worlds", flush=True)
-    run(arm_days, "arms' days")
+    root.mkdir(parents=True, exist_ok=True)
+    started = datetime.now(UTC).isoformat(timespec="seconds")
+    try:
+        run([job for jobs in logging.values() for job in jobs], "logging days")
+        arm_days = [
+            job for world in args.worlds for job in plan_world(root, logging[world], scored)
+        ]
+        print(f"plans: {len(scored)} scored days in each of {len(args.worlds)} worlds", flush=True)
+        run(arm_days, "arms' days")
+    finally:
+        record_compute(root, args.worlds, started)
+    if args.no_score:
+        return
     summary = summarise(read_days(root / "days"), read_statuses(root / "plans"))
     (root / "score.json").write_text(json.dumps(summary, indent=1))
     (root / "score.md").write_text(markdown(summary))

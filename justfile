@@ -410,3 +410,25 @@ track-r-campaign fleetpy root worlds parallel="1" wrap="" logging_days="16" scor
     uv run python -m causaldyn_bench.track_r.campaign {{root}} --fleetpy {{fleetpy}} \
         --worlds {{worlds}} --parallel {{parallel}} --wrap '{{wrap}}' \
         --logging-days {{logging_days}} --scored-days {{scored_days}}
+
+# Track R's pilot sized: each hypothesis's worlds for power 0.8 from the pilot's spread of world
+# means, and K2 at the compute cap, to results/track_r/pilot/power.md; and the redesign K2 allowed,
+# sample 3 of each date, to results/track_r/pilot/eight-days/power.md. `cpu_seconds`: each pilot
+# run's user and system seconds, comma-separated.
+track-r-power pilot cpu_seconds:
+    uv run python -m causaldyn_bench.track_r.power {{pilot}} --cpu-seconds {{cpu_seconds}} \
+        --out results/track_r/pilot
+    uv run python -m causaldyn_bench.track_r.power {{pilot}} --cpu-seconds {{cpu_seconds}} \
+        --days 16,18,20,22,24,26,28,30 --out results/track_r/pilot/eight-days
+
+# Track R's scored run on `worlds` under `root`, as results/track_r/preregistration.md fixes it:
+# resumable, and no score is written until `track-r-verdicts` reads the run once, at its end.
+track-r-scored fleetpy root worlds parallel="1" wrap="":
+    uv run python -m causaldyn_bench.track_r.campaign {{root}} --fleetpy {{fleetpy}} \
+        --worlds {{worlds}} --parallel {{parallel}} --wrap '{{wrap}}' --no-score \
+        --scored-samples 3 --scored-days 8
+
+# Track R's scored run read under its pre-registration, to results/track_r/scored/verdicts.md.
+track-r-verdicts root:
+    uv run python -m causaldyn_bench.track_r.verdicts {{root}} \
+        --preregistration results/track_r/preregistration.md --out results/track_r/scored
