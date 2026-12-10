@@ -9,6 +9,7 @@ the time-stamp; the hashes fix the files.
 | `preregistration-m2` | `fa0c225` | `316fada` | good, ED25519 `SHA256:cy3fybwZf4zdPgd3ni7ngJyp2uLoibXuRvSnhRu5sYs` | yes, same object | 3 of 3 match |
 | `preregistration-m4` | `6ab79af` | `5ddfe0c` | good, same key | yes, same object | 3 of 3 match |
 | `preregistration-m5` | `3bd513d` | `bc52170` | good, same key | yes, same object | 3 of 3 match |
+| `preregistration-r1` | `faaba08` | `8244f74` | good, same key | yes, same object | 1 of 1 match (this repository, `results/track_r/preregistration.md`) |
 
 The hashes were checked twice: against mixdyn-private at the commits the tags name (`32cacdf` for
 M2, `cc83d2a` for M4, `b864f6d` for M5), and against public `causaldyn/mixdyn` at `980bef4`. Both
@@ -20,6 +21,13 @@ can check the files' bytes against the public repository, not the commit a tag n
 `preregistration-tags` re-checks the bytes on every push against the public commit pinned in
 `.github/workflows/ci.yml`. It does not check signatures: the runner has no allowed-signers file.
 The signature check above was run on the maintainer's machine.
+
+**Track R's pre-registration is this repository's own file.** `preregistration-r1` (2026-12-10,
+14:51 UTC) tags `8244f74`, the merge of #29, and its message holds the SHA-256 of
+`results/track_r/preregistration.md` at that commit, `7a171321d9a74c8467098bbe1cbef25b3325a26d70cf2b2dead135d166708136`.
+The commit is public. The scored run started after the tag, from a clean checkout of it
+with causal-hybrid-control at `5649d282` beside it, as the file states. CI job
+`preregistration-tags` checks the bytes at the tagged commit and in the checkout.
 
 **M3 has no tag.** Its pre-registration (`scorecard/preregistration/m3.md`, SHA-256
 `d684b25ccae0e3574fe2f962097e399c9f400f0641e52431cf794e131763d924`, the same bytes on public
