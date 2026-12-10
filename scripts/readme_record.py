@@ -10,6 +10,7 @@ file changed, run this script; a number typed into a block fails the test.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import re
@@ -22,6 +23,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 RESULTS = ROOT / "results"
+MANIFEST = ROOT / "docs" / "results-manifest.csv"
 BLOCK = re.compile(
     r"<!-- record:(?P<name>[a-z0-9-]+) -->\n(?P<body>.*?)<!-- /record:(?P=name) -->", re.DOTALL
 )
@@ -40,6 +42,13 @@ def _board() -> dict[str, dict[str, float]]:
     for row in _load("leaderboard.json"):
         board.setdefault(row["track"], {})[row["method"]] = row["value"]
     return board
+
+
+def _chc(name: str) -> str:
+    """The causal-hybrid-control version ``docs/results-manifest.csv`` records for ``name``."""
+    with MANIFEST.open(encoding="utf-8", newline="") as handle:
+        (row,) = (row for row in csv.DictReader(handle) if row["path"] == f"results/{name}")
+    return row["chc"]
 
 
 def _rows(track: str) -> dict[str, dict[str, Any]]:
@@ -143,7 +152,8 @@ def track_l() -> str:
         return f"`{_num(mean(scm, 'CHC-prescribe'))}` against `{_num(mean(scm, 'DCBO'))}`"
 
     return _paragraph(
-        f"Over {n} seeds, CHC fitted at {precision}, mean total regret (`just track-l`, "
+        f"Over {n} seeds, CHC fitted at {precision} on causal-hybrid-control "
+        f"{_chc('track_l.json')}, mean total regret (`just track-l`, "
         f"`results/track_l.md`): on `stat` the CHC arm ties DCBO, {against(stat)}, paired "
         f"difference `{_signed(diff['mean'])} {_interval(diff['lo'], diff['hi'])}`, CHC lower on "
         f"{_seeds(stat, n)}, from the log alone, without one experiment; on `ind` "
