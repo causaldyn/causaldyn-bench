@@ -69,6 +69,7 @@ GAP = 1e-10  # the bound's certified gap per euro of the budget, a tenth of budg
 SAMPLES = 128  # the pieces a cell's interval is read in, for its envelope
 NODES = 100_000  # the boxes the bound may split before it gives up
 ROUNDING = 64.0 * float(np.finfo(float).eps)  # a sampled worth's rounding, of the largest one
+KKT = 1e-6  # how far, of the price, a kinked cell's slopes may miss it at a best plan
 
 
 @dataclass(frozen=True, eq=False)
@@ -380,7 +381,10 @@ def worth(cells: Sequence[Cell], weekly: ArrayLike) -> float:
 def oracle(cells: Sequence[Cell], quarter: Quarter) -> Plan:
     """The best plan in ``quarter``'s box at its budget on ``cells``: exact where every cell is
     concave, searched otherwise. Its price is the budget's: what one more euro of it returns, nan
-    where a searched plan holds every cell at an end of its box."""
+    where a searched plan holds every cell at an end of its box (:func:`shadow_price`).
+
+    Raises:
+        RuntimeError: a searched plan is not a KKT point of the kinks it sits on."""
     if len(cells) != quarter.lower.size:
         raise ValueError(f"{len(cells)} cells against a box of {quarter.lower.size}")
     rate = quarter.budget / PLANNED
@@ -389,10 +393,13 @@ def oracle(cells: Sequence[Cell], quarter: Quarter) -> Plan:
     if all(cell.concave and cell.bend != 0.0 for cell in cells):
         return _priced(cells, quarter)
     if all(cell.bend is not None for cell in cells):
-        return _bounded(cells, quarter)
-    if len(cells) <= 3:
-        return _gridded(cells, quarter)
-    return _programmed(cells, quarter)
+        plan = _bounded(cells, quarter)
+    elif len(cells) <= 3:
+        plan = _gridded(cells, quarter)
+    else:
+        plan = _programmed(cells, quarter)
+    # a refinement on the way may stop on a kink short of a best plan; the plan returned may not
+    return Plan(plan.weekly, plan.worth, shadow_price(cells, quarter, plan.weekly))
 
 
 def _priced(cells: Sequence[Cell], quarter: Quarter) -> Plan:
@@ -544,9 +551,14 @@ def _bounded(cells: Sequence[Cell], quarter: Quarter) -> Plan:
 
 
 def _refined(cells: Sequence[Cell], quarter: Quarter, starts: Sequence[Series]) -> Plan:
-    """The best plan SLSQP reaches from ``starts``, each moved into the box at the budget."""
+    """The best plan SLSQP reaches from ``starts``, each moved into the box at the budget.
+
+    SLSQP is run on each weekly spend over the weekly rate and on the worth per euro of the budget,
+    so its iterates, its tolerances and its quasi-Newton model's first steps are of order one in
+    any currency: on raw spends of 1e8 a euro it stopped by its starts.
+    """
     rate = quarter.budget / PLANNED
-    bounds = list(zip(quarter.lower, quarter.upper, strict=True))
+    bounds = list(zip(quarter.lower / rate, quarter.upper / rate, strict=True))
 
     def slopes(weekly: Series) -> Series:
         return np.array([cell.slope(float(w)) for cell, w in zip(cells, weekly, strict=True)])
@@ -554,22 +566,69 @@ def _refined(cells: Sequence[Cell], quarter: Quarter, starts: Sequence[Series]) 
     weekly, best = quarter.status_quo, -math.inf
     for start in starts:
         solution = minimize(
-            lambda w: -worth(cells, w),
-            start,
-            jac=lambda w: -slopes(w),
+            lambda u: -worth(cells, rate * u) / quarter.budget,
+            np.asarray(start, dtype=float) / rate,
+            jac=lambda u: -slopes(rate * u) / PLANNED,
             method="SLSQP",
             bounds=bounds,
-            constraints=[{"type": "eq", "fun": lambda w: float(np.sum(w)) - rate}],
+            constraints=[{"type": "eq", "fun": lambda u: float(np.sum(u)) - 1.0}],
             options={"ftol": 1e-15, "maxiter": 1000},
         )
-        for candidate in (quarter.project(solution.x), quarter.project(start)):
+        for candidate in (quarter.project(rate * solution.x), quarter.project(start)):
             value = worth(cells, candidate)
             if value > best:
                 weekly, best = candidate, value
-    low, high = quarter.lower, quarter.upper
-    free = (weekly > low * (1 + 1e-9)) & (weekly < high * (1 - 1e-9))
-    price = float(np.mean(slopes(weekly)[free])) / PLANNED if free.any() else math.nan
-    return Plan(weekly, best, price)
+    return Plan(weekly, best, _kkt(cells, quarter, weekly)[0])
+
+
+def shadow_price(cells: Sequence[Cell], quarter: Quarter, weekly: Series) -> float:
+    """The budget's shadow price at a best plan ``weekly``, a euro a week over the quarter: the
+    KKT multiplier of the budget (:func:`_kkt`).
+
+    Raises:
+        RuntimeError: the price lies outside a kinked cell's slopes, or their intervals do not
+            meet, by more than :data:`KKT` of the price: ``weekly`` is not a best plan.
+    """
+    price, floor, ceiling = _kkt(cells, quarter, weekly)
+    slack = KKT * abs(price)
+    if not (math.isnan(price) or floor - slack <= price <= ceiling + slack):
+        raise RuntimeError(
+            f"the price {price:.6g} lies outside the kinked cells' slopes [{floor:.6g}, "
+            f"{ceiling:.6g}]: the plan is not a best plan"
+        )
+    return price
+
+
+def _kkt(cells: Sequence[Cell], quarter: Quarter, weekly: Series) -> tuple[float, float, float]:
+    """The price at ``weekly`` and the interval the kinked cells inside their box hold it to.
+
+    A cell strictly inside its box whose worth is differentiable at its spend has its slope there
+    at the price, and the price is the mean of those slopes over :data:`PLANNED`. A cell inside its
+    box whose spend sits on a kink of its worth (:meth:`Cell.kinks`) has a slope from the left and
+    a lower one from the right, and only their interval holds the price: the interval returned is
+    the intersection of those, from the highest right slope to the lowest left one. Where no cell
+    is smooth and inside, the price is the middle of that intersection; where no cell is inside at
+    all, it is nan.
+    """
+    smooth, sides = [], []
+    for cell, w, low, high in zip(
+        cells, weekly.tolist(), quarter.lower, quarter.upper, strict=True
+    ):
+        if not low * (1 + 1e-9) < w < high * (1 - 1e-9):
+            continue
+        near = 1e-9 * w
+        if np.any(np.abs(cell.kinks(low, high) - w) <= near):
+            # read on either side of every kink within ``near``
+            sides.append((cell.slope(w + 2 * near) / PLANNED, cell.slope(w - 2 * near) / PLANNED))
+        else:
+            smooth.append(cell.slope(w) / PLANNED)
+    floor = max((right for right, _ in sides), default=-math.inf)
+    ceiling = min((left for _, left in sides), default=math.inf)
+    if smooth:
+        return float(np.mean(smooth)), floor, ceiling
+    if sides:
+        return (floor + ceiling) / 2.0, floor, ceiling
+    return math.nan, floor, ceiling
 
 
 def _gridded(cells: Sequence[Cell], quarter: Quarter) -> Plan:
