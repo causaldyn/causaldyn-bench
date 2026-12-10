@@ -107,7 +107,7 @@ results/precision.md,current,,just precision,6e23c27,1.6.0,both,unknown,float32 
 results/precision_runs/float32.json,current,,just precision,6e23c27,1.6.0,float32,unknown,
 results/precision_runs/x64.json,current,,just precision,6e23c27,1.6.0,float64,unknown,
 results/preregistration_m3_github_activity.json,frozen,,by hand: the GitHub API request its source names,f80a0e8,none,none,none,exported 2026-12-05
-results/preregistration_tags.md,frozen,,"by hand: git tag -v, git ls-remote and sha256sum -c against mixdyn",f80a0e8,none,none,none,checked 2026-12-04
+results/preregistration_tags.md,frozen,,"by hand: git tag -v, git ls-remote and sha256sum -c against mixdyn",f80a0e8,none,none,none,"checked 2026-12-04; preregistration-r1 added 2026-12-10"
 results/pymc_marketing_form.json,current,,uv run python scripts/pymc_marketing_form.py,e1461bd,unknown,float64,unknown,PyMC-Marketing in scripts/pymc_marketing_arm.txt's environment
 results/pymc_marketing_pilot.json,current,,just pymc-marketing-pilot,3c5ea4f,1.2.0,float64,unknown,chc by the record's scored_under
 results/pymc_marketing_pilot.md,current,,just pymc-marketing-pilot,3c5ea4f,1.2.0,float64,unknown,chc by the record's scored_under
