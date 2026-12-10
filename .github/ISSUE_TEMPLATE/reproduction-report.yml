@@ -1,0 +1,87 @@
+name: Reproduction report
+description: Report a rerun of M3, M4 or M5 with the reproduction kit, whether it matched or not.
+title: "Reproduction report: "
+labels: ["reproduction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for rerunning a run. The kit page, [`docs/reproduction.md`](https://github.com/causaldyn/causaldyn-bench/blob/main/docs/reproduction.md), gives the commands for each level. A report that does not match is as welcome as one that does: it is a finding about the bench. Paste command output as it was printed. Leave out tokens, user names and home-directory paths.
+  - type: checkboxes
+    id: runs
+    attributes:
+      label: Runs
+      description: The runs you reran.
+      options:
+        - label: M3
+        - label: M4
+        - label: M5
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level reached
+      description: The highest level you ran to its end, on at least one run. Level 3, the fits, is not built yet.
+      options:
+        - "Level 1: the reading"
+        - "Level 2: the scoring"
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the project
+      description: A rerun counts as a reproduction only where it was made independently of the authors.
+      options:
+        - "Independent of the authors"
+        - "One of the authors, or working with them"
+    validations:
+      required: true
+  - type: textarea
+    id: machine
+    attributes:
+      label: Machine class
+      description: |
+        The CPU model and whether it has AVX-512, the operating system, and the class the bench prints:
+        `uv run --frozen --project causaldyn-bench python -c 'from causaldyn_bench.scorecard.reproduce import machine_class; print(machine_class())'`
+      placeholder: |
+        CPU: (lscpu's "Model name")
+        AVX-512: yes or no (grep -o -w 'avx512[a-z0-9_]*' /proc/cpuinfo | sort -u)
+        OS:
+        machine class:
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Commits and versions
+      description: The commits of mixdyn and of the bench each level ran, and the versions `scripts/recompute_regrets.py` prints on its first line.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: digests
+    attributes:
+      label: Digests
+      description: What `sha256sum -c --ignore-missing SHA256SUMS` printed for the archives you used, and the SHA-256 of each reading Level 1 printed.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: scoring
+    attributes:
+      label: Level 2 output
+      description: The summary lines `scripts/recompute_regrets.py` printed, and its exit status. Leave empty if you did not run Level 2.
+      render: text
+  - type: textarea
+    id: differences
+    attributes:
+      label: Differences found
+      description: Every digest and every regret that did not match, each with its run, root, world, arm and the size of the difference. Write "none" where there were none.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Time and disk
+      description: The wall time and the disk each level took, if you measured them.
